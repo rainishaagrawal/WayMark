@@ -17,8 +17,6 @@ const tripDaySchema = new mongoose.Schema(
     morning: [activitySchema],
     afternoon: [activitySchema],
     evening: [activitySchema],
-    hotel: { type: mongoose.Schema.Types.ObjectId, ref: "Hotel" },
-    restaurant: [{ type: mongoose.Schema.Types.ObjectId, ref: "Restaurant" }],
     notes: { type: String, default: "" },
   },
   { timestamps: true }

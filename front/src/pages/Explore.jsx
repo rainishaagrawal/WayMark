@@ -224,15 +224,20 @@ function enrichDestination(dest) {
   };
 }
 
+const DYNAMIC_FALLBACK_IMAGES = [
+  'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80',
+  'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=800&q=80',
+  'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800&q=80',
+  'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
+];
+
 function generateDynamicCard(query) {
   const name = query.trim();
   const parts = name.split(',').map((p) => p.trim());
   const city = parts[0];
   const country = parts[1] || 'International';
   const seed = name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
-  const imageSeeds = ['travel,city', 'destination,world', 'landmark,architecture', 'nature,landscape', 'cityscape,night', 'culture,temple'];
-  const imageQuery = imageSeeds[seed % imageSeeds.length];
-  const image = `https://source.unsplash.com/800x600/?${encodeURIComponent(city)},${imageQuery}`;
+  const image = DYNAMIC_FALLBACK_IMAGES[seed % DYNAMIC_FALLBACK_IMAGES.length];
   const base = { id: `dynamic-${seed}`, name, city, country, image, matchingScore: null, averageRating: (4.3 + (seed % 7) / 10).toFixed(1), description: `Explore ${name} — a fascinating destination waiting to be discovered.`, highlights: [], itinerary: [], food: [] };
   return enrichDestination(base);
 }
@@ -404,8 +409,9 @@ function TripDetailModal({ trip, onClose, onWishlist, isSaved }) {
 // --- Main Explore Page ---
 export default function Explore() {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const urlQuery = searchParams.get('q') || '';
+  const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [wishlistNames, setWishlistNames] = useState([]);
   const [apiDestinations, setApiDestinations] = useState([]);
   const [searchResults, setSearchResults] = useState(null);
@@ -416,9 +422,17 @@ export default function Explore() {
   useEffect(() => {
     fetchWishlist();
     fetchPersonalized();
-    if (searchParams.get('q')) runSearch(searchParams.get('q'));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    setSearchQuery(urlQuery);
+    if (urlQuery.trim()) {
+      runSearch(urlQuery.trim());
+    } else {
+      setSearchResults(null);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlQuery]);
 
   const fetchPersonalized = async () => {
     try {
@@ -463,8 +477,23 @@ export default function Explore() {
 
   const handleSearch = async (e) => {
     e.preventDefault();
-    if (!searchQuery.trim()) { setSearchResults(null); return; }
-    await runSearch(searchQuery);
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      setSearchResults(null);
+      if (urlQuery) setSearchParams({});
+      return;
+    }
+    if (trimmed === urlQuery) {
+      await runSearch(trimmed);
+    } else {
+      setSearchParams({ q: trimmed });
+    }
+  };
+
+  const clearExploreSearch = () => {
+    setSearchQuery('');
+    setSearchResults(null);
+    if (urlQuery) setSearchParams({});
   };
 
   const toggleWishlist = async (item) => {
@@ -552,7 +581,14 @@ export default function Explore() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setSearchQuery(val);
+                  if (!val.trim()) {
+                    setSearchResults(null);
+                    if (urlQuery) setSearchParams({});
+                  }
+                }}
                 placeholder="Search Kyoto, Bali, Paris..."
                 className="w-full bg-white text-sm text-[#2A2A2A] placeholder-[#ADADAD] pl-11 pr-4 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-[#355E4B]/30 shadow-md transition-all"
               />
@@ -560,7 +596,7 @@ export default function Explore() {
             {isSearch && (
               <button
                 type="button"
-                onClick={() => { setSearchQuery(''); setSearchResults(null); }}
+                onClick={clearExploreSearch}
                 className="mt-2 text-[11px] text-white/70 hover:text-white flex items-center gap-1 pl-2"
               >
                 <X className="w-3 h-3" /> Clear search
@@ -577,7 +613,7 @@ export default function Explore() {
             Showing results for <span className="text-[#0F2B24] font-bold">"{searchQuery}"</span>
           </p>
           <button
-            onClick={() => { setSearchQuery(''); setSearchResults(null); }}
+            onClick={clearExploreSearch}
             className="text-xs text-[#8B8B8B] hover:text-[#0F2B24] font-medium"
           >
             ← Back to all destinations

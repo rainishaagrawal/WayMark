@@ -14,6 +14,23 @@ const formatDateRange = (start, end) => {
 // Returns a short, clean trip name for display
 const getTripDisplayName = (t) => t.destinationName || t.title || 'Untitled Trip';
 
+const matchesTripSearch = (t, q) => {
+  if (!q) return true;
+  const lower = q.toLowerCase();
+  const destMatch =
+    typeof t.destination === 'string'
+      ? t.destination.toLowerCase().includes(lower)
+      : (t.destination?.name || '').toLowerCase().includes(lower) ||
+        (t.destination?.city || '').toLowerCase().includes(lower) ||
+        (t.destination?.country || '').toLowerCase().includes(lower);
+  return (
+    getTripDisplayName(t).toLowerCase().includes(lower) ||
+    (t.title || '').toLowerCase().includes(lower) ||
+    (t.destinationName || '').toLowerCase().includes(lower) ||
+    destMatch
+  );
+};
+
 export default function Trips() {
   const navigate = useNavigate();
   const { trips, tripsLoading, deleteTrip, completeTrip } = useTrips();
@@ -118,14 +135,11 @@ export default function Trips() {
           {searchQuery && (
             <p className="text-xs text-[#8B8B8B] px-1">
               Showing results for <span className="text-[#1A1A1A] font-semibold">"{searchQuery}"</span>
-              {' — '}{trips.filter(t => getTripDisplayName(t).toLowerCase().includes(searchQuery.toLowerCase()) || t.destination?.toLowerCase().includes(searchQuery.toLowerCase())).length} found
+              {' — '}{trips.filter(t => matchesTripSearch(t, searchQuery)).length} found
             </p>
           )}
           {/* No results state */}
-          {searchQuery && trips.filter(t =>
-            t.title?.toLowerCase().includes(searchQuery.toLowerCase()) ||
-            t.destination?.toLowerCase().includes(searchQuery.toLowerCase())
-          ).length === 0 ? (
+          {searchQuery && trips.filter(t => matchesTripSearch(t, searchQuery)).length === 0 ? (
             <div className="bg-white rounded-[24px] border border-[#E5E5E7]/60 shadow-sm p-10 text-center flex flex-col items-center justify-center">
               <Search className="w-8 h-8 text-[#E5E5E7] mb-3" />
               <h3 className="text-sm font-bold text-[#1A1A1A]">No trips found for "{searchQuery}"</h3>
@@ -137,11 +151,7 @@ export default function Trips() {
           ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {trips
-            .filter((t) =>
-              !searchQuery ||
-              getTripDisplayName(t).toLowerCase().includes(searchQuery.toLowerCase()) ||
-              t.destination?.toLowerCase().includes(searchQuery.toLowerCase())
-            )
+            .filter((t) => matchesTripSearch(t, searchQuery))
             .map((t) => (
             <div
               key={t._id}

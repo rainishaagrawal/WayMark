@@ -25,7 +25,6 @@ import CurrencyConverter from './pages/CurrencyConverter';
 
 // Module 4: AI Planner & Chat
 import AIPlanner from './pages/AIPlanner';
-import SmartSearch from './pages/SmartSearch';
 import LandmarkRecognition from './pages/LandmarkRecognition';
 
 // Module 5: Trip Management & Execution
@@ -99,7 +98,6 @@ export default function App() {
 
               {/* AI Planner */}
               <Route path="/planner" element={<AIPlanner />} />
-              <Route path="/smart-search" element={<SmartSearch />} />
               <Route path="/landmark" element={<LandmarkRecognition />} />
 
               {/* Trip Execution */}

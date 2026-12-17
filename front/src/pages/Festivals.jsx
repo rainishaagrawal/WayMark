@@ -82,10 +82,23 @@ export default function Festivals() {
                 <input
                   type="text"
                   value={query}
-                  onChange={(e) => setQuery(e.target.value)}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setQuery(val);
+                    if (!val.trim()) fetchFestivals('');
+                  }}
                   placeholder="Search festivals or places..."
-                  className="w-full bg-white/90 backdrop-blur-md text-sm text-[#1A3626] placeholder-[#8B8B8B] pl-11 pr-4 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-white/60 shadow-sm border border-white/60 transition-all"
+                  className="w-full bg-white/90 backdrop-blur-md text-sm text-[#1A3626] placeholder-[#8B8B8B] pl-11 pr-9 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-white/60 shadow-sm border border-white/60 transition-all"
                 />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => { setQuery(''); fetchFestivals(''); }}
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8B8B8B] hover:text-[#1A3626]"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
               </div>
               <button
                 type="submit"

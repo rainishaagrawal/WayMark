@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Heart, MapPin, Search, Loader2, Bookmark, Globe, Sparkles, ArrowRight, MoreHorizontal, CheckCircle2 } from 'lucide-react';
+import { Heart, MapPin, Search, Loader2, Bookmark, Globe, Sparkles, ArrowRight, MoreHorizontal, CheckCircle2, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import api from '../utils/axios';
@@ -79,10 +79,23 @@ export default function Wishlist() {
               <input
                 type="text"
                 value={query}
-                onChange={(e) => setQuery(e.target.value)}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setQuery(val);
+                  if (!val.trim()) fetchWishlist('');
+                }}
                 placeholder="Search your wishlists..."
-                className="w-full bg-white/90 backdrop-blur-md text-sm text-[#1A3626] placeholder-[#8B8B8B] pl-11 pr-4 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-white shadow-sm transition-all border border-white/60"
+                className="w-full bg-white/90 backdrop-blur-md text-sm text-[#1A3626] placeholder-[#8B8B8B] pl-11 pr-9 py-3 rounded-full focus:outline-none focus:ring-2 focus:ring-white shadow-sm transition-all border border-white/60"
               />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => { setQuery(''); fetchWishlist(''); }}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#8B8B8B] hover:text-[#1A3626]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </form>
             <button className="flex items-center gap-2 bg-white/90 backdrop-blur-md border border-white/60 text-[#1A3626] text-xs font-semibold px-4 py-3 rounded-full shadow-sm hover:bg-white transition-all">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z" /></svg>
