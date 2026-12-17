@@ -16,7 +16,7 @@ const CATEGORIES = ['flights', 'hotels', 'food', 'shopping', 'transport', 'activ
 export default function Expenses() {
   const { trips } = useTrips();
   const { user } = useAuth();
-  const { currencyInfo, formatAmount } = useCurrency();
+  const { currencyCode, currencyInfo, formatAmount } = useCurrency();
   const [searchParams] = useSearchParams();
   const [selectedTripId, setSelectedTripId] = useState(searchParams.get('tripId') || '');
   const [activeTab, setActiveTab] = useState('members'); // 'members', 'list', 'analytics'
@@ -52,12 +52,12 @@ export default function Expenses() {
   useEffect(() => {
     if (selectedTripId) fetchExpenses();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedTripId]);
+  }, [selectedTripId, currencyCode]);
 
   const fetchExpenses = async () => {
     setLoading(true);
     try {
-      const res = await api.get(`/expenses/trip/${selectedTripId}`);
+      const res = await api.get(`/expenses/trip/${selectedTripId}?currency=${encodeURIComponent(currencyCode)}`);
       const data = res.data || {};
       setExpenses(data.expenses || []);
       setGroupMembers(data.members || []);
@@ -116,6 +116,7 @@ export default function Expenses() {
         amount: parseFloat(amount),
         category,
         description,
+        currency: currencyCode,
         paidBy: paidByUserId || user?._id,
       });
       

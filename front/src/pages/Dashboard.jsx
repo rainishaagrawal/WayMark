@@ -23,7 +23,7 @@ const getTripDisplayName = (t) => t?.destinationName || t?.title || 'Untitled Tr
 export default function Dashboard() {
   const { user, isNewUser } = useAuth();
   const { trips } = useTrips();
-  const { formatAmount } = useCurrency();
+  const { currencyCode, convertAmount, formatAmount } = useCurrency();
   const navigate = useNavigate();
 
   const [memoriesCount, setMemoriesCount] = useState(0);
@@ -33,10 +33,10 @@ export default function Dashboard() {
   useEffect(() => {
     if (!isNewUser) {
       api.get('/memory').then((res) => setMemoriesCount((res.data || []).length)).catch(() => {});
-      api.get('/analytics/user').then((res) => setAnalytics(res.data)).catch(() => {});
+      api.get(`/analytics/user?currency=${encodeURIComponent(currencyCode)}`).then((res) => setAnalytics(res.data)).catch(() => {});
       api.get('/recommendations/personalized').then((res) => setRecommendations(res.data?.recommendedDestinations || [])).catch(() => {});
     }
-  }, [isNewUser, trips.length]);
+  }, [isNewUser, trips.length, currencyCode]);
 
   const dnaScores = user?.travelDNA?.scores;
   const travelDNARadar = [
@@ -51,7 +51,10 @@ export default function Dashboard() {
     ? Object.entries(analytics.categoryBreakdown || {}).map(([key, value]) => ({ category: CATEGORY_LABELS[key] || key, spent: value }))
     : [];
 
-  const totalPlannedBudget = trips.reduce((acc, t) => acc + (t.budget?.totalAmount || 0), 0);
+  const totalPlannedBudget = trips.reduce(
+    (acc, t) => acc + convertAmount(t.budget?.totalAmount || 0, t.budget?.currency || 'USD'),
+    0
+  );
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -205,7 +208,7 @@ export default function Dashboard() {
                 className="p-4 rounded-2xl bg-[#F5F7F2] border border-[#E5E5E7]/50 hover:border-[#D4AF37]/40 hover:bg-[#FFF6E1] cursor-pointer transition-all flex items-center justify-between gap-4 group"
               >
                 <div className="flex-1">
-                  <h4 className="text-xs font-semibold text-[#2A2A2A] leading-snug">"Plan a 7-day culinary tour in Tokyo under $3000"</h4>
+                  <h4 className="text-xs font-semibold text-[#2A2A2A] leading-snug">"Plan a 7-day culinary tour in Tokyo under {formatAmount(3000, { fromCurrency: 'USD', decimals: 0 })}"</h4>
                   <p className="text-[11px] text-[#8B8B8B] mt-1">Sushi bars, Michelin ramen & traditional tea houses</p>
                 </div>
                 <div className="w-8 h-8 rounded-full bg-white border border-[#E5E5E7]/60 flex items-center justify-center shrink-0 group-hover:border-[#D4AF37]/40 transition-colors shadow-sm">
@@ -349,9 +352,6 @@ export default function Dashboard() {
                           <Calendar className="w-3.5 h-3.5" />
                           {new Date(trip.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </p>
-                        <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#FFF6E1] text-[#C9A227] mt-1.5">
-                          Budget: {formatAmount(trip.budget?.totalAmount || 0)}
-                        </span>
                       </div>
                     </div>
 

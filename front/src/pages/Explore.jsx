@@ -7,6 +7,7 @@ import {
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import api from '../utils/axios';
+import { useCurrency } from '../context/CurrencyContext';
 
 // --- AI-generated trip data for each destination ---
 const AI_TRIPS = [
@@ -236,9 +237,18 @@ function generateDynamicCard(query) {
   return enrichDestination(base);
 }
 
+const formatUsdBudgetRange = (str, formatAmount) => {
+  if (!str) return '';
+  return String(str).replace(/\$([\d,]+)/g, (_, numStr) => {
+    const val = parseFloat(numStr.replace(/,/g, ''));
+    return formatAmount(val, { fromCurrency: 'USD', decimals: 0 });
+  });
+};
+
 // --- Trip Detail Modal ---
 function TripDetailModal({ trip, onClose, onWishlist, isSaved }) {
   const navigate = useNavigate();
+  const { formatAmount } = useCurrency();
   const [activeDay, setActiveDay] = useState(0);
   if (!trip) return null;
 
@@ -294,7 +304,7 @@ function TripDetailModal({ trip, onClose, onWishlist, isSaved }) {
             {[
               { icon: Clock, label: 'Duration', value: trip.duration },
               { icon: Sun, label: 'Best Season', value: trip.bestSeason },
-              { icon: DollarSign, label: 'Est. Budget', value: trip.budget },
+              { icon: DollarSign, label: 'Est. Budget', value: formatUsdBudgetRange(trip.budget, formatAmount) },
             ].map(({ icon: Icon, label, value }) => (
               <div key={label} className="bg-[#F5F7F2] rounded-2xl p-3 text-center border border-[#E5E5E7]/50">
                 <Icon className="w-4 h-4 text-[#355E4B] mx-auto mb-1" />

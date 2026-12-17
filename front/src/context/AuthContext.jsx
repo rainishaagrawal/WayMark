@@ -1,12 +1,14 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import api from '../utils/axios';
 import toast from 'react-hot-toast';
+import { useCurrency } from './CurrencyContext';
 
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const { syncCurrencyFromUser } = useCurrency();
 
   const persistSession = (userData, accessToken) => {
     if (accessToken) localStorage.setItem('voyage_access_token', accessToken);
@@ -30,6 +32,7 @@ export const AuthProvider = ({ children }) => {
       const res = await api.get('/users/profile');
       setUser(res.data);
       persistSession(res.data);
+      if (res.data?.preferredCurrency) syncCurrencyFromUser(res.data.preferredCurrency);
     } catch (error) {
       clearSession();
       setUser(null);
@@ -53,6 +56,7 @@ export const AuthProvider = ({ children }) => {
       const res = await api.get('/users/profile');
       setUser(res.data);
       persistSession(res.data);
+      if (res.data?.preferredCurrency) syncCurrencyFromUser(res.data.preferredCurrency);
       return res.data;
     } catch (error) {
       return null;
@@ -67,6 +71,7 @@ export const AuthProvider = ({ children }) => {
     const { user: userData, accessToken } = res.data;
     persistSession(userData, accessToken);
     setUser(userData);
+    if (userData?.preferredCurrency) syncCurrencyFromUser(userData.preferredCurrency);
     toast.success(`Welcome back, ${userData.name}!`);
     return userData;
   };
@@ -110,6 +115,8 @@ export const AuthProvider = ({ children }) => {
       // Ignore network error on logout - clear local session regardless
     } finally {
       clearSession();
+      localStorage.removeItem('WayMark_currency');
+      syncCurrencyFromUser('USD');
       setUser(null);
       toast.success('Logged out');
     }

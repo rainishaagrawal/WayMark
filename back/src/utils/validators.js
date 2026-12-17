@@ -20,6 +20,7 @@ export const registerSchema = Joi.object({
   }),
   role: Joi.string().valid(...Object.values(USER_ROLES)).optional(),
   preferredLanguage: Joi.string().optional(),
+  preferredCurrency: Joi.string().trim().uppercase().min(3).max(5).optional(),
   budgetPreference: Joi.string().valid("BUDGET", "MODERATE", "LUXURY", "ULTRA_LUXURY").optional(),
   travelInterests: Joi.array().items(Joi.string()).optional(),
   foodPreference: Joi.string().valid("VEGETARIAN", "VEGAN", "HALAL", "KOSHER", "ANYTHING").optional(),
@@ -67,6 +68,7 @@ export const resetPasswordSchema = Joi.object({
 export const updateProfileSchema = Joi.object({
   name: Joi.string().trim().min(2).max(50).optional(),
   preferredLanguage: Joi.string().optional(),
+  preferredCurrency: Joi.string().trim().uppercase().min(3).max(5).optional(),
   budgetPreference: Joi.string().valid("BUDGET", "MODERATE", "LUXURY", "ULTRA_LUXURY").optional(),
   travelInterests: Joi.array().items(Joi.string()).optional(),
   foodPreference: Joi.string().valid("VEGETARIAN", "VEGAN", "HALAL", "KOSHER", "ANYTHING").optional(),

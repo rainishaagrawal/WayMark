@@ -72,6 +72,7 @@ export default function Register() {
         budgetPreference,
         travelStyle,
         foodPreference,
+        preferredCurrency: defaultCurrency,
         avatarFile,
       });
       // Save chosen currency to context + localStorage

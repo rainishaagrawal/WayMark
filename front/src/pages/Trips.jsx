@@ -176,10 +176,7 @@ export default function Trips() {
                   <Calendar className="w-4 h-4 text-[#D4AF37]" /> {formatDateRange(t.startDate, t.endDate)}
                 </p>
                 
-                <div className="mt-4 pt-4 border-t border-[#E5E5E7] flex items-center justify-between text-sm mb-5">
-                  <span className="text-[#8B8B8B]">
-                    Budget: <strong className="text-[#1A1A1A]">{formatAmount(t.budget?.totalAmount || 0)}</strong>
-                  </span>
+                <div className="mt-4 pt-4 border-t border-[#E5E5E7] flex items-center justify-end text-sm mb-5">
                   <span className="text-[#D4AF37] font-bold flex items-center gap-1 group-hover:underline">
                     Details <ArrowUpRight className="w-4 h-4" />
                   </span>

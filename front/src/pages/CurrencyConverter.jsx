@@ -108,6 +108,12 @@ export default function CurrencyConverter() {
   const [amount, setAmount] = useState('1');
   const [fromCurrency, setFromCurrency] = useState(currencyCode || 'USD');
   const [toCurrency, setToCurrency] = useState(currencyCode === 'INR' ? 'USD' : 'INR');
+
+  useEffect(() => {
+    if (!currencyCode) return;
+    setFromCurrency(currencyCode);
+    setToCurrency((prev) => (prev === currencyCode ? (currencyCode === 'INR' ? 'USD' : 'INR') : prev));
+  }, [currencyCode]);
   const [rates, setRates] = useState({});
   const [allRates, setAllRates] = useState({});
   const [loading, setLoading] = useState(false);

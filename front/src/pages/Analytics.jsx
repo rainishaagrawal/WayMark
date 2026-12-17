@@ -16,18 +16,19 @@ const COLORS = {
 const PIE_COLORS = ['#A78BFA', '#60A5FA', '#93C5FD', '#E5E7EB'];
 
 export default function Analytics() {
-  const { formatAmount } = useCurrency();
+  const { currencyCode, formatAmount } = useCurrency();
   const [analytics, setAnalytics] = useState(null);
   const [loading, setLoading] = useState(true);
   const [showOverview, setShowOverview] = useState(false);
 
   useEffect(() => {
     fetchAnalytics();
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currencyCode]);
 
   const fetchAnalytics = async () => {
     try {
-      const res = await api.get('/analytics/user');
+      const res = await api.get(`/analytics/user?currency=${encodeURIComponent(currencyCode)}`);
       setAnalytics(res.data);
     } catch (e) {
       console.error(e);

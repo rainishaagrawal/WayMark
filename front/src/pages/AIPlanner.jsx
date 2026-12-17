@@ -100,6 +100,7 @@ export default function AIPlanner() {
         startDate: manualStart,
         endDate: manualEnd,
         budgetAmount: manualBudget,
+        currency: currencyInfo?.code || 'USD',
         notes: manualNotes,
       });
 

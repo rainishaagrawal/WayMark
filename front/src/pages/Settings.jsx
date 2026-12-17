@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { Settings, Check, DollarSign, Search, Cpu, Sparkles, ChevronRight, ChevronDown } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useCurrency, ALL_CURRENCIES } from '../context/CurrencyContext';
@@ -8,6 +8,10 @@ export default function SettingsPage() {
   const [selectedCode, setSelectedCode] = useState(currencyCode);
   const [aiModel, setAiModel] = useState('GPT-4o & Claude 3.5 Sonnet (Recommended)');
   const [search, setSearch] = useState('');
+
+  useEffect(() => {
+    setSelectedCode(currencyCode);
+  }, [currencyCode]);
 
   const filtered = ALL_CURRENCIES.filter(
     (c) =>

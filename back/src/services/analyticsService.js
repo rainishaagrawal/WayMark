@@ -1,6 +1,8 @@
 import Trip from "../models/Trip.js";
 import Expense from "../models/Expense.js";
 import Analytics from "../models/Analytics.js";
+import User from "../models/User.js";
+import { getUsdExchangeRates, convertCurrency } from "../utils/currencyHelper.js";
 
 const analyticsCache = new Map();
 const CACHE_TTL = 5 * 60 * 1000; // 5 minutes cache to avoid DB spam on every dashboard reload
@@ -11,9 +13,16 @@ const CACHE_TTL = 5 * 60 * 1000; // 5 minutes cache to avoid DB spam on every da
  * whenever a trip is completed, so the dashboard graphs start empty for a
  * new user and fill in automatically as trips happen.
  */
-export const getUserAnalytics = async (userId) => {
+export const getUserAnalytics = async (userId, targetCurrency = null) => {
   const userIdStr = userId.toString();
-  const cached = analyticsCache.get(userIdStr);
+  let displayCurrency = targetCurrency ? String(targetCurrency).toUpperCase() : null;
+  if (!displayCurrency) {
+    const userDoc = await User.findById(userId).select("preferredCurrency");
+    displayCurrency = (userDoc?.preferredCurrency || "USD").toUpperCase();
+  }
+
+  const cacheKey = `${userIdStr}_${displayCurrency}`;
+  const cached = analyticsCache.get(cacheKey);
   if (cached && (Date.now() - cached.timestamp < CACHE_TTL)) {
     return cached.data;
   }
@@ -23,9 +32,17 @@ export const getUserAnalytics = async (userId) => {
     Expense.find({ paidBy: userId }),
   ]);
 
+  const needsConversion = expenses.some((e) => (e.currency || "USD").toUpperCase() !== displayCurrency);
+  const rates = needsConversion ? await getUsdExchangeRates() : null;
+  const round2 = (n) => Math.round(n * 100) / 100;
+
   const totalTripsCount = trips.length;
   const completedTripsCount = trips.filter((t) => t.status === "COMPLETED").length;
-  const totalExpensesAmount = expenses.reduce((sum, item) => sum + item.amount, 0);
+  const convertedAmounts = expenses.map((item) => ({
+    item,
+    amount: round2(convertCurrency(item.amount, item.currency || "USD", displayCurrency, rates)),
+  }));
+  const totalExpensesAmount = round2(convertedAmounts.reduce((sum, entry) => sum + entry.amount, 0));
 
   const countriesSet = new Set();
   const travelTimeline = [];
@@ -45,13 +62,13 @@ export const getUserAnalytics = async (userId) => {
   const currentYear = new Date().getFullYear();
   const monthlySpending = Array(12).fill(0);
 
-  const categoryBreakdown = expenses.reduce(
-    (acc, item) => {
-      acc[item.category] = (acc[item.category] || 0) + item.amount;
+  const categoryBreakdown = convertedAmounts.reduce(
+    (acc, { item, amount }) => {
+      acc[item.category] = round2((acc[item.category] || 0) + amount);
       
       const expDate = new Date(item.date);
       if (expDate.getFullYear() === currentYear) {
-        monthlySpending[expDate.getMonth()] += item.amount;
+        monthlySpending[expDate.getMonth()] = round2(monthlySpending[expDate.getMonth()] + amount);
       }
       
       return acc;
@@ -75,8 +92,8 @@ export const getUserAnalytics = async (userId) => {
     { upsert: true, new: true }
   );
 
-  const result = { ...analytics.toObject(), monthlySpending, topDestinations };
-  analyticsCache.set(userIdStr, { data: result, timestamp: Date.now() });
+  const result = { ...analytics.toObject(), currency: displayCurrency, monthlySpending, topDestinations };
+  analyticsCache.set(cacheKey, { data: result, timestamp: Date.now() });
 
   // Return extra dynamic fields not stored in the schema
   return result;
@@ -84,5 +101,10 @@ export const getUserAnalytics = async (userId) => {
 
 // Also export a helper to clear cache when trips or expenses change
 export const clearUserAnalyticsCache = (userId) => {
-  analyticsCache.delete(userId.toString());
+  const prefix = `${userId.toString()}_`;
+  for (const key of analyticsCache.keys()) {
+    if (key === userId.toString() || key.startsWith(prefix)) {
+      analyticsCache.delete(key);
+    }
+  }
 };

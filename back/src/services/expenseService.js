@@ -6,6 +6,8 @@ import GroupMember from "../models/GroupMember.js";
 import User from "../models/User.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
+import { getUsdExchangeRates, convertCurrency } from "../utils/currencyHelper.js";
+import { clearUserAnalyticsCache } from "./analyticsService.js";
 
 export const addExpense = async (userId, expenseData) => {
   const { tripId, amount, category, description, currency, date, paidBy } = expenseData;
@@ -29,6 +31,11 @@ export const addExpense = async (userId, expenseData) => {
 
   // Payer can be specified (e.g. logging an expense paid by another member), defaulting to current user
   const payerId = paidBy || userId;
+  let resolvedCurrency = currency;
+  if (!resolvedCurrency) {
+    const u = await User.findById(userId).select("preferredCurrency");
+    resolvedCurrency = u?.preferredCurrency || "USD";
+  }
 
   const expense = await Expense.create({
     trip: tripId,
@@ -36,11 +43,13 @@ export const addExpense = async (userId, expenseData) => {
     amount,
     category,
     description,
-    currency: currency || "USD",
+    currency: String(resolvedCurrency).toUpperCase(),
     date: date || new Date(),
   });
 
   await Trip.findByIdAndUpdate(tripId, { $inc: { "budget.spentAmount": amount } });
+  clearUserAnalyticsCache(userId);
+  clearUserAnalyticsCache(payerId);
 
   const populatedExpense = await Expense.findById(expense._id).populate("paidBy", "name email avatar");
   return populatedExpense;
@@ -61,6 +70,8 @@ export const deleteExpense = async (expenseId, userId) => {
   await Trip.findByIdAndUpdate(expense.trip, { $inc: { "budget.spentAmount": -expense.amount } });
   await ExpenseSplit.deleteMany({ expense: expenseId });
   await expense.deleteOne();
+  clearUserAnalyticsCache(userId);
+  clearUserAnalyticsCache(expense.paidBy);
 
   return { message: "Expense deleted successfully" };
 };
@@ -92,12 +103,31 @@ export const settleExpenseSplit = async (splitId) => {
   return split;
 };
 
-export const getTripExpenses = async (tripId) => {
+export const getTripExpenses = async (tripId, targetCurrency = "USD") => {
   const trip = await Trip.findById(tripId);
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
 
-  const expenses = await Expense.find({ trip: tripId }).populate("paidBy", "name email avatar").sort({ date: -1 });
-  const totalSpent = expenses.reduce((sum, item) => sum + item.amount, 0);
+  const displayCurrency = String(targetCurrency || "USD").toUpperCase();
+  const rawExpenses = await Expense.find({ trip: tripId }).populate("paidBy", "name email avatar").sort({ date: -1 });
+
+  const needsConversion = rawExpenses.some((e) => (e.currency || "USD").toUpperCase() !== displayCurrency);
+  const rates = needsConversion ? await getUsdExchangeRates() : null;
+
+  const round2 = (n) => Math.round(n * 100) / 100;
+  const expenses = rawExpenses.map((e) => {
+    const obj = e.toObject();
+    const expCurrency = (obj.currency || "USD").toUpperCase();
+    const convertedAmount = round2(convertCurrency(obj.amount, expCurrency, displayCurrency, rates));
+    return {
+      ...obj,
+      originalAmount: obj.amount,
+      originalCurrency: expCurrency,
+      amount: convertedAmount,
+      currency: displayCurrency,
+    };
+  });
+
+  const totalSpent = round2(expenses.reduce((sum, item) => sum + item.amount, 0));
 
   // Determine group members for this trip
   const groupTrip = await GroupTrip.findOne({ trip: tripId });
@@ -125,12 +155,21 @@ export const getTripExpenses = async (tripId) => {
 
   // Fetch all custom splits for these expenses
   const expenseIds = expenses.map(e => e._id);
-  const splits = await ExpenseSplit.find({ expense: { $in: expenseIds } });
+  const rawSplits = await ExpenseSplit.find({ expense: { $in: expenseIds } });
+  const expenseCurrencyMap = new Map(expenses.map((e) => [e._id.toString(), e.originalCurrency || "USD"]));
+  const splits = rawSplits.map((s) => {
+    const obj = s.toObject();
+    const origCur = expenseCurrencyMap.get(obj.expense.toString()) || "USD";
+    return {
+      ...obj,
+      splitAmount: round2(convertCurrency(obj.splitAmount, origCur, displayCurrency, rates)),
+    };
+  });
 
   // Group expenses by member
   const memberExpenses = members.map((member) => {
     const userExpenses = expenses.filter((e) => e.paidBy && e.paidBy._id.toString() === member._id.toString());
-    const totalPaid = userExpenses.reduce((sum, e) => sum + e.amount, 0);
+    const totalPaid = round2(userExpenses.reduce((sum, e) => sum + e.amount, 0));
     
     let totalShare = 0;
     expenses.forEach(e => {
@@ -158,7 +197,7 @@ export const getTripExpenses = async (tripId) => {
   });
 
   const categoryBreakdown = expenses.reduce((acc, item) => {
-    acc[item.category] = (acc[item.category] || 0) + item.amount;
+    acc[item.category] = round2((acc[item.category] || 0) + item.amount);
     return acc;
   }, {});
 
@@ -189,6 +228,7 @@ export const getTripExpenses = async (tripId) => {
   }
 
   return {
+    currency: displayCurrency,
     expenses,
     members,
     totalSpent,

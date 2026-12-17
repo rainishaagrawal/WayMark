@@ -26,7 +26,8 @@ export const settleExpenseController = asyncHandler(async (req, res) => {
 });
 
 export const getTripExpensesController = asyncHandler(async (req, res) => {
-  const summary = await expenseService.getTripExpenses(req.params.tripId);
+  const targetCurrency = req.query.currency || req.user?.preferredCurrency || "USD";
+  const summary = await expenseService.getTripExpenses(req.params.tripId, targetCurrency);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, summary, "Trip expenses retrieved successfully"));
 });
 

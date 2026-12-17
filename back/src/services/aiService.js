@@ -59,14 +59,18 @@ export const generateTripItinerary = async (userId, tripData) => {
   }
 
   const diffDays = Math.ceil(Math.abs(end - start) / (1000 * 60 * 60 * 24)) + 1;
+
+  const userRecord = await User.findById(userId);
+  const currency = (tripData.currency || userRecord?.preferredCurrency || "USD").toUpperCase();
   
   // --- GLOBAL CACHE & SLICING LOGIC ---
   if (destination) {
     const tenDaysAgo = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000);
-    // Find the latest public trip to this destination generated in the last 10 days
+    // Find the latest public trip to this destination generated in the last 10 days in matching currency
     const cachedTrip = await Trip.findOne({ 
       destination: destination._id, 
       status: "PLANNED",
+      "budget.currency": currency,
       createdAt: { $gte: tenDaysAgo }
     }).sort({ createdAt: -1 });
 
@@ -80,13 +84,16 @@ export const generateTripItinerary = async (userId, tripData) => {
         const newTrip = await Trip.create({
           user: userId,
           destination: destination._id,
+          destinationName,
           title: cachedTrip.title,
-          summary: cachedTrip.summary,
+          notes: cachedTrip.notes || "",
           startDate,
           endDate,
-          budget,
-          budgetAmount: tripData.budgetAmount || 0,
-          currency: tripData.currency || "USD",
+          budget: {
+            totalAmount: tripData.budgetAmount ? Number(tripData.budgetAmount) : (cachedTrip.budget?.totalAmount || 0),
+            spentAmount: 0,
+            currency,
+          },
           bannerImage: cachedTrip.bannerImage,
           aiMeta: cachedTrip.aiMeta,
           status: "PLANNED",
@@ -142,9 +149,6 @@ export const generateTripItinerary = async (userId, tripData) => {
   // --- END CACHE LOGIC ---
 
   const numDays = Math.min(Math.max(diffDays, 1), 14);
-
-  const userRecord = await User.findById(userId);
-  const currency = tripData.currency || userRecord?.preferredCurrency || "USD";
 
   const prompt = buildItineraryPrompt({
     destination: destinationName,
@@ -223,7 +227,8 @@ export const generateTripItinerary = async (userId, tripData) => {
     endDate: end,
     budget: { 
       totalAmount: tripData.budgetAmount ? parseBudget(tripData.budgetAmount) : parseBudget(aiResult.estimatedTotalBudget || aiResult.estimatedTotalBudgetUSD || 0), 
-      spentAmount: 0 
+      spentAmount: 0,
+      currency,
     },
     status: "PLANNED",
     notes: aiResult.summary || "",
@@ -324,6 +329,8 @@ export const generateTripItinerary = async (userId, tripData) => {
  */
 export const createManualTrip = async (userId, tripData) => {
   const { title, destinationName, startDate, endDate, budgetAmount, notes, bannerImage } = tripData;
+  const userRecord = await User.findById(userId).select("preferredCurrency");
+  const currency = (tripData.currency || userRecord?.preferredCurrency || "USD").toUpperCase();
 
   let destination = null;
   try {
@@ -350,7 +357,7 @@ export const createManualTrip = async (userId, tripData) => {
     destination: destination?._id || null,
     startDate: start,
     endDate: end,
-    budget: { totalAmount: parseFloat(budgetAmount) || 1000, spentAmount: 0 },
+    budget: { totalAmount: parseFloat(budgetAmount) || 1000, spentAmount: 0, currency },
     status: "PLANNED",
     notes: notes || "",
     bannerImage: bannerImage || getDestinationImage(destinationName || ""),

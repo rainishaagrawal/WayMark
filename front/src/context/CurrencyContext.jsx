@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import api from '../utils/axios';
 
 export const ALL_CURRENCIES = [
@@ -58,27 +58,102 @@ export const ALL_CURRENCIES = [
 const CurrencyContext = createContext(null);
 
 const DEFAULT_CODE = 'USD';
+const RATES_CACHE_KEY = 'WayMark_usd_rates';
+const RATES_TTL_MS = 6 * 60 * 60 * 1000;
 
 export function CurrencyProvider({ children }) {
   const [currencyCode, setCurrencyCode] = useState(() => {
     return localStorage.getItem('WayMark_currency') || DEFAULT_CODE;
   });
 
+  const [usdRates, setUsdRates] = useState(() => {
+    try {
+      const raw = localStorage.getItem(RATES_CACHE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.rates && Date.now() - parsed.timestamp < RATES_TTL_MS) {
+          return parsed.rates;
+        }
+      }
+    } catch (_) {}
+    return null;
+  });
+
+  useEffect(() => {
+    if (usdRates) return;
+    let cancelled = false;
+
+    const loadRates = async () => {
+      let ratesData = null;
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/USD');
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.result === 'success' && data?.rates) ratesData = data.rates;
+        }
+      } catch (_) {}
+
+      if (!ratesData) {
+        try {
+          const res = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json');
+          if (res.ok) {
+            const data = await res.json();
+            const inner = data?.usd || {};
+            ratesData = Object.fromEntries(Object.entries(inner).map(([k, v]) => [k.toUpperCase(), v]));
+          }
+        } catch (_) {}
+      }
+
+      if (!cancelled && ratesData) {
+        setUsdRates(ratesData);
+        try {
+          localStorage.setItem(RATES_CACHE_KEY, JSON.stringify({ rates: ratesData, timestamp: Date.now() }));
+        } catch (_) {}
+      }
+    };
+
+    loadRates();
+    return () => { cancelled = true; };
+  }, [usdRates]);
+
   const currencyInfo = ALL_CURRENCIES.find((c) => c.code === currencyCode) ||
     ALL_CURRENCIES[0];
 
+  const syncCurrencyFromUser = useCallback((code) => {
+    if (!code) return;
+    const upper = String(code).toUpperCase();
+    setCurrencyCode(upper);
+    localStorage.setItem('WayMark_currency', upper);
+  }, []);
+
   const setDefaultCurrency = (code) => {
-    setCurrencyCode(code);
-    localStorage.setItem('WayMark_currency', code);
+    const upper = String(code).toUpperCase();
+    setCurrencyCode(upper);
+    localStorage.setItem('WayMark_currency', upper);
 
     // Synchronize to user profile if logged in
-    api.patch('/users/profile', { preferredCurrency: code }).catch(() => {});
+    return api.patch('/users/profile', { preferredCurrency: upper }).catch(() => {});
   };
 
-  // Format a number using the user's default currency
-  const formatAmount = (amount, opts = {}) => {
+  const convertAmount = useCallback((amount, fromCurrency = 'USD', toCurrency = currencyCode) => {
     const num = parseFloat(amount) || 0;
-    const { showSymbol = true, decimals = 2 } = opts;
+    const from = String(fromCurrency || 'USD').toUpperCase();
+    const to = String(toCurrency || currencyCode).toUpperCase();
+
+    if (from === to || !usdRates) return num;
+
+    const fromRate = from === 'USD' ? 1 : usdRates[from];
+    const toRate = to === 'USD' ? 1 : usdRates[to];
+    if (!fromRate || !toRate) return num;
+
+    return (num / fromRate) * toRate;
+  }, [currencyCode, usdRates]);
+
+  // Format a number using the user's default currency (converts if fromCurrency is given)
+  const formatAmount = (amount, opts = {}) => {
+    const { showSymbol = true, decimals = 2, fromCurrency } = opts;
+    const rawNum = parseFloat(amount) || 0;
+    const num = fromCurrency ? convertAmount(rawNum, fromCurrency, currencyCode) : rawNum;
     const formatted = num.toLocaleString('en-US', {
       minimumFractionDigits: decimals,
       maximumFractionDigits: decimals,
@@ -92,7 +167,10 @@ export function CurrencyProvider({ children }) {
         currencyCode,
         currencyInfo,
         setDefaultCurrency,
+        syncCurrencyFromUser,
+        convertAmount,
         formatAmount,
+        usdRates,
         allCurrencies: ALL_CURRENCIES,
       }}
     >

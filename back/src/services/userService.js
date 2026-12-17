@@ -5,6 +5,7 @@ import { uploadFileToCloud } from "./uploadService.js";
 import { findOrCreateDestinationByName } from "./destinationService.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
+import { clearUserAnalyticsCache } from "./analyticsService.js";
 
 export const getUserProfile = async (userId) => {
   const user = await User.findById(userId).populate("travelDNA").select("-password -refreshToken");
@@ -15,6 +16,9 @@ export const getUserProfile = async (userId) => {
 export const updateUserProfile = async (userId, updateData) => {
   const user = await User.findByIdAndUpdate(userId, { $set: updateData }, { new: true, runValidators: true }).select("-password -refreshToken");
   if (!user) throw new ApiError(HTTP_STATUS.NOT_FOUND, "User profile not found");
+  if (updateData.preferredCurrency) {
+    clearUserAnalyticsCache(userId);
+  }
   return user;
 };
 
