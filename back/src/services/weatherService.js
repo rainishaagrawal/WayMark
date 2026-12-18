@@ -7,8 +7,10 @@ const OPEN_METEO_BASE_URL = "https://api.open-meteo.com/v1/forecast";
 const weatherCache = new Map();
 const WEATHER_CACHE_TTL = 30 * 60 * 1000; // 30 minutes cache for weather to avoid spamming the Open-Meteo API
 
+const hasCoord = (v) => v !== undefined && v !== null && v !== "" && !Number.isNaN(Number(v));
+
 export const getCurrentWeather = async ({ lat, lon }) => {
-  if (!lat || !lon) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Latitude and Longitude are required");
+  if (!hasCoord(lat) || !hasCoord(lon)) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Latitude and Longitude are required");
   
   const cacheKey = `current_${lat}_${lon}`;
   const cached = weatherCache.get(cacheKey);
@@ -39,7 +41,7 @@ export const getCurrentWeather = async ({ lat, lon }) => {
 };
 
 export const getWeatherForecast = async ({ lat, lon, days = 7 }) => {
-  if (!lat || !lon) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Latitude and Longitude are required");
+  if (!hasCoord(lat) || !hasCoord(lon)) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Latitude and Longitude are required");
   
   const cacheKey = `forecast_${lat}_${lon}_${days}`;
   const cached = weatherCache.get(cacheKey);
@@ -52,7 +54,7 @@ export const getWeatherForecast = async ({ lat, lon, days = 7 }) => {
       params: {
         latitude: lat,
         longitude: lon,
-        daily: "weathercode,temperature_2m_max,temperature_2m_min,rain_sum,windspeed_10m_max",
+        daily: "weathercode,temperature_2m_max,temperature_2m_min,rain_sum,windspeed_10m_max,uv_index_max,relative_humidity_2m_mean",
         timezone: "auto",
         forecast_days: days,
       },
@@ -65,6 +67,8 @@ export const getWeatherForecast = async ({ lat, lon, days = 7 }) => {
       tempMin: daily.temperature_2m_min?.[index],
       rainSum: daily.rain_sum?.[index],
       windSpeedMax: daily.windspeed_10m_max?.[index],
+      uvIndex: daily.uv_index_max?.[index] !== undefined ? Math.round(daily.uv_index_max[index]) : undefined,
+      humidity: daily.relative_humidity_2m_mean?.[index] !== undefined ? Math.round(daily.relative_humidity_2m_mean[index]) : undefined,
     }));
     const result = { forecast };
     weatherCache.set(cacheKey, { data: result, timestamp: Date.now() });
