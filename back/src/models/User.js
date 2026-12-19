@@ -43,6 +43,10 @@ const userSchema = new mongoose.Schema(
     tripsCompletedCount: { type: Number, default: 0 },
 
     refreshToken: { type: String, select: false },
+    passwordReset: {
+      hash: { type: String, select: false },
+      expiresAt: { type: Date, select: false },
+    },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true }

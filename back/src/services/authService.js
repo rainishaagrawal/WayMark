@@ -1,7 +1,8 @@
+import crypto from "crypto";
 import User from "../models/User.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS, USER_ROLES } from "../constants.js";
-import { verifyRefreshToken, verifyAccessToken } from "../utils/jwtHelper.js";
+import { verifyRefreshToken } from "../utils/jwtHelper.js";
 import { sendVerificationEmail, sendPasswordResetEmail } from "../utils/emailHelper.js";
 import { createNotification } from "./notificationService.js";
 
@@ -92,21 +93,44 @@ export const verifyEmail = async (token) => {
 };
 
 export const forgotPassword = async (email) => {
-  const user = await User.findOne({ email });
-  if (!user) throw new ApiError(HTTP_STATUS.NOT_FOUND, "User with this email does not exist");
+  const normalizedEmail = String(email || "").trim().toLowerCase();
+  const user = await User.findOne({ email: normalizedEmail });
 
-  const resetToken = user.generateAccessToken();
-  await sendPasswordResetEmail(user.email, resetToken);
+  if (user && user.isActive) {
+    const rawToken = crypto.randomBytes(32).toString("hex");
+    const hash = crypto.createHash("sha256").update(rawToken).digest("hex");
+    user.passwordReset = {
+      hash,
+      expiresAt: new Date(Date.now() + 15 * 60 * 1000),
+    };
+    await user.save({ validateBeforeSave: false });
+    sendPasswordResetEmail(user.email, rawToken).catch((err) =>
+      console.error("Password reset email error:", err.message)
+    );
+  }
 
-  return { message: "Password reset instructions sent to your email" };
+  return { message: "If that email exists, we sent a password reset link." };
 };
 
 export const resetPassword = async (token, newPassword) => {
-  const decoded = verifyAccessToken(token);
-  const user = await User.findById(decoded?._id);
-  if (!user) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Invalid token or user does not exist");
+  const rawToken = String(token || "").trim();
+  if (!rawToken) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Reset token is required");
+  }
+
+  const hash = crypto.createHash("sha256").update(rawToken).digest("hex");
+  const user = await User.findOne({
+    "passwordReset.hash": hash,
+    "passwordReset.expiresAt": { $gt: new Date() },
+  }).select("+passwordReset.hash +passwordReset.expiresAt +refreshToken");
+
+  if (!user) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Invalid or expired reset token");
+  }
 
   user.password = newPassword;
+  user.passwordReset = undefined;
+  user.refreshToken = undefined;
   await user.save();
 
   return { message: "Password reset successful. You can now login with your new password." };
