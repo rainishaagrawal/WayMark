@@ -195,17 +195,17 @@ describe("Phase 4 (P3-1, F3, F6, F7, F9): Polish & Defense-in-Depth", () => {
     expect(newJoin.status).toBe(200);
   });
 
-  test("Festivals (P2-10, P1-3, P3): seeds 150 global festivals with current year & non-SVG images, caps limit<=100, and guards NoSQL/ReDoS queries", async () => {
+  test("Festivals (P2-10, P1-3, P3): seeds 172 global festivals with current year & non-SVG images, caps limit<=100, and guards NoSQL/ReDoS queries", async () => {
     const page1 = await request(app).get("/api/v1/festivals?page=1&limit=1000000");
     expect(page1.status).toBe(200);
     expect(page1.body.data.pagination.limit).toBe(100);
-    expect(page1.body.data.pagination.total).toBe(150);
+    expect(page1.body.data.pagination.total).toBe(172);
     expect(page1.body.data.pagination.totalPages).toBe(2);
     expect(page1.body.data.festivals).toHaveLength(100);
 
     const page2 = await request(app).get("/api/v1/festivals?page=2&limit=100");
     expect(page2.status).toBe(200);
-    expect(page2.body.data.festivals).toHaveLength(50);
+    expect(page2.body.data.festivals).toHaveLength(72);
 
     const currentYear = new Date().getFullYear();
     const allFestivals = [...page1.body.data.festivals, ...page2.body.data.festivals];
@@ -215,14 +215,14 @@ describe("Phase 4 (P3-1, F3, F6, F7, F9): Polish & Defense-in-Depth", () => {
     // NoSQL operator object in category query must be ignored safely
     const opCatRes = await request(app).get("/api/v1/festivals?category[$ne]=CULTURAL&limit=10");
     expect(opCatRes.status).toBe(200);
-    expect(opCatRes.body.data.pagination.total).toBe(150);
+    expect(opCatRes.body.data.pagination.total).toBe(172);
 
     // Array query param & ReDoS pattern in search must not crash
     const arrSearch = await request(app).get("/api/v1/festivals/search?q[]=diwali");
     expect(arrSearch.status).toBe(200);
 
-    const regexSearch = await request(app).get("/api/v1/festivals/search?q=Timkat");
+    const regexSearch = await request(app).get("/api/v1/festivals/search?q=Surajkund");
     expect(regexSearch.status).toBe(200);
-    expect(regexSearch.body.data.festivals.some((f) => f.name === "Timkat")).toBe(true);
+    expect(regexSearch.body.data.festivals.some((f) => f.name === "Surajkund International Crafts Mela")).toBe(true);
   });
 });
