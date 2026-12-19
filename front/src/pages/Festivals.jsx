@@ -35,11 +35,22 @@ export default function Festivals() {
   const fetchFestivals = async (q) => {
     setLoading(true);
     try {
-      const endpoint = q
-        ? `/festivals/search?q=${encodeURIComponent(q)}`
-        : '/festivals?limit=100';
-      const res = await api.get(endpoint);
-      setFestivals(res.data?.festivals || []);
+      if (q) {
+        const res = await api.get(`/festivals/search?q=${encodeURIComponent(q)}`);
+        setFestivals(res.data?.festivals || []);
+        return;
+      }
+
+      const firstRes = await api.get('/festivals?page=1&limit=100');
+      const all = [...(firstRes.data?.festivals || [])];
+      const totalPages = firstRes.data?.pagination?.totalPages || 1;
+
+      for (let page = 2; page <= Math.min(totalPages, 5); page++) {
+        const nextRes = await api.get(`/festivals?page=${page}&limit=100`);
+        all.push(...(nextRes.data?.festivals || []));
+      }
+
+      setFestivals(all);
     } catch (e) {
       setFestivals([]);
     } finally {

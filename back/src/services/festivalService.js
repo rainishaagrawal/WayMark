@@ -210,7 +210,57 @@ const CURATED_FESTIVALS = [
   { name: "Tapati Rapa Nui", destinationName: "Easter Island, Chile", description: "Vibrant Polynesian cultural festival celebrating Rapa Nui heritage through music, dance, body art, and traditional sports.", start: "2026-02-01", end: "2026-02-14", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/5/50/AhuTongariki.JPG" },
   { name: "Taste of London", destinationName: "London, UK", description: "Open-air culinary showcase in Regent's Park featuring top London chefs, tasting plates, and artisan drinks.", start: "2026-06-17", end: "2026-06-21", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/London_2018_March_IMG_0663.jpg/960px-London_2018_March_IMG_0663.jpg" },
   { name: "Dubai Food Festival", destinationName: "Dubai, UAE", description: "Citywide gastronomic celebration highlighting Emirati heritage, beach canteens, and Michelin-starred dining.", start: "2026-04-24", end: "2026-05-10", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Luqaimat.jpg" },
-  { name: "Singapore Food Festival", destinationName: "Singapore, Singapore", description: "Celebration of Singapore's multicultural culinary heritage from UNESCO-recognized hawker stalls to modern dining.", start: "2026-07-10", end: "2026-07-26", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Smith_Street_2.JPG" }
+  { name: "Singapore Food Festival", destinationName: "Singapore, Singapore", description: "Celebration of Singapore's multicultural culinary heritage from UNESCO-recognized hawker stalls to modern dining.", start: "2026-07-10", end: "2026-07-26", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Smith_Street_2.JPG" },
+  { name: "Dragon Boat Festival", destinationName: "Hong Kong, China", description: "Traditional Chinese holiday featuring thrilling dragon boat races, festive drums, and sticky rice zongzi dumplings.", start: "2026-06-19", end: "2026-06-19", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/6/6a/Qing_Dynasty_Dragon_Boat_Festival.jpg" },
+  { name: "Mid-Autumn Festival", destinationName: "Hong Kong, China", description: "Harvest moon celebration marked by glowing paper lanterns, fire dragon dances, and traditional mooncakes.", start: "2026-09-25", end: "2026-09-25", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Mid-Autumn_Festival-beijing.jpg/960px-Mid-Autumn_Festival-beijing.jpg" },
+  { name: "Nowruz (Persian New Year)", destinationName: "Shiraz, Iran", description: "UNESCO-recognised vernal equinox New Year celebrating spring renewal, Haft-sin tables, and family feasts.", start: "2026-03-20", end: "2026-04-01", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Haft-sin%2C_Nowruz%2C_Still-life-3205068.jpg/960px-Haft-sin%2C_Nowruz%2C_Still-life-3205068.jpg" },
+  { name: "Nyepi (Day of Silence)", destinationName: "Bali, Indonesia", description: "Sacred Balinese New Year preceded by towering Ogoh-Ogoh parades and followed by a peaceful island-wide day of silence.", start: "2026-03-19", end: "2026-03-20", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Sanur_Beach.JPG/960px-Sanur_Beach.JPG" },
+  { name: "Kandy Esala Perahera", destinationName: "Kandy, Sri Lanka", description: "Historic Sri Lankan Buddhist pageant featuring caparisoned elephants, Kandyan dancers, and torchbearers.", start: "2026-08-15", end: "2026-08-25", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Perahara2.jpg/960px-Perahara2.jpg" },
+  { name: "Aomori Nebuta Matsuri", destinationName: "Aomori, Japan", description: "Spectacular summer fire festival showcasing giant illuminated warrior lantern floats and rhythmic taiko drums.", start: "2026-08-02", end: "2026-08-07", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Aomori_Nebuta_Festival_Float_August_2006.jpg/960px-Aomori_Nebuta_Festival_Float_August_2006.jpg" },
+  { name: "Awa Odori", destinationName: "Tokushima, Japan", description: "Japan's largest traditional street dance festival with thousands of costumed dancers and lively shamisen music.", start: "2026-08-12", end: "2026-08-15", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Awa_Odori_Tokushima_Aug2009.jpg/960px-Awa_Odori_Tokushima_Aug2009.jpg" },
+  { name: "Obon Festival", destinationName: "Kyoto, Japan", description: "Traditional Japanese Buddhist observance honoring ancestors with folk dances and floating lanterns.", start: "2026-08-13", end: "2026-08-16", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/f/f1/Osurasma%2C_or_praying_a_soul_out_of_purgatory-J._M._W._Silver.jpg" },
+  { name: "Yi Peng Lantern Festival", destinationName: "Chiang Mai, Thailand", description: "Breathtaking Northern Thai celebration where thousands of glowing paper lanterns drift into the night sky.", start: "2026-11-24", end: "2026-11-25", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/LK_03_loy_krathong_yi_peng_san_sai.jpg/960px-LK_03_loy_krathong_yi_peng_san_sai.jpg" },
+  { name: "Sinulog Festival", destinationName: "Cebu, Philippines", description: "Grand Filipino cultural and religious street carnival famed for colorful costumes and synchronized street dancing.", start: "2026-01-18", end: "2026-01-18", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Viva_for_Ni%C3%B1o.jpg/960px-Viva_for_Ni%C3%B1o.jpg" },
+  { name: "Maha Shivaratri", destinationName: "Varanasi, India", description: "Sacred Hindu night festival honoring Lord Shiva with all-night temple vigils, chants, and riverfront rituals.", start: "2026-02-15", end: "2026-02-16", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/02_Mahashivratree_festival.JPG/960px-02_Mahashivratree_festival.JPG" },
+  { name: "Khajuraho Dance Festival", destinationName: "Khajuraho, India", description: "Renowned weeklong classical Indian dance showcase staged against the illuminated UNESCO temples of Khajuraho.", start: "2026-02-20", end: "2026-02-26", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/1_Khajuraho.jpg/960px-1_Khajuraho.jpg" },
+  { name: "Naadam Festival", destinationName: "Ulaanbaatar, Mongolia", description: "Mongolia's historic UNESCO-listed midsummer festival featuring wrestling, cross-country horse racing, and archery.", start: "2026-07-11", end: "2026-07-15", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Naadam_Festival_2024_Opening_Ceremony.jpg/960px-Naadam_Festival_2024_Opening_Ceremony.jpg" },
+  { name: "King's Day (Koningsdag)", destinationName: "Amsterdam, Netherlands", description: "Nationwide Dutch celebration turning Amsterdam's canals and streets into a sea of orange with boats and music.", start: "2026-04-27", end: "2026-04-27", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/4/43/Amsterdam%27s_Canals.jpg" },
+  { name: "Fete des Lumieres (Festival of Lights)", destinationName: "Lyon, France", description: "Famous four-night light art festival illuminating Lyon's historic monuments and squares for millions of visitors.", start: "2026-12-05", end: "2026-12-08", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/F%C3%AAte_des_Lumi%C3%A8res_%28Lyon%2C_2024%2C_place_Bellecour%29.jpg/960px-F%C3%AAte_des_Lumi%C3%A8res_%28Lyon%2C_2024%2C_place_Bellecour%29.jpg" },
+  { name: "Nice Carnival", destinationName: "Nice, France", description: "One of the world's oldest winter carnivals featuring giant papier-mache floats and Mediterranean flower battles.", start: "2026-02-11", end: "2026-03-01", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/Floats_at_the_2010_Nice_carnaval.JPG/960px-Floats_at_the_2010_Nice_carnaval.JPG" },
+  { name: "Berlinale (Berlin Film Festival)", destinationName: "Berlin, Germany", description: "One of Europe's premier international film festivals showcasing world cinema and Golden Bear awards.", start: "2026-02-12", end: "2026-02-22", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Berlin_-_Potsdamer_Platz_-_2016.jpg/960px-Berlin_-_Potsdamer_Platz_-_2016.jpg" },
+  { name: "Venice International Film Festival", destinationName: "Venice, Italy", description: "The world's oldest film festival hosted on Venice's Lido, celebrated for red-carpet premieres and cinema history.", start: "2026-09-02", end: "2026-09-12", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/8/8c/Festival_di_Venezia_2018.jpg" },
+  { name: "TIFF (Toronto International Film Festival)", destinationName: "Toronto, Canada", description: "Massive publicly attended global film festival turning downtown Toronto into a premier cinema hub.", start: "2026-09-10", end: "2026-09-20", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/dc/Shiny_buildings_in_Toronto.jpg/960px-Shiny_buildings_in_Toronto.jpg" },
+  { name: "Palio di Siena", destinationName: "Siena, Italy", description: "Centuries-old medieval bareback horse race held twice every summer in Siena's historic Piazza del Campo.", start: "2026-07-02", end: "2026-08-16", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/f/f1/Palio_di_Siena_2008_%282%29.jpg" },
+  { name: "Ivrea Battle of the Oranges", destinationName: "Ivrea, Italy", description: "Italy's famed historic carnival culminating in a dramatic citywide orange-throwing spectacle.", start: "2026-02-14", end: "2026-02-17", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Ivrea_carnevale.jpg" },
+  { name: "Alba White Truffle Fair", destinationName: "Alba, Italy", description: "Renowned autumn gastronomic fair celebrating rare Piedmont white truffles, tastings, and fine regional wines.", start: "2026-10-10", end: "2026-12-06", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/c/c9/Truffle_washed_and_cut.jpg" },
+  { name: "Semana Santa in Seville", destinationName: "Seville, Spain", description: "Solemn and ornate Holy Week processions winding through Seville's historic streets by candlelight.", start: "2026-03-29", end: "2026-04-05", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/SemanaSantaSevillaLaLanzada.jpeg/960px-SemanaSantaSevillaLaLanzada.jpeg" },
+  { name: "Feria de Abril", destinationName: "Seville, Spain", description: "Joyous weeklong Andalusian spring fair filled with flamenco dancing, horse carriages, and festive casetas.", start: "2026-04-21", end: "2026-04-26", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/19495423168_c324d53029_o_feria_abril_2013.jpg/960px-19495423168_c324d53029_o_feria_abril_2013.jpg" },
+  { name: "Binche Carnival", destinationName: "Binche, Belgium", description: "UNESCO Masterpiece of Oral and Intangible Heritage featuring the famous costumed Gilles tossing oranges.", start: "2026-02-15", end: "2026-02-17", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Binche_-_Les_Gilles.jpg/960px-Binche_-_Les_Gilles.jpg" },
+  { name: "Busojaras", destinationName: "Mohacs, Hungary", description: "UNESCO-listed six-day winter-ending carnival where masked Buso figures parade with wooden noisemakers.", start: "2026-02-12", end: "2026-02-17", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Busojaras-Buso_and_Son.jpg/960px-Busojaras-Buso_and_Son.jpg" },
+  { name: "Wacken Open Air", destinationName: "Wacken, Germany", description: "The world's largest heavy metal music festival drawing tens of thousands of fans to northern Germany.", start: "2026-07-29", end: "2026-08-01", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Nightwish_-_Wacken_Open_Air_2018-3919.jpg/960px-Nightwish_-_Wacken_Open_Air_2018-3919.jpg" },
+  { name: "Reading and Leeds Festivals", destinationName: "Reading, UK", description: "Iconic twin-site British summer rock and indie music festival held every August bank holiday.", start: "2026-08-27", end: "2026-08-30", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Leeds_Festival_2012.jpg/960px-Leeds_Festival_2012.jpg" },
+  { name: "Exit Festival", destinationName: "Novi Sad, Serbia", description: "Award-winning European music festival hosted inside the historic Petrovaradin Fortress above the Danube.", start: "2026-07-09", end: "2026-07-12", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mind_Against%2C_Dance_Arena%2C_2023.jpg/960px-Mind_Against%2C_Dance_Arena%2C_2023.jpg" },
+  { name: "Iceland Airwaves", destinationName: "Reykjavik, Iceland", description: "Renowned autumn music showcase filling Reykjavik venues with Nordic and international indie acts.", start: "2026-11-05", end: "2026-11-07", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/7/7d/Jakob%C3%ADnar%C3%ADna_at_Iceland_Airwaves_%2706.jpg" },
+  { name: "Galway International Oyster Festival", destinationName: "Galway, Ireland", description: "Europe's longest-running oyster festival featuring shucking championships, seafood trails, and live Irish music.", start: "2026-09-25", end: "2026-09-27", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Preparing_Galway_native_oysters.jpg/960px-Preparing_Galway_native_oysters.jpg" },
+  { name: "Timkat", destinationName: "Gondar, Ethiopia", description: "UNESCO-listed Ethiopian Orthodox Epiphany celebration featuring ceremonial processions and sacred water blessings.", start: "2026-01-19", end: "2026-01-20", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/d/de/Gondar_Fasiladas_Bath_Timket.jpg" },
+  { name: "Fes Festival of World Sacred Music", destinationName: "Fes, Morocco", description: "Celebrated gathering of global spiritual musicians performing in Fes's historic courtyards and palaces.", start: "2026-05-15", end: "2026-05-23", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg/960px-Bab_Bou_Jeloud_Frame_Minaret_Fes_Nov25_A7CR_09127-8_HDR3.jpg" },
+  { name: "Mawazine", destinationName: "Rabat, Morocco", description: "One of the world's largest music festivals by attendance, showcasing African, Arab, and global stars.", start: "2026-06-19", end: "2026-06-27", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/%22Eine_beeindruckende_Festung%22._09.jpg/960px-%22Eine_beeindruckende_Festung%22._09.jpg" },
+  { name: "Cape Town International Jazz Festival", destinationName: "Cape Town, South Africa", description: "Africa's grandest gathering of jazz, soul, and world-music legends held annually in Cape Town.", start: "2026-03-27", end: "2026-03-28", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Cape_Town_International_Jazz_Festival.jpg/960px-Cape_Town_International_Jazz_Festival.jpg" },
+  { name: "Kaapse Klopse (Cape Town Minstrel Carnival)", destinationName: "Cape Town, South Africa", description: "Vibrant New Year minstrel street parade featuring satin-clad troupes, brass bands, and banjo rhythms.", start: "2026-01-02", end: "2026-01-02", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Cape_Minstrel_at_Cape_Town_Minstrel_Carnival_%282017%29.jpg/960px-Cape_Minstrel_at_Cape_Town_Minstrel_Carnival_%282017%29.jpg" },
+  { name: "Durbar Festival", destinationName: "Kano, Nigeria", description: "Spectacular centuries-old royal procession in northern Nigeria featuring adorned horsemen and ceremonial drums.", start: "2026-03-21", end: "2026-03-22", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Durbar.jpg" },
+  { name: "Barranquilla Carnival", destinationName: "Barranquilla, Colombia", description: "UNESCO-recognised Caribbean street carnival and the second-largest carnival celebration in the world.", start: "2026-02-14", end: "2026-02-17", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cf/Antigua_Aduana_de_Barranquilla.jpg/960px-Antigua_Aduana_de_Barranquilla.jpg" },
+  { name: "Oruro Carnival", destinationName: "Oruro, Bolivia", description: "UNESCO Masterpiece showcasing dramatic Andean folk dances, Diablada devil masks, and brass bands.", start: "2026-02-14", end: "2026-02-17", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Carnaval_de_Oruro_dia_I_%2860%29.JPG/960px-Carnaval_de_Oruro_dia_I_%2860%29.JPG" },
+  { name: "Guelaguetza", destinationName: "Oaxaca, Mexico", description: "Vibrant indigenous cultural festival showcasing traditional dances, music, and textiles from Oaxaca's regions.", start: "2026-07-20", end: "2026-07-27", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Guelaguetza_Festival_2019_%2849747768726%29.jpg/960px-Guelaguetza_Festival_2019_%2849747768726%29.jpg" },
+  { name: "Rock in Rio", destinationName: "Rio de Janeiro, Brazil", description: "Iconic Brazilian mega-festival bringing the world's biggest rock and pop headliners to Rio's City of Rock.", start: "2026-09-04", end: "2026-09-13", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Rock_in_Rio_-_Madrid_2012.jpg/960px-Rock_in_Rio_-_Madrid_2012.jpg" },
+  { name: "Mendoza Wine Harvest (Vendimia)", destinationName: "Mendoza, Argentina", description: "Celebrated grape harvest festival in the Andes featuring parades, folk performances, and Malbec tastings.", start: "2026-03-06", end: "2026-03-09", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Reina_de_La_Paz_%282348694105%29.jpg/960px-Reina_de_La_Paz_%282348694105%29.jpg" },
+  { name: "Vina del Mar International Song Festival", destinationName: "Vina del Mar, Chile", description: "Latin America's oldest and largest televised music festival hosted along Chile's Pacific coast.", start: "2026-02-22", end: "2026-02-27", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/Escenario_de_Vi%C3%B1a_2019_%2820190224%29.jpg/960px-Escenario_de_Vi%C3%B1a_2019_%2820190224%29.jpg" },
+  { name: "Montreal International Jazz Festival", destinationName: "Montreal, Canada", description: "Guinness World Record largest jazz festival filling downtown Montreal with hundreds of indoor and outdoor concerts.", start: "2026-06-25", end: "2026-07-04", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/d/dc/Festival_International_de_Jazz_de_Montr%C3%A9al_2.jpg" },
+  { name: "Quebec Winter Carnival", destinationName: "Quebec City, Canada", description: "One of the world's largest winter carnivals featuring ice palaces, night parades, and canoe races.", start: "2026-02-06", end: "2026-02-15", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Ch%C3%A2teau_Frontenac_02.jpg/960px-Ch%C3%A2teau_Frontenac_02.jpg" },
+  { name: "New Orleans Jazz & Heritage Festival", destinationName: "New Orleans, USA", description: "Legendary ten-day celebration of jazz, blues, gospel, and Louisiana culinary heritage.", start: "2026-04-23", end: "2026-05-03", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/2/20/PreservationHall_2008.jpg" },
+  { name: "Austin City Limits", destinationName: "Austin, USA", description: "Major two-weekend music festival held in Austin's Zilker Park featuring diverse global bands.", start: "2026-10-02", end: "2026-10-11", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Austin_City_Limits_Music_Festival_2012.jpg/960px-Austin_City_Limits_Music_Festival_2012.jpg" },
+  { name: "Macy's Thanksgiving Day Parade", destinationName: "New York, USA", description: "World-famous Manhattan parade featuring giant character balloons, marching bands, and holiday floats.", start: "2026-11-26", end: "2026-11-26", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Macy%27s_Thanksgiving_Parade%2C_New_York_City%2C_2005_15.jpg/960px-Macy%27s_Thanksgiving_Parade%2C_New_York_City%2C_2005_15.jpg" },
+  { name: "National Cherry Blossom Festival", destinationName: "Washington, D.C., USA", description: "Springtime celebration honoring the bloom of Tidal Basin cherry trees with parades and Japanese cultural events.", start: "2026-03-20", end: "2026-04-12", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Jefferson_Memorial_Cherry_Blossoms_Tidal_Basin_Washington_DC.jpg/960px-Jefferson_Memorial_Cherry_Blossoms_Tidal_Basin_Washington_DC.jpg" },
+  { name: "Pasifika Festival", destinationName: "Auckland, New Zealand", description: "World's largest celebration of Pacific Island cultures featuring Polynesian villages, music, and traditional food.", start: "2026-03-14", end: "2026-03-15", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Cook_Islands_Village_at_Pasifika_Festival%2C_2016._%28PASF-D-2016-115%29.jpg/960px-Cook_Islands_Village_at_Pasifika_Festival%2C_2016._%28PASF-D-2016-115%29.jpg" }
 ];
 
 const shiftToCurrentYear = (isoDateStr) => {
@@ -293,14 +343,18 @@ const seedFestivalsIfEmpty = async () => {
   return syncPromise;
 };
 
+const VALID_FESTIVAL_CATEGORIES = new Set(["CULTURAL", "MUSIC", "FOOD", "RELIGIOUS", "SEASONAL", "OTHER"]);
+
 export const getAllFestivals = async (queryParams = {}) => {
   await seedFestivalsIfEmpty();
 
-  const { category } = queryParams;
+  const rawCategory = typeof queryParams.category === "string" ? queryParams.category.trim().toUpperCase() : "";
   const page = Math.max(1, parseInt(queryParams.page, 10) || 1);
   const limit = Math.min(100, Math.max(1, parseInt(queryParams.limit, 10) || 100));
   const query = {};
-  if (category) query.category = category;
+  if (rawCategory && VALID_FESTIVAL_CATEGORIES.has(rawCategory)) {
+    query.category = rawCategory;
+  }
 
   const skip = (page - 1) * limit;
   const [festivals, count] = await Promise.all([
@@ -308,14 +362,23 @@ export const getAllFestivals = async (queryParams = {}) => {
     Festival.countDocuments(query),
   ]);
 
-  return { festivals, pagination: { total: count, page, limit } };
+  return {
+    festivals,
+    pagination: {
+      total: count,
+      page,
+      limit,
+      totalPages: Math.ceil(count / limit) || 1,
+    },
+  };
 };
 
 export const searchFestivals = async (keyword) => {
   await seedFestivalsIfEmpty();
-  if (!keyword) return getAllFestivals();
+  const safeInput = typeof keyword === "string" ? keyword : "";
+  if (!safeInput.trim()) return getAllFestivals();
 
-  const words = keyword
+  const words = safeInput
     .trim()
     .slice(0, 50)
     .split(/\s+/)
@@ -323,26 +386,29 @@ export const searchFestivals = async (keyword) => {
     .filter(Boolean)
     .map((w) => new RegExp(w, "i"));
   if (words.length === 0) return getAllFestivals();
-  
+
   const festivals = await Festival.find({
-    $and: words.map(regex => ({ name: regex }))
-  }).populate("destination").limit(30);
+    $and: words.map((regex) => ({ name: regex })),
+  })
+    .populate("destination")
+    .limit(30);
 
   // Also match on populated destination name/city/country
-  const allFestivals = await Festival.find({}).populate("destination");
-  const destinationMatches = allFestivals.filter(f => 
-    words.every(regex => 
-      regex.test(f.name) ||
-      regex.test(f.destination?.name || "") || 
-      regex.test(f.destination?.city || "") || 
-      regex.test(f.destination?.country || "") ||
-      regex.test(f.category || "")
+  const allFestivals = await Festival.find({}).populate("destination").sort({ startDate: 1 }).limit(300);
+  const destinationMatches = allFestivals.filter((f) =>
+    words.every(
+      (regex) =>
+        regex.test(f.name) ||
+        regex.test(f.destination?.name || "") ||
+        regex.test(f.destination?.city || "") ||
+        regex.test(f.destination?.country || "") ||
+        regex.test(f.category || "")
     )
   );
 
-  const merged = [...festivals, ...destinationMatches].filter(
-    (f, idx, arr) => arr.findIndex((x) => x._id.toString() === f._id.toString()) === idx
-  );
+  const merged = [...festivals, ...destinationMatches]
+    .filter((f, idx, arr) => arr.findIndex((x) => x._id.toString() === f._id.toString()) === idx)
+    .slice(0, 50);
 
   return { festivals: merged };
 };
