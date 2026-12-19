@@ -53,7 +53,7 @@ describe("Phase 3 (P2-3, P2-4, P2-8, P2-10): Honest Features & Cleanup", () => {
     expect(res.body.success).toBe(false);
   });
 
-  test("F7/F9 upload guard: rejects .svg image uploads", async () => {
+  test("F7/F9 upload guard: rejects .svg image uploads and accepts valid PNG through Multer 2.x", async () => {
     const u = await registerUser("SVG Blocker", "svg_p2@example.com");
     const res = await request(app)
       .post("/api/v1/memory/upload")
@@ -64,6 +64,16 @@ describe("Phase 3 (P2-3, P2-4, P2-8, P2-10): Honest Features & Cleanup", () => {
       });
 
     expect(res.status).toBe(400);
+
+    // Valid PNG passes Multer 2.x filter & hits Cloudinary guard (503 when unconfigured in test env)
+    const pngRes = await request(app)
+      .post("/api/v1/memory/upload")
+      .set("Authorization", `Bearer ${u.token}`)
+      .attach("image", Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), {
+        filename: "photo.png",
+        contentType: "image/png",
+      });
+    expect(pngRes.status).toBe(503);
   });
 
   test("P2-4: personalized recommendations are deterministic with no trip history", async () => {

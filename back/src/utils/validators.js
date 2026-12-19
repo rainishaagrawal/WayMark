@@ -14,9 +14,9 @@ export const registerSchema = Joi.object({
     "string.empty": "Email is required",
     "string.email": "Please enter a valid email address",
   }),
-  password: Joi.string().min(6).max(100).required().messages({
+  password: Joi.string().min(8).max(100).required().messages({
     "string.empty": "Password is required",
-    "string.min": "Password must be at least 6 characters long",
+    "string.min": "Password must be at least 8 characters long",
   }),
   preferredLanguage: Joi.string().optional(),
   preferredCurrency: Joi.string().trim().uppercase().min(3).max(5).optional(),
@@ -41,9 +41,9 @@ export const changePasswordSchema = Joi.object({
   oldPassword: Joi.string().required().messages({
     "string.empty": "Current password is required",
   }),
-  newPassword: Joi.string().min(6).max(100).required().messages({
+  newPassword: Joi.string().min(8).max(100).required().messages({
     "string.empty": "New password is required",
-    "string.min": "New password must be at least 6 characters long",
+    "string.min": "New password must be at least 8 characters long",
   }),
 });
 
@@ -58,9 +58,9 @@ export const resetPasswordSchema = Joi.object({
   token: Joi.string().required().messages({
     "string.empty": "Reset token is required",
   }),
-  newPassword: Joi.string().min(6).max(100).required().messages({
+  newPassword: Joi.string().min(8).max(100).required().messages({
     "string.empty": "New password is required",
-    "string.min": "New password must be at least 6 characters long",
+    "string.min": "New password must be at least 8 characters long",
   }),
 });
 

@@ -203,6 +203,10 @@ export default function LandmarkRecognition() {
                   <p className="text-[13px] text-[#4A4A4A] font-medium leading-relaxed">{result.nearbyPois.displayName}</p>
                 </div>
               )}
+
+              <p className="text-[11px] text-[#8B8B8B] italic px-1">
+                AI Vision identification is an estimate — verify historical details and opening hours locally.
+              </p>
             </div>
           ) : (
             <div className="flex flex-col items-center justify-center text-center py-6">

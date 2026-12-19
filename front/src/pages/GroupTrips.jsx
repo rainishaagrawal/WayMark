@@ -1,16 +1,18 @@
 import ConfirmModal from '../components/ConfirmModal';
 import React, { useState, useEffect } from 'react';
-import { Users, UserPlus, ShieldCheck, Copy, Trash2, X, Loader2, Plus, MapPin, DollarSign, Calendar, Clock, ChevronDown, ChevronUp } from 'lucide-react';
+import { Users, UserPlus, ShieldCheck, Copy, Trash2, X, Loader2, Plus, MapPin, DollarSign, Calendar, Clock, ChevronDown, ChevronUp, RefreshCw } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import api from '../utils/axios';
 import { useTrips } from '../context/TripContext';
+import { useAuth } from '../context/AuthContext';
 
 // Returns a short, clean trip name for display
 const getTripDisplayName = (t) => t?.destinationName || t?.title || 'Untitled Trip';
 
 export default function GroupTrips() {
   const navigate = useNavigate();
+  const { user } = useAuth();
   const { trips } = useTrips();
   const [groupTrips, setGroupTrips] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -24,6 +26,22 @@ export default function GroupTrips() {
   const [openGroupMembers, setOpenGroupMembers] = useState([]);
   const [groupTripDetails, setGroupTripDetails] = useState(null);
   const [itineraryExpanded, setItineraryExpanded] = useState(false);
+  const [regeneratingCode, setRegeneratingCode] = useState(false);
+
+  const handleRegenerateCode = async (groupId) => {
+    setRegeneratingCode(true);
+    try {
+      const res = await api.patch(`/groups/${groupId}/regenerate-code`);
+      const updated = res.data;
+      setOpenGroup((prev) => (prev ? { ...prev, inviteCode: updated.inviteCode, inviteExpiresAt: updated.inviteExpiresAt } : prev));
+      setGroupTrips((prev) => prev.map((g) => (g._id === groupId ? { ...g, inviteCode: updated.inviteCode, inviteExpiresAt: updated.inviteExpiresAt } : g)));
+      toast.success('New invite code generated!');
+    } catch (e) {
+      toast.error(e.message || 'Could not regenerate invite code');
+    } finally {
+      setRegeneratingCode(false);
+    }
+  };
 
   useEffect(() => {
     fetchGroupTrips();
@@ -316,6 +334,16 @@ export default function GroupTrips() {
                 <span className="text-[9px] text-[#8B8B8B] block uppercase font-semibold">Invite Code</span>
                 <span className="text-sm font-mono text-[#D4AF37]">{openGroup.inviteCode}</span>
               </div>
+              {(openGroup.owner?._id === user?._id || openGroup.owner === user?._id) && (
+                <button
+                  disabled={regeneratingCode}
+                  onClick={() => handleRegenerateCode(openGroup._id)}
+                  title="Regenerate Invite Code"
+                  className="text-[#8B8B8B] hover:text-[#355E4B] p-1 disabled:opacity-50"
+                >
+                  <RefreshCw className={`w-4 h-4 ${regeneratingCode ? 'animate-spin' : ''}`} />
+                </button>
+              )}
               <button onClick={() => copyCode(openGroup.inviteCode)} className="text-[#8B8B8B] hover:text-[#D4AF37]">
                 <Copy className="w-4 h-4" />
               </button>

@@ -57,6 +57,15 @@ describe("Auth & P0-1 Role Hardening", () => {
     expect(adminRes.status).toBe(403);
   });
 
+  test("rejects registration passwords shorter than 8 characters (F1)", async () => {
+    const res = await request(app).post("/api/v1/auth/register").send({
+      name: "Short Pass",
+      email: "shortpass@example.com",
+      password: "short12",
+    });
+    expect(res.status).toBe(400);
+  });
+
   test("rejects unverified POST /api/v1/auth/google placeholder login (P0-2)", async () => {
     await request(app).post("/api/v1/auth/register").send({
       name: "Alice Victim",
