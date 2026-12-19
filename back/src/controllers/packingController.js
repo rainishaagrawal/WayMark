@@ -27,13 +27,13 @@ export const addChecklistItemController = asyncHandler(async (req, res) => {
 
 export const toggleChecklistItemController = asyncHandler(async (req, res) => {
   const { checklistId, itemId } = req.body;
-  const checklist = await packingService.toggleChecklistItem(checklistId, itemId);
+  const checklist = await packingService.toggleChecklistItem(checklistId, itemId, req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, checklist, "Checklist item toggled successfully"));
 });
 
 export const removeChecklistItemController = asyncHandler(async (req, res) => {
   const { checklistId, itemId } = req.body;
-  const checklist = await packingService.removeChecklistItem(checklistId, itemId);
+  const checklist = await packingService.removeChecklistItem(checklistId, itemId, req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, checklist, "Checklist item removed"));
 });
 

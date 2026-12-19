@@ -12,7 +12,9 @@ const destinationSchema = new mongoose.Schema(
     country: { type: String, required: [true, "Country is required"], trim: true, index: true },
     location: { type: pointSchema, required: true },
     description: { type: String, required: [true, "Description is required"] },
+    region: { type: String, default: "", index: true },
     bestTimeToVisit: { type: [String], default: [] },
+    highlights: { type: [String], default: [] },
     localFood: { type: [String], default: [] },
     safetyTips: { type: [String], default: [] },
     budgetInfo: {

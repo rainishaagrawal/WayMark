@@ -15,19 +15,19 @@ export const deleteExpenseController = asyncHandler(async (req, res) => {
 
 export const splitExpenseController = asyncHandler(async (req, res) => {
   const { expenseId, splits } = req.body;
-  const splitRecords = await expenseService.splitExpense(expenseId, splits);
+  const splitRecords = await expenseService.splitExpense(expenseId, splits, req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, splitRecords, "Expense split records updated"));
 });
 
 export const settleExpenseController = asyncHandler(async (req, res) => {
   const { splitId } = req.body;
-  const settled = await expenseService.settleExpenseSplit(splitId);
+  const settled = await expenseService.settleExpenseSplit(splitId, req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, settled, "Expense settled successfully"));
 });
 
 export const getTripExpensesController = asyncHandler(async (req, res) => {
   const targetCurrency = req.query.currency || req.user?.preferredCurrency || "USD";
-  const summary = await expenseService.getTripExpenses(req.params.tripId, targetCurrency);
+  const summary = await expenseService.getTripExpenses(req.params.tripId, targetCurrency, req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, summary, "Trip expenses retrieved successfully"));
 });
 

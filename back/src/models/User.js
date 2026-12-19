@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
     password: {
       type: String,
       required: [true, "Password is required"],
-      minlength: [6, "Password must be at least 6 characters long"],
+      minlength: [8, "Password must be at least 8 characters long"],
       select: false,
     },
     role: { type: String, enum: Object.values(USER_ROLES), default: USER_ROLES.USER, index: true },
@@ -43,20 +43,24 @@ const userSchema = new mongoose.Schema(
     tripsCompletedCount: { type: Number, default: 0 },
 
     refreshToken: { type: String, select: false },
+    isEmailVerified: { type: Boolean, default: false },
+    emailVerification: {
+      hash: { type: String, select: false },
+      expiresAt: { type: Date, select: false },
+    },
+    passwordReset: {
+      hash: { type: String, select: false },
+      expiresAt: { type: Date, select: false },
+    },
     isActive: { type: Boolean, default: true },
   },
   { timestamps: true }
 );
 
-userSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
-  try {
-    const salt = await bcrypt.genSalt(10);
-    this.password = await bcrypt.hash(this.password, salt);
-    next();
-  } catch (error) {
-    next(error);
-  }
+userSchema.pre("save", async function () {
+  if (!this.isModified("password")) return;
+  const salt = await bcrypt.genSalt(10);
+  this.password = await bcrypt.hash(this.password, salt);
 });
 
 userSchema.methods.isPasswordCorrect = async function (candidatePassword) {

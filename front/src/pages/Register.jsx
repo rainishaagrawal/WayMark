@@ -42,8 +42,8 @@ export default function Register() {
       toast.error('Please fill in all fields');
       return;
     }
-    if (password.length < 6) {
-      toast.error('Password must be at least 6 characters');
+    if (password.length < 8) {
+      toast.error('Password must be at least 8 characters');
       return;
     }
     setStep(2);
@@ -164,7 +164,7 @@ export default function Register() {
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Minimum 6 characters"
+                    placeholder="Minimum 8 characters"
                     className="w-full bg-white border border-[#E5E5E7] text-sm text-[#1A1A1A] placeholder-[#C4C4C4] pl-11 pr-12 py-3.5 rounded-2xl focus:outline-none focus:border-[#355E4B] transition-colors"
                     required
                   />

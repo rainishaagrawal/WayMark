@@ -8,10 +8,38 @@ import { buildTravelDnaPrompt } from "../utils/aiPromptHelper.js";
 import { uploadFileToCloud } from "./uploadService.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
+import { assertTripAccess } from "../utils/access.js";
+import { escapeRegex } from "../utils/regexHelper.js";
+
+const isSafePublicHttpsUrl = (rawUrl) => {
+  try {
+    const parsed = new URL(String(rawUrl || "").trim());
+    if (parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === "localhost" ||
+      host.endsWith(".local") ||
+      host === "::1" ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^169\.254\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+};
 
 const unfurlUrlMetadata = async (targetUrl) => {
+  if (!isSafePublicHttpsUrl(targetUrl)) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Memory link must be a valid public https:// URL");
+  }
   try {
-    const res = await axios.get(`https://api.microlink.io?url=${encodeURIComponent(targetUrl)}`);
+    const res = await axios.get(`https://api.microlink.io?url=${encodeURIComponent(targetUrl)}`, { timeout: 5000 });
     const data = res.data?.data || {};
     return {
       title: data.title || "",
@@ -26,6 +54,17 @@ const unfurlUrlMetadata = async (targetUrl) => {
 
 export const createTravelMemory = async (userId, memoryData) => {
   const { type, url, mediaUrl, summary, userThoughts, tags, collectionRef, destinationRef, tripRef, locationName } = memoryData;
+
+  if (collectionRef) {
+    const ownedCollection = await MemoryCollection.findOne({ _id: collectionRef, user: userId }).select("_id");
+    if (!ownedCollection) {
+      throw new ApiError(HTTP_STATUS.NOT_FOUND, "Memory collection not found");
+    }
+  }
+
+  if (tripRef) {
+    await assertTripAccess(tripRef, userId);
+  }
 
   let metadata = memoryData.metadata || {};
   if (url && Object.keys(metadata).length === 0) {
@@ -48,7 +87,7 @@ export const createTravelMemory = async (userId, memoryData) => {
   });
 
   if (collectionRef) {
-    await MemoryCollection.findByIdAndUpdate(collectionRef, { $addToSet: { memories: memory._id } });
+    await MemoryCollection.findOneAndUpdate({ _id: collectionRef, user: userId }, { $addToSet: { memories: memory._id } });
   }
 
   return memory;
@@ -59,6 +98,10 @@ export const createTravelMemory = async (userId, memoryData) => {
  * pushed to Cloudinary, so the user doesn't have to paste a link every time.
  */
 export const createMemoryFromUpload = async (userId, file, { summary, userThoughts, tags, tripRef, locationName }) => {
+  if (tripRef) {
+    await assertTripAccess(tripRef, userId);
+  }
+
   const uploaded = await uploadFileToCloud(userId, file);
 
   return TravelMemory.create({
@@ -79,8 +122,11 @@ export const getUserMemories = async (userId, filters = {}) => {
   if (filters.collectionRef) query.collectionRef = filters.collectionRef;
   if (filters.tripRef) query.tripRef = filters.tripRef;
   if (filters.q) {
-    const regex = new RegExp(filters.q, "i");
-    query.$or = [{ summary: regex }, { locationName: regex }, { tags: regex }];
+    const safeQ = escapeRegex(String(filters.q).trim());
+    if (safeQ) {
+      const regex = new RegExp(safeQ, "i");
+      query.$or = [{ summary: regex }, { locationName: regex }, { tags: regex }];
+    }
   }
 
   return await TravelMemory.find(query).sort({ createdAt: -1 });
@@ -114,7 +160,14 @@ export const updateMemory = async (memoryId, userId, updateData) => {
 };
 
 export const createMemoryCollection = async (userId, collectionData) => {
-  return await MemoryCollection.create({ user: userId, ...collectionData });
+  const { title, description, coverImage, isPublic } = collectionData || {};
+  return await MemoryCollection.create({
+    user: userId,
+    title,
+    description: description || "",
+    coverImage: coverImage || "",
+    isPublic: Boolean(isPublic),
+  });
 };
 
 export const generateUserTravelDna = async (userId) => {

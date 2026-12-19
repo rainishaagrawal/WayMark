@@ -6,7 +6,6 @@ import { useCurrency, ALL_CURRENCIES } from '../context/CurrencyContext';
 export default function SettingsPage() {
   const { currencyCode, setDefaultCurrency } = useCurrency();
   const [selectedCode, setSelectedCode] = useState(currencyCode);
-  const [aiModel, setAiModel] = useState('GPT-4o & Claude 3.5 Sonnet (Recommended)');
   const [search, setSearch] = useState('');
 
   useEffect(() => {
@@ -137,32 +136,24 @@ export default function SettingsPage() {
             <div className="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center">
               <Cpu className="w-5 h-5 text-amber-500" />
             </div>
-            <h2 className="text-[17px] font-bold text-[#1A1A1A]">AI Engine Neural Model</h2>
+            <h2 className="text-[17px] font-bold text-[#1A1A1A]">AI Engine Configuration</h2>
           </div>
           <p className="text-[#8B8B8B] text-sm mb-6">
-            Choose which AI model powers your itinerary planning and travel journal generation.
+            Active LLMs powering your itinerary planning, chat assistant, travel journals, and landmark recognition.
           </p>
-          
-          <div className="relative mb-6">
-            <select
-              value={aiModel}
-              onChange={(e) => setAiModel(e.target.value)}
-              className="w-full bg-[#FAFAFA] border border-gray-100 text-[#1A1A1A] font-semibold text-sm p-4 rounded-[20px] focus:outline-none focus:border-amber-300 appearance-none cursor-pointer"
-            >
-              <option>GPT-4o & Claude 3.5 Sonnet (Recommended)</option>
-              <option>Gemini 1.5 Pro</option>
-              <option>DeepSeek R1 Reasoning</option>
-            </select>
-            <ChevronDown className="absolute right-4 top-1/2 -translate-y-1/2 w-4 h-4 text-[#8B8B8B] pointer-events-none" />
-          </div>
 
           {/* Info Card */}
           <div className="p-6 rounded-[24px] bg-[#FAFAFA] border border-gray-50 space-y-4 mb-6">
-            <p className="text-[10px] text-[#8B8B8B] font-bold uppercase tracking-wider mb-2">Current Session</p>
+            <p className="text-[10px] text-[#8B8B8B] font-bold uppercase tracking-wider mb-2">Active Backend Stack</p>
             
             <div className="flex items-center justify-between text-sm">
-              <span className="text-[#8B8B8B] font-medium">Active Model</span>
-              <span className="text-amber-500 font-bold bg-amber-50 px-3 py-1 rounded-md">GPT-4o</span>
+              <span className="text-[#8B8B8B] font-medium">Primary Text AI</span>
+              <span className="text-amber-600 font-bold bg-amber-50 px-3 py-1 rounded-md">Groq (gpt-oss-20b)</span>
+            </div>
+
+            <div className="flex items-center justify-between text-sm">
+              <span className="text-[#8B8B8B] font-medium">Backup &amp; Vision AI</span>
+              <span className="text-[#355E4B] font-bold bg-[#EAF5EA] px-3 py-1 rounded-md">Gemini Flash Lite</span>
             </div>
             
             <div className="flex items-center justify-between text-sm">

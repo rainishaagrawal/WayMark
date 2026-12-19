@@ -2,8 +2,10 @@ import PackingChecklist from "../models/PackingChecklist.js";
 import Trip from "../models/Trip.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
+import { assertTripAccess } from "../utils/access.js";
 
 export const getTripChecklist = async (tripId, userId) => {
+  await assertTripAccess(tripId, userId);
   let checklist = await PackingChecklist.findOne({ trip: tripId, user: userId });
   if (!checklist) return null; // Let controller/frontend decide to show "create checklist" CTA
   return checklist;
@@ -34,27 +36,46 @@ export const listUserChecklists = async (userId) => {
 };
 
 export const addChecklistItem = async (tripId, userId, { item, category }) => {
+  const cleanItem = String(item || "").trim();
+  if (!cleanItem || cleanItem.length > 100) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Packing item must be between 1 and 100 characters");
+  }
+
+  await assertTripAccess(tripId, userId);
+
   let checklist = await PackingChecklist.findOne({ trip: tripId, user: userId });
   if (!checklist) {
     checklist = await PackingChecklist.create({ trip: tripId, user: userId, items: [] });
   }
-  checklist.items.push({ item, category: category || "Miscellaneous", isPacked: false });
+  if (checklist.items.length >= 200) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Packing checklist cannot exceed 200 items");
+  }
+  checklist.items.push({ item: cleanItem, category: category || "Miscellaneous", isPacked: false });
   await checklist.save();
   return checklist;
 };
 
-export const toggleChecklistItem = async (checklistId, itemId) => {
-  const checklist = await PackingChecklist.findById(checklistId);
-  if (!checklist) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Packing checklist not found");
-  const item = checklist.items.id(itemId);
-  if (!item) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Checklist item not found");
-  item.isPacked = !item.isPacked;
-  await checklist.save();
-  return checklist;
+export const toggleChecklistItem = async (checklistId, itemId, userId) => {
+  const existing = await PackingChecklist.findOne(
+    { _id: checklistId, user: userId, "items._id": itemId },
+    { "items.$": 1 }
+  );
+  if (!existing || !existing.items?.[0]) {
+    throw new ApiError(HTTP_STATUS.NOT_FOUND, "Packing checklist or item not found");
+  }
+
+  const nextPacked = !existing.items[0].isPacked;
+  const updated = await PackingChecklist.findOneAndUpdate(
+    { _id: checklistId, user: userId, "items._id": itemId },
+    { $set: { "items.$.isPacked": nextPacked } },
+    { new: true }
+  );
+  if (!updated) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Packing checklist not found");
+  return updated;
 };
 
-export const removeChecklistItem = async (checklistId, itemId) => {
-  const checklist = await PackingChecklist.findById(checklistId);
+export const removeChecklistItem = async (checklistId, itemId, userId) => {
+  const checklist = await PackingChecklist.findOne({ _id: checklistId, user: userId });
   if (!checklist) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Packing checklist not found");
   checklist.items.id(itemId)?.deleteOne();
   await checklist.save();

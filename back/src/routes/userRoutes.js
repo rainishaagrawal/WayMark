@@ -2,7 +2,7 @@ import { Router } from "express";
 import { verifyJWT } from "../middlewares/authMiddleware.js";
 import { validate } from "../middlewares/validationMiddleware.js";
 import { upload } from "../middlewares/uploadMiddleware.js";
-import { updateProfileSchema, changePasswordSchema } from "../utils/validators.js";
+import { updateProfileSchema, changePasswordSchema, deleteAccountSchema } from "../utils/validators.js";
 import {
   getUserProfileController,
   updateUserProfileController,
@@ -23,7 +23,7 @@ router.get("/profile", getUserProfileController);
 router.patch("/profile", validate(updateProfileSchema), updateUserProfileController);
 router.post("/avatar", upload.single("image"), uploadAvatarController);
 router.post("/change-password", validate(changePasswordSchema), changePasswordController);
-router.delete("/delete-account", deleteAccountController);
+router.delete("/delete-account", validate(deleteAccountSchema), deleteAccountController);
 
 router.get("/wishlist", getWishlistController);
 router.post("/wishlist/:destinationId", toggleWishlistController);

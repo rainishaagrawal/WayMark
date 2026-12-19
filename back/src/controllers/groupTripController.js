@@ -16,13 +16,18 @@ export const joinGroupTripController = asyncHandler(async (req, res) => {
 });
 
 export const getGroupTripByIdController = asyncHandler(async (req, res) => {
-  const result = await groupTripService.getGroupTripById(req.params.id);
+  const result = await groupTripService.getGroupTripById(req.params.id, req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, result, "Group trip details retrieved"));
 });
 
 export const listMyGroupTripsController = asyncHandler(async (req, res) => {
   const groupTrips = await groupTripService.listMyGroupTrips(req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, groupTrips, "Your group trips retrieved"));
+});
+
+export const regenerateInviteCodeController = asyncHandler(async (req, res) => {
+  const groupTrip = await groupTripService.regenerateInviteCode(req.params.id, req.user._id);
+  return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, groupTrip, "Invite code regenerated successfully"));
 });
 
 export const deleteGroupTripController = asyncHandler(async (req, res) => {

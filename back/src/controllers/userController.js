@@ -26,7 +26,7 @@ export const changePasswordController = asyncHandler(async (req, res) => {
 });
 
 export const deleteAccountController = asyncHandler(async (req, res) => {
-  const result = await userService.deleteAccount(req.user._id);
+  const result = await userService.deleteAccount(req.user._id, req.body.password);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, result, result.message));
 });
 

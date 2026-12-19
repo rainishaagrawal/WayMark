@@ -11,7 +11,15 @@ const createTransporter = () => {
   });
 };
 
+let lastTestEmail = null;
+export const getLastTestEmail = () => lastTestEmail;
+
 export const sendEmail = async ({ to, subject, text, html }) => {
+  if (process.env.NODE_ENV === "test") {
+    lastTestEmail = { to, subject, text, html };
+    return { messageId: "test-skipped", to, subject };
+  }
+
   const transporter = createTransporter();
   const mailOptions = {
     from: process.env.SMTP_FROM || '"WayMark" <noreply@WayMark.com>',

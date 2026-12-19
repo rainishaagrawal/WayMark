@@ -12,8 +12,11 @@ export const createNotification = async (notificationData) => {
   return await Notification.create(notificationData);
 };
 
-export const getUserNotifications = async (userId) => {
-  return await Notification.find({ user: userId }).sort({ createdAt: -1 }).limit(50);
+export const getUserNotifications = async (userId, queryParams = {}) => {
+  const page = Math.max(1, parseInt(queryParams.page, 10) || 1);
+  const limit = Math.min(50, Math.max(1, parseInt(queryParams.limit, 10) || 50));
+  const skip = (page - 1) * limit;
+  return await Notification.find({ user: userId }).sort({ createdAt: -1 }).skip(skip).limit(limit);
 };
 
 export const getUnreadCount = async (userId) => {

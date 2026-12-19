@@ -1,7 +1,10 @@
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import { execSync } from "child_process";
+import { execFile } from "child_process";
+import { promisify } from "util";
+
+const execFileAsync = promisify(execFile);
 import axios from "axios";
 import { Jimp } from "jimp";
 import { v2 as cloudinary } from "cloudinary";
@@ -148,40 +151,50 @@ const removeBackgroundBuffer = async (imageBuffer, destinationName) => {
   // 1. External bg-remove-api if configured (e.g., Hugging Face Space / Docker)
   const bgApiBase = process.env.BG_REMOVE_API_URL?.replace(/\/$/, "");
   if (bgApiBase) {
-    try {
-      const formData = new FormData();
-      formData.append("image", new Blob([imageBuffer], { type: "image/png" }), "sticker.png");
-      const res = await fetch(`${bgApiBase}/remove-background`, {
-        method: "POST",
-        body: formData,
-        signal: AbortSignal.timeout(60000),
-      });
-      if (res.ok) {
-        return Buffer.from(await res.arrayBuffer());
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const formData = new FormData();
+        formData.append("image", new Blob([imageBuffer], { type: "image/png" }), "sticker.png");
+        const res = await fetch(`${bgApiBase}/remove-background`, {
+          method: "POST",
+          body: formData,
+          signal: AbortSignal.timeout(75000),
+        });
+        if (res.ok) {
+          return Buffer.from(await res.arrayBuffer());
+        }
+        console.warn(`BG_REMOVE_API_URL returned ${res.status} for ${destinationName} (attempt ${attempt})`);
+        if (attempt === 1 && (res.status === 502 || res.status === 503 || res.status === 504)) {
+          await new Promise((r) => setTimeout(r, 5000));
+          continue;
+        }
+        break;
+      } catch (err) {
+        console.warn(`BG_REMOVE_API_URL attempt ${attempt} failed:`, err.message);
+        if (attempt === 1) {
+          await new Promise((r) => setTimeout(r, 5000));
+        }
       }
-      console.warn(`BG_REMOVE_API_URL returned ${res.status} for ${destinationName}`);
-    } catch (err) {
-      console.warn("BG_REMOVE_API_URL failed:", err.message);
     }
   }
 
-  // 2. Local Python rembg script if available
+  // 2. Local Python rembg script if available (async, non-blocking)
   const tempIn = path.join(FRONT_STICKERS_DIR, `temp_in_${Date.now()}_${Math.floor(Math.random() * 1000)}.png`);
   const tempOut = path.join(FRONT_STICKERS_DIR, `temp_out_${Date.now()}_${Math.floor(Math.random() * 1000)}.png`);
   try {
-    fs.mkdirSync(FRONT_STICKERS_DIR, { recursive: true });
-    fs.writeFileSync(tempIn, imageBuffer);
+    await fs.promises.mkdir(FRONT_STICKERS_DIR, { recursive: true });
+    await fs.promises.writeFile(tempIn, imageBuffer);
     const pythonScript = path.join(__dirname, "bg_remover.py");
-    execSync(`python "${pythonScript}" "${tempIn}" "${tempOut}"`, { stdio: "pipe", timeout: 45000 });
+    const pythonCmd = process.env.PYTHON_PATH || (process.platform === "win32" ? "python" : "python3");
+    await execFileAsync(pythonCmd, [pythonScript, tempIn, tempOut], { timeout: 45000 });
     if (fs.existsSync(tempOut)) {
-      const outBuf = fs.readFileSync(tempOut);
-      return outBuf;
+      return await fs.promises.readFile(tempOut);
     }
   } catch (_) {
     // Python rembg unavailable on host; fall through to pure-JS Jimp remover
   } finally {
-    if (fs.existsSync(tempIn)) fs.unlinkSync(tempIn);
-    if (fs.existsSync(tempOut)) fs.unlinkSync(tempOut);
+    await fs.promises.unlink(tempIn).catch(() => {});
+    await fs.promises.unlink(tempOut).catch(() => {});
   }
 
   // 3. Pure Node.js Jimp border-color flood-fill removal (always works locally & on Render)

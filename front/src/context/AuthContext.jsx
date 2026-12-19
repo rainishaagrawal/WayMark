@@ -10,18 +10,20 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const { syncCurrencyFromUser } = useCurrency();
 
-  const persistSession = (userData, accessToken) => {
-    if (accessToken) localStorage.setItem('voyage_access_token', accessToken);
-    if (userData) localStorage.setItem('voyage_user', JSON.stringify(userData));
+  const persistSession = (userData, accessToken, refreshToken) => {
+    if (accessToken) localStorage.setItem('waymark_access_token', accessToken);
+    if (refreshToken) localStorage.setItem('waymark_refresh_token', refreshToken);
+    if (userData) localStorage.setItem('waymark_user', JSON.stringify(userData));
   };
 
   const clearSession = () => {
-    localStorage.removeItem('voyage_access_token');
-    localStorage.removeItem('voyage_user');
+    localStorage.removeItem('waymark_access_token');
+    localStorage.removeItem('waymark_refresh_token');
+    localStorage.removeItem('waymark_user');
   };
 
   const checkAuth = useCallback(async () => {
-    const token = localStorage.getItem('voyage_access_token');
+    const token = localStorage.getItem('waymark_access_token');
     if (!token) {
       setUser(null);
       setLoading(false);
@@ -68,8 +70,8 @@ export const AuthProvider = ({ children }) => {
     clearSession();
     setUser(null);
     const res = await api.post('/auth/login', { email, password });
-    const { user: userData, accessToken } = res.data;
-    persistSession(userData, accessToken);
+    const { user: userData, accessToken, refreshToken } = res.data;
+    persistSession(userData, accessToken, refreshToken);
     setUser(userData);
     if (userData?.preferredCurrency) syncCurrencyFromUser(userData.preferredCurrency);
     toast.success(`Welcome back, ${userData.name}!`);
@@ -86,8 +88,8 @@ export const AuthProvider = ({ children }) => {
     const { avatarFile, ...body } = payload;
 
     const res = await api.post('/auth/register', body);
-    const { user: userData, accessToken } = res.data;
-    persistSession(userData, accessToken);
+    const { user: userData, accessToken, refreshToken } = res.data;
+    persistSession(userData, accessToken, refreshToken);
     setUser(userData);
 
     if (avatarFile) {

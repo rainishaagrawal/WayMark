@@ -21,6 +21,7 @@ export default function Expenses() {
   const [selectedTripId, setSelectedTripId] = useState(searchParams.get('tripId') || '');
   const [activeTab, setActiveTab] = useState('members'); // 'members', 'list', 'analytics'
   const [expenses, setExpenses] = useState([]);
+  const [customSplits, setCustomSplits] = useState([]);
   const [groupMembers, setGroupMembers] = useState([]);
   const [categoryBreakdown, setCategoryBreakdown] = useState({});
   const [summaryData, setSummaryData] = useState({
@@ -60,6 +61,7 @@ export default function Expenses() {
       const res = await api.get(`/expenses/trip/${selectedTripId}?currency=${encodeURIComponent(currencyCode)}`);
       const data = res.data || {};
       setExpenses(data.expenses || []);
+      setCustomSplits(data.splits || []);
       setGroupMembers(data.members || []);
       setCategoryBreakdown(data.categoryBreakdown || {});
       setSummaryData({
@@ -76,6 +78,7 @@ export default function Expenses() {
       }
     } catch (e) {
       setExpenses([]);
+      setCustomSplits([]);
       setGroupMembers([]);
       setCategoryBreakdown({});
       setSummaryData({
@@ -155,6 +158,16 @@ export default function Expenses() {
       fetchExpenses();
     } catch (e) {
       toast.error(e.message || 'Failed to delete expense');
+    }
+  };
+
+  const handleSettleSplit = async (splitId) => {
+    try {
+      await api.post('/expenses/settle', { splitId });
+      toast.success('Split marked as settled!');
+      fetchExpenses();
+    } catch (e) {
+      toast.error(e.message || 'Failed to settle split');
     }
   };
 
@@ -427,13 +440,13 @@ export default function Expenses() {
             )}
             
             {/* Settlements Section */}
-            {summaryData.settlements && summaryData.settlements.length > 0 && (
+            {((summaryData.settlements && summaryData.settlements.length > 0) || customSplits.some((s) => !s.isSettled && String(s.user) !== String(s.paidById))) && (
               <div className="mt-8">
                 <h2 className="text-xs font-bold text-[#8B8B8B] uppercase tracking-wider flex items-center gap-2 pl-2 mb-4">
                   <CheckCircle2 className="w-4 h-4 text-[#355E4B]" /> How to Settle Up
                 </h2>
                 <div className="bg-white rounded-[24px] border border-[#E5E5E7]/60 shadow-sm p-6 space-y-4">
-                  {summaryData.settlements.map((s, i) => (
+                  {(summaryData.settlements || []).map((s, i) => (
                     <div key={i} className="flex items-center justify-between p-4 bg-[#F9FBF8] rounded-xl border border-[#E5E5E7]/50">
                       <div className="flex items-center gap-3">
                         <div className="w-8 h-8 rounded-full bg-[#FCE8E8] text-[#E02424] flex items-center justify-center shrink-0 border border-[#E02424]/10">
@@ -453,6 +466,30 @@ export default function Expenses() {
                       <span className="font-bold text-[#1A1A1A]">{formatAmount(s.amount)}</span>
                     </div>
                   ))}
+
+                  {customSplits.filter((s) => !s.isSettled && String(s.user) !== String(s.paidById)).length > 0 && (
+                    <div className="pt-3 border-t border-[#E5E5E7]/60 space-y-2.5">
+                      <p className="text-[11px] font-bold uppercase tracking-wider text-[#8B8B8B]">Pending Custom Splits</p>
+                      {customSplits
+                        .filter((s) => !s.isSettled && String(s.user) !== String(s.paidById))
+                        .map((s) => (
+                          <div key={s._id} className="flex items-center justify-between p-3 bg-[#F9FBF8] rounded-xl border border-[#E5E5E7]/50">
+                            <div className="text-xs text-[#1A1A1A]">
+                              <span className="font-bold">{s.userName}</span> owes <span className="font-bold">{s.paidByName}</span> for {s.expenseDescription}
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="text-xs font-bold text-[#1A1A1A]">{formatAmount(s.splitAmount)}</span>
+                              <button
+                                onClick={() => handleSettleSplit(s._id)}
+                                className="px-3 py-1.5 rounded-lg bg-[#355E4B] text-white text-[11px] font-bold hover:bg-[#274738] transition-colors"
+                              >
+                                Mark Settled
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  )}
                 </div>
               </div>
             )}

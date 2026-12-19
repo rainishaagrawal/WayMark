@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Calendar, MapPin, Search, Loader2, Globe, Music, Utensils, Sun, Heart, X } from 'lucide-react';
 import api from '../utils/axios';
 
+const FALLBACK_FESTIVAL_IMAGE = 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=800&q=80';
+
 const CATEGORIES = [
   { label: 'All Events', value: '', icon: Globe },
   { label: 'Cultural', value: 'CULTURAL', icon: Globe },
@@ -33,11 +35,22 @@ export default function Festivals() {
   const fetchFestivals = async (q) => {
     setLoading(true);
     try {
-      const endpoint = q
-        ? `/festivals/search?q=${encodeURIComponent(q)}`
-        : '/festivals';
-      const res = await api.get(endpoint);
-      setFestivals(res.data?.festivals || []);
+      if (q) {
+        const res = await api.get(`/festivals/search?q=${encodeURIComponent(q)}`);
+        setFestivals(res.data?.festivals || []);
+        return;
+      }
+
+      const firstRes = await api.get('/festivals?page=1&limit=100');
+      const all = [...(firstRes.data?.festivals || [])];
+      const totalPages = firstRes.data?.pagination?.totalPages || 1;
+
+      for (let page = 2; page <= Math.min(totalPages, 5); page++) {
+        const nextRes = await api.get(`/festivals?page=${page}&limit=100`);
+        all.push(...(nextRes.data?.festivals || []));
+      }
+
+      setFestivals(all);
     } catch (e) {
       setFestivals([]);
     } finally {
@@ -151,10 +164,11 @@ export default function Festivals() {
               >
                 <div className="relative h-44 overflow-hidden">
                   <img
-                    src={fest.image || fest.destination?.images?.[0]}
+                    src={fest.image || fest.destination?.images?.[0] || FALLBACK_FESTIVAL_IMAGE}
                     alt={fest.name}
                     loading="lazy"
                     referrerPolicy="no-referrer"
+                    onError={(e) => { e.currentTarget.src = FALLBACK_FESTIVAL_IMAGE; }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   {fest.category && (
@@ -194,6 +208,9 @@ export default function Festivals() {
             <div>
               <p className="text-sm font-bold text-[#1A3626]">Curated from around the world</p>
               <p className="text-xs text-[#8B8B8B]">Handpicked cultural events to make your journey more meaningful and memorable.</p>
+              <p className="text-[11px] text-[#8B8B8B] mt-1">
+                <span className="font-semibold text-[#1A3626]">Source:</span> Wikipedia &amp; Wikimedia Commons · WayMark Curated Directory
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-8 flex-shrink-0">
@@ -225,9 +242,10 @@ export default function Festivals() {
             </button>
             <h2 className="text-2xl font-bold text-[#1A3626] mb-4 pr-10">{selectedFestival.name}</h2>
             <img
-              src={selectedFestival.image || selectedFestival.destination?.images?.[0]}
+              src={selectedFestival.image || selectedFestival.destination?.images?.[0] || FALLBACK_FESTIVAL_IMAGE}
               alt={selectedFestival.name}
               referrerPolicy="no-referrer"
+              onError={(e) => { e.currentTarget.src = FALLBACK_FESTIVAL_IMAGE; }}
               className="w-full h-56 object-cover rounded-[16px] mb-5 shadow-sm"
             />
             <p className="text-sm text-[#8B8B8B] mb-5 leading-relaxed">{selectedFestival.description}</p>

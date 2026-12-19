@@ -6,6 +6,8 @@ import TravelJournal from "../models/TravelJournal.js";
 import GroupTrip from "../models/GroupTrip.js";
 import GroupMember from "../models/GroupMember.js";
 import Expense from "../models/Expense.js";
+import ExpenseSplit from "../models/ExpenseSplit.js";
+import TravelMemory from "../models/TravelMemory.js";
 import User from "../models/User.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
@@ -86,28 +88,35 @@ export const deleteTrip = async (tripId, userId) => {
   const trip = await Trip.findOne({ _id: tripId, user: userId });
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
 
+  const [expenses, groupTrips] = await Promise.all([
+    Expense.find({ trip: tripId }).select("_id").lean(),
+    GroupTrip.find({ trip: tripId }).select("_id").lean(),
+  ]);
+  const expenseIds = expenses.map((e) => e._id);
+  const groupIds = groupTrips.map((g) => g._id);
+
   await Promise.all([
     TripDay.deleteMany({ trip: tripId }),
-    PackingChecklist.deleteMany({ trip: tripId, user: userId }),
-    TravelJournal.deleteMany({ trip: tripId, user: userId }),
-    Expense.deleteMany({ trip: tripId, paidBy: userId }),
+    PackingChecklist.deleteMany({ trip: tripId }),
+    TravelJournal.deleteMany({ trip: tripId }),
+    ExpenseSplit.deleteMany({ expense: { $in: expenseIds } }),
+    Expense.deleteMany({ trip: tripId }),
+    TravelMemory.updateMany({ tripRef: tripId }, { $unset: { tripRef: 1 } }),
+    GroupMember.deleteMany({ groupTrip: { $in: groupIds } }),
+    GroupTrip.deleteMany({ trip: tripId }),
   ]);
-
-  // If this trip was shared as a group trip, clean that up too (owner only)
-  const groupTrip = await GroupTrip.findOne({ trip: tripId, owner: userId });
-  if (groupTrip) {
-    await GroupMember.deleteMany({ groupTrip: groupTrip._id });
-    await groupTrip.deleteOne();
-  }
 
   await trip.deleteOne();
   return { message: "Trip deleted successfully" };
 };
 
 export const updateTripBanner = async (tripId, userId, bannerImage) => {
+  if (!String(bannerImage || "").trim().startsWith("https://")) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Banner image must be a valid https:// URL");
+  }
   const trip = await Trip.findOneAndUpdate(
     { _id: tripId, user: userId },
-    { $set: { bannerImage, isCustomBanner: true } },
+    { $set: { bannerImage: bannerImage.trim(), isCustomBanner: true } },
     { new: true }
   );
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
@@ -115,33 +124,39 @@ export const updateTripBanner = async (tripId, userId, bannerImage) => {
 };
 
 export const updateTripNotes = async (tripId, userId, notes) => {
-  const trip = await Trip.findOneAndUpdate({ _id: tripId, user: userId }, { $set: { notes } }, { new: true });
+  const trip = await Trip.findOneAndUpdate(
+    { _id: tripId, user: userId },
+    { $set: { notes, cacheable: false } },
+    { new: true }
+  );
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
   return trip;
 };
 
 export const updateTripDays = async (tripId, userId, daysData) => {
+  if (!Array.isArray(daysData) || daysData.length === 0 || daysData.length > 14) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "tripDays must contain between 1 and 14 days");
+  }
+
   const trip = await Trip.findOne({ _id: tripId, user: userId });
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
 
-  // Delete existing TripDays for this trip to replace with new data
-  await TripDay.deleteMany({ trip: tripId });
+  const dayPayloads = daysData.map((day, i) => ({
+    trip: tripId,
+    dayNumber: i + 1,
+    date: day.date || new Date(new Date(trip.startDate).getTime() + i * 24 * 60 * 60 * 1000),
+    morning: Array.isArray(day.morning) ? day.morning : [],
+    afternoon: Array.isArray(day.afternoon) ? day.afternoon : [],
+    evening: Array.isArray(day.evening) ? day.evening : [],
+  }));
 
-  const tripDays = [];
-  for (let i = 0; i < daysData.length; i++) {
-    const day = daysData[i];
-    const newDay = await TripDay.create({
-      trip: tripId,
-      dayNumber: i + 1,
-      date: day.date || new Date(new Date(trip.startDate).getTime() + i * 24 * 60 * 60 * 1000),
-      morning: day.morning || [],
-      afternoon: day.afternoon || [],
-      evening: day.evening || [],
-    });
-    tripDays.push(newDay._id);
-  }
+  const insertedDays = await TripDay.insertMany(dayPayloads);
+  const insertedIds = insertedDays.map((d) => d._id);
 
-  trip.tripDays = tripDays;
+  await TripDay.deleteMany({ trip: tripId, _id: { $nin: insertedIds } });
+
+  trip.tripDays = insertedIds;
+  trip.cacheable = false;
   await trip.save();
 
   return await getTripById(tripId, userId);
@@ -163,18 +178,24 @@ export const completeTrip = async (tripId, userId) => {
 
   trip.status = "COMPLETED";
   trip.completedAt = new Date();
-
-  try {
-    const sticker = await generateDestinationSticker(trip.destinationName || trip.title);
-    if (sticker && sticker.stickerUrl) {
-      trip.stickerUrl = sticker.stickerUrl;
-      trip.landmark = sticker.landmark;
-    }
-  } catch (err) {
-    console.error("Sticker generation failed:", err);
-  }
-
   await trip.save();
+
+  // Generate sticker in the background so trip completion returns immediately
+  const stickerDest = trip.destinationName || trip.title;
+  if (stickerDest && process.env.NODE_ENV !== "test") {
+    void (async () => {
+      try {
+        const sticker = await generateDestinationSticker(stickerDest);
+        if (sticker && sticker.stickerUrl) {
+          await Trip.findByIdAndUpdate(trip._id, {
+            $set: { stickerUrl: sticker.stickerUrl, landmark: sticker.landmark },
+          });
+        }
+      } catch (err) {
+        console.error("Background sticker generation failed:", err.message);
+      }
+    })();
+  }
 
   // Fire-and-collect side effects
   await nudgeTravelDnaFromTrip(userId, {
