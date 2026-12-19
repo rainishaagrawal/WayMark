@@ -645,8 +645,11 @@ export default function Explore() {
             <h1 className="text-3xl font-bold text-white tracking-tight mb-2">
               Explore World Destinations
             </h1>
-            <p className="text-sm text-white/75 leading-relaxed mb-5">
+            <p className="text-sm text-white/75 leading-relaxed mb-2">
               Click any destination to view the full AI-generated itinerary, then save to wishlist.
+            </p>
+            <p className="text-[11px] text-white/70 mb-5">
+              <span className="font-semibold text-white/90">Source:</span> Wikipedia, Wikimedia Commons &amp; Open-Meteo Geocoding · WayMark Curated Catalog
             </p>
 
             {/* Tab buttons */}
