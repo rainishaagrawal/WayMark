@@ -195,34 +195,38 @@ describe("Phase 4 (P3-1, F3, F6, F7, F9): Polish & Defense-in-Depth", () => {
     expect(newJoin.status).toBe(200);
   });
 
-  test("Festivals (P2-10, P1-3, P3): seeds 172 global festivals with current year & non-SVG images, caps limit<=100, and guards NoSQL/ReDoS queries", async () => {
+  test("Festivals (P2-10, P1-3, P3): seeds 212 global & regional festivals with current year & non-SVG images, caps limit<=100, and guards NoSQL/ReDoS queries", async () => {
     const page1 = await request(app).get("/api/v1/festivals?page=1&limit=1000000");
     expect(page1.status).toBe(200);
     expect(page1.body.data.pagination.limit).toBe(100);
-    expect(page1.body.data.pagination.total).toBe(172);
-    expect(page1.body.data.pagination.totalPages).toBe(2);
+    expect(page1.body.data.pagination.total).toBe(212);
+    expect(page1.body.data.pagination.totalPages).toBe(3);
     expect(page1.body.data.festivals).toHaveLength(100);
 
     const page2 = await request(app).get("/api/v1/festivals?page=2&limit=100");
     expect(page2.status).toBe(200);
-    expect(page2.body.data.festivals).toHaveLength(72);
+    expect(page2.body.data.festivals).toHaveLength(100);
+
+    const page3 = await request(app).get("/api/v1/festivals?page=3&limit=100");
+    expect(page3.status).toBe(200);
+    expect(page3.body.data.festivals).toHaveLength(12);
 
     const currentYear = new Date().getFullYear();
-    const allFestivals = [...page1.body.data.festivals, ...page2.body.data.festivals];
+    const allFestivals = [...page1.body.data.festivals, ...page2.body.data.festivals, ...page3.body.data.festivals];
     expect(allFestivals.every((f) => new Date(f.startDate).getFullYear() === currentYear)).toBe(true);
     expect(allFestivals.every((f) => f.image && !f.image.endsWith(".svg"))).toBe(true);
 
     // NoSQL operator object in category query must be ignored safely
     const opCatRes = await request(app).get("/api/v1/festivals?category[$ne]=CULTURAL&limit=10");
     expect(opCatRes.status).toBe(200);
-    expect(opCatRes.body.data.pagination.total).toBe(172);
+    expect(opCatRes.body.data.pagination.total).toBe(212);
 
     // Array query param & ReDoS pattern in search must not crash
     const arrSearch = await request(app).get("/api/v1/festivals/search?q[]=diwali");
     expect(arrSearch.status).toBe(200);
 
-    const regexSearch = await request(app).get("/api/v1/festivals/search?q=Surajkund");
+    const regexSearch = await request(app).get("/api/v1/festivals/search?q=Thrissur");
     expect(regexSearch.status).toBe(200);
-    expect(regexSearch.body.data.festivals.some((f) => f.name === "Surajkund International Crafts Mela")).toBe(true);
+    expect(regexSearch.body.data.festivals.some((f) => f.name === "Thrissur Pooram")).toBe(true);
   });
 });
