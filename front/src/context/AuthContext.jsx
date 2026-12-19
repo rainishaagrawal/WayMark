@@ -10,13 +10,15 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const { syncCurrencyFromUser } = useCurrency();
 
-  const persistSession = (userData, accessToken) => {
+  const persistSession = (userData, accessToken, refreshToken) => {
     if (accessToken) localStorage.setItem('voyage_access_token', accessToken);
+    if (refreshToken) localStorage.setItem('voyage_refresh_token', refreshToken);
     if (userData) localStorage.setItem('voyage_user', JSON.stringify(userData));
   };
 
   const clearSession = () => {
     localStorage.removeItem('voyage_access_token');
+    localStorage.removeItem('voyage_refresh_token');
     localStorage.removeItem('voyage_user');
   };
 
@@ -68,8 +70,8 @@ export const AuthProvider = ({ children }) => {
     clearSession();
     setUser(null);
     const res = await api.post('/auth/login', { email, password });
-    const { user: userData, accessToken } = res.data;
-    persistSession(userData, accessToken);
+    const { user: userData, accessToken, refreshToken } = res.data;
+    persistSession(userData, accessToken, refreshToken);
     setUser(userData);
     if (userData?.preferredCurrency) syncCurrencyFromUser(userData.preferredCurrency);
     toast.success(`Welcome back, ${userData.name}!`);
@@ -86,8 +88,8 @@ export const AuthProvider = ({ children }) => {
     const { avatarFile, ...body } = payload;
 
     const res = await api.post('/auth/register', body);
-    const { user: userData, accessToken } = res.data;
-    persistSession(userData, accessToken);
+    const { user: userData, accessToken, refreshToken } = res.data;
+    persistSession(userData, accessToken, refreshToken);
     setUser(userData);
 
     if (avatarFile) {
