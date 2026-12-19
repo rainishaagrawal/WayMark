@@ -208,6 +208,9 @@ export default function Festivals() {
             <div>
               <p className="text-sm font-bold text-[#1A3626]">Curated from around the world</p>
               <p className="text-xs text-[#8B8B8B]">Handpicked cultural events to make your journey more meaningful and memorable.</p>
+              <p className="text-[11px] text-[#8B8B8B] mt-1">
+                <span className="font-semibold text-[#1A3626]">Source:</span> Wikipedia &amp; Wikimedia Commons · WayMark Curated Directory
+              </p>
             </div>
           </div>
           <div className="flex items-center gap-8 flex-shrink-0">
