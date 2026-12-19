@@ -1,11 +1,15 @@
 import User from "../models/User.js";
 import TravelDNA from "../models/TravelDNA.js";
 import Wishlist from "../models/Wishlist.js";
+import Notification from "../models/Notification.js";
+import Analytics from "../models/Analytics.js";
+import PackingChecklist from "../models/PackingChecklist.js";
 import { uploadFileToCloud } from "./uploadService.js";
 import { findOrCreateDestinationByName } from "./destinationService.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
 import { clearUserAnalyticsCache } from "./analyticsService.js";
+import { escapeRegex } from "../utils/regexHelper.js";
 
 export const getUserProfile = async (userId) => {
   const user = await User.findById(userId).populate("travelDNA").select("-password -refreshToken");
@@ -37,14 +41,38 @@ export const changePassword = async (userId, { oldPassword, newPassword }) => {
   if (!isPasswordValid) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Current password is incorrect");
 
   user.password = newPassword;
+  user.refreshToken = undefined;
   await user.save();
   return { message: "Password changed successfully" };
 };
 
-export const deleteAccount = async (userId) => {
-  const user = await User.findByIdAndUpdate(userId, { $set: { isActive: false } }, { new: true });
+export const deleteAccount = async (userId, password) => {
+  const user = await User.findById(userId).select("+password +refreshToken");
   if (!user) throw new ApiError(HTTP_STATUS.NOT_FOUND, "User not found");
-  return { message: "Account deactivated successfully" };
+
+  const isPasswordValid = await user.isPasswordCorrect(String(password || ""));
+  if (!isPasswordValid) {
+    throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Incorrect password");
+  }
+
+  user.isActive = false;
+  user.refreshToken = undefined;
+  user.passwordReset = undefined;
+  user.name = "Deleted User";
+  user.avatar = "";
+  user.travelBio = "";
+  user.email = `deleted_${user._id}@deleted.way`;
+  await user.save({ validateBeforeSave: false });
+
+  await Promise.all([
+    Wishlist.deleteMany({ user: userId }),
+    Notification.deleteMany({ user: userId }),
+    TravelDNA.deleteMany({ user: userId }),
+    Analytics.deleteMany({ user: userId }),
+    PackingChecklist.deleteMany({ user: userId }),
+  ]);
+
+  return { message: "Account deleted successfully" };
 };
 
 export const updateWishlist = async (userId, destinationId) => {
@@ -83,10 +111,13 @@ export const getUserWishlist = async (userId, filters = {}) => {
   const items = await Wishlist.find(query).populate("destination").sort({ createdAt: -1 });
 
   if (filters.q) {
-    const regex = new RegExp(filters.q, "i");
-    return items.filter(
-      (w) => regex.test(w.destination?.name || w.name || "") || regex.test(w.destination?.city || "") || regex.test(w.destination?.country || "")
-    );
+    const safeQ = escapeRegex(String(filters.q).trim());
+    if (safeQ) {
+      const regex = new RegExp(safeQ, "i");
+      return items.filter(
+        (w) => regex.test(w.destination?.name || w.name || "") || regex.test(w.destination?.city || "") || regex.test(w.destination?.country || "")
+      );
+    }
   }
 
   return items;

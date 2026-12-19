@@ -1,3 +1,4 @@
+import crypto from "crypto";
 import GroupTrip from "../models/GroupTrip.js";
 import GroupMember from "../models/GroupMember.js";
 import Trip from "../models/Trip.js";
@@ -11,12 +12,14 @@ export const createGroupTrip = async (userId, { tripId, description }) => {
   const existingGroup = await GroupTrip.findOne({ trip: tripId });
   if (existingGroup) throw new ApiError(HTTP_STATUS.CONFLICT, "This trip is already shared as a group trip");
 
-  const inviteCode = "TRIP-" + Math.random().toString(36).substring(2, 8).toUpperCase();
+  const inviteCode = "TRIP-" + crypto.randomBytes(5).toString("hex").toUpperCase();
+  const inviteExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
 
   const groupTrip = await GroupTrip.create({
     trip: tripId,
     owner: userId,
     inviteCode,
+    inviteExpiresAt,
     description: description || `Group trip for ${trip.title}`,
     status: "OPEN",
   });
@@ -33,20 +36,32 @@ export const createGroupTrip = async (userId, { tripId, description }) => {
 };
 
 export const joinGroupTripByCode = async (userId, inviteCode) => {
-  const groupTrip = await GroupTrip.findOne({ inviteCode });
+  const normalizedCode = String(inviteCode || "").trim().toUpperCase();
+  const groupTrip = await GroupTrip.findOne({ inviteCode: normalizedCode });
   if (!groupTrip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Invalid invite code");
   if (groupTrip.status !== "OPEN") throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Group trip is no longer open for new members");
+  if (groupTrip.inviteExpiresAt && groupTrip.inviteExpiresAt < new Date()) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Invite code has expired");
+  }
 
   const existingMember = await GroupMember.findOne({ groupTrip: groupTrip._id, user: userId });
   if (existingMember) throw new ApiError(HTTP_STATUS.CONFLICT, "You are already a member of this group trip");
 
-  const member = await GroupMember.create({
-    groupTrip: groupTrip._id,
-    user: userId,
-    role: "MEMBER",
-    status: "ACCEPTED",
-    joinedAt: new Date(),
-  });
+  let member;
+  try {
+    member = await GroupMember.create({
+      groupTrip: groupTrip._id,
+      user: userId,
+      role: "MEMBER",
+      status: "ACCEPTED",
+      joinedAt: new Date(),
+    });
+  } catch (err) {
+    if (err.code === 11000) {
+      throw new ApiError(HTTP_STATUS.CONFLICT, "You are already a member of this group trip");
+    }
+    throw err;
+  }
 
   return { groupTrip, member };
 };

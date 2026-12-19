@@ -93,3 +93,63 @@ export const adminUpdateStatusSchema = Joi.object({
 export const adminUpdateRoleSchema = Joi.object({
   role: Joi.string().valid(USER_ROLES.USER, USER_ROLES.ADMIN).required(),
 });
+
+export const deleteAccountSchema = Joi.object({
+  password: Joi.string().required().messages({
+    "string.empty": "Password is required to delete your account",
+  }),
+});
+
+export const addExpenseSchema = Joi.object({
+  tripId: Joi.string().hex().length(24).required(),
+  amount: Joi.number().positive().max(10000000).required(),
+  category: Joi.string()
+    .valid("flights", "hotels", "food", "shopping", "transport", "activities", "miscellaneous")
+    .required(),
+  description: Joi.string().trim().max(300).allow("").optional(),
+  currency: Joi.string().trim().length(3).uppercase().optional(),
+  date: Joi.date().optional(),
+  paidBy: Joi.string().hex().length(24).optional(),
+});
+
+export const splitExpenseSchema = Joi.object({
+  expenseId: Joi.string().hex().length(24).required(),
+  splits: Joi.array()
+    .items(
+      Joi.object({
+        user: Joi.string().hex().length(24).required(),
+        splitAmount: Joi.number().min(0).max(10000000).required(),
+      })
+    )
+    .min(1)
+    .max(50)
+    .required(),
+});
+
+export const settleExpenseSchema = Joi.object({
+  splitId: Joi.string().hex().length(24).required(),
+});
+
+export const planTripSchema = Joi.object({
+  destinationName: Joi.string().trim().min(1).max(150).required(),
+  originCity: Joi.string().trim().max(120).allow("").optional(),
+  startDate: Joi.date().required(),
+  endDate: Joi.date().min(Joi.ref("startDate")).required(),
+  budget: Joi.string().valid("BUDGET", "MODERATE", "LUXURY", "ULTRA_LUXURY").optional(),
+  budgetAmount: Joi.number().positive().max(100000000).optional(),
+  currency: Joi.string().trim().length(3).uppercase().optional(),
+  interests: Joi.alternatives()
+    .try(Joi.array().items(Joi.string().trim().max(60)).max(20), Joi.string().trim().max(60))
+    .optional(),
+  foodPref: Joi.string().valid("VEGETARIAN", "VEGAN", "HALAL", "KOSHER", "ANYTHING").optional(),
+  travelStyle: Joi.string().valid("SOLO", "COUPLE", "FAMILY", "FRIENDS", "BUSINESS").optional(),
+});
+
+export const generateJournalSchema = Joi.object({
+  tripId: Joi.string().hex().length(24).required(),
+});
+
+export const aiChatSchema = Joi.object({
+  message: Joi.string().trim().min(1).max(500).required(),
+  context: Joi.object().unknown(true).optional(),
+});
