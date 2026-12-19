@@ -145,4 +145,53 @@ describe("Phase 4 (P3-1, F3, F6, F7, F9): Polish & Defense-in-Depth", () => {
       });
     expect(ssrfRes.status).toBe(400);
   });
+
+  test("F4: owner can regenerate invite code, invalidating old code; non-owner gets 404", async () => {
+    const owner = await registerUser("Owner Rot", "ownerrot@example.com");
+    const friend = await registerUser("Friend Rot", "friendrot@example.com");
+
+    const tripRes = await request(app)
+      .post("/api/v1/ai/manual-trip")
+      .set("Authorization", `Bearer ${owner.token}`)
+      .send({
+        title: "Rot Trip",
+        destinationName: "Goa",
+        startDate: "2026-12-10",
+        endDate: "2026-12-12",
+      });
+
+    const grpRes = await request(app)
+      .post("/api/v1/groups")
+      .set("Authorization", `Bearer ${owner.token}`)
+      .send({ tripId: tripRes.body.data._id });
+    const groupId = grpRes.body.data._id;
+    const oldCode = grpRes.body.data.inviteCode;
+
+    // Non-owner cannot regenerate
+    const unauthRot = await request(app)
+      .patch(`/api/v1/groups/${groupId}/regenerate-code`)
+      .set("Authorization", `Bearer ${friend.token}`);
+    expect(unauthRot.status).toBe(404);
+
+    // Owner regenerates
+    const rotRes = await request(app)
+      .patch(`/api/v1/groups/${groupId}/regenerate-code`)
+      .set("Authorization", `Bearer ${owner.token}`);
+    expect(rotRes.status).toBe(200);
+    const newCode = rotRes.body.data.inviteCode;
+    expect(newCode).not.toBe(oldCode);
+
+    // Old code no longer works; new code works
+    const oldJoin = await request(app)
+      .post("/api/v1/groups/invite")
+      .set("Authorization", `Bearer ${friend.token}`)
+      .send({ inviteCode: oldCode });
+    expect(oldJoin.status).toBe(404);
+
+    const newJoin = await request(app)
+      .post("/api/v1/groups/invite")
+      .set("Authorization", `Bearer ${friend.token}`)
+      .send({ inviteCode: newCode });
+    expect(newJoin.status).toBe(200);
+  });
 });

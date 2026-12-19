@@ -314,6 +314,17 @@ export const getTripExpenses = async (tripId, targetCurrency = "USD", userId) =>
   return {
     currency: displayCurrency,
     expenses,
+    splits: splits.map((s) => {
+      const exp = expenses.find((e) => e._id.toString() === s.expense.toString());
+      const member = members.find((m) => m._id.toString() === s.user.toString());
+      return {
+        ...s,
+        userName: member?.name || "Member",
+        expenseDescription: exp?.description || exp?.category || "Expense",
+        paidById: exp?.paidBy?._id || exp?.paidBy || null,
+        paidByName: exp?.paidBy?.name || "Member",
+      };
+    }),
     members,
     totalSpent,
     memberCount,

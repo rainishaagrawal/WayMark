@@ -112,6 +112,19 @@ export const listMyGroupTrips = async (userId) => {
   }));
 };
 
+export const regenerateInviteCode = async (groupTripId, userId) => {
+  const inviteCode = "TRIP-" + crypto.randomBytes(5).toString("hex").toUpperCase();
+  const inviteExpiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+
+  const groupTrip = await GroupTrip.findOneAndUpdate(
+    { _id: groupTripId, owner: userId },
+    { $set: { inviteCode, inviteExpiresAt } },
+    { new: true }
+  );
+  if (!groupTrip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Group trip not found or you are not the owner");
+  return groupTrip;
+};
+
 export const deleteGroupTrip = async (groupTripId, userId) => {
   const groupTrip = await GroupTrip.findOne({ _id: groupTripId, owner: userId });
   if (!groupTrip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Group trip not found or you are not the owner");

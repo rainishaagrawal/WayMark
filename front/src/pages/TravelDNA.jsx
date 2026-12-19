@@ -82,6 +82,11 @@ export default function TravelDNA() {
               <p className="text-sm text-[#8B8B8B] mt-1.5 leading-relaxed">
                 Your evolving traveler personality, shaped by your trips.
               </p>
+              {(dna?.tripsAnalyzed || 0) < 3 && (
+                <span className="inline-block mt-2 text-[11px] font-semibold bg-[#FFF8E7] text-[#B45309] border border-[#FDE68A] px-3 py-1 rounded-full">
+                  Not enough data yet ({dna?.tripsAnalyzed || 0}/3 trips analyzed) — plan or complete more trips for sharper DNA accuracy.
+                </span>
+              )}
             </div>
           </div>
           

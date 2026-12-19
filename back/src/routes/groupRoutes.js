@@ -7,6 +7,7 @@ import {
   joinGroupTripController,
   getGroupTripByIdController,
   listMyGroupTripsController,
+  regenerateInviteCodeController,
   deleteGroupTripController,
 } from "../controllers/groupTripController.js";
 
@@ -31,6 +32,7 @@ router.get("/mine", listMyGroupTripsController);
 router.post("/", createGroupTripController);
 router.post("/invite", joinGroupLimiter, joinGroupTripController);
 router.get("/:id", getGroupTripByIdController);
+router.patch("/:id/regenerate-code", regenerateInviteCodeController);
 router.delete("/:id", deleteGroupTripController);
 
 export default router;
