@@ -111,37 +111,3 @@ export const resetPassword = async (token, newPassword) => {
 
   return { message: "Password reset successful. You can now login with your new password." };
 };
-
-export const googleOAuthPlaceholder = async (googlePayload) => {
-  const { email, name, avatar } = googlePayload;
-  let user = await User.findOne({ email });
-
-  let isNewUser = false;
-  if (!user) {
-    isNewUser = true;
-    user = await User.create({
-      name,
-      email,
-      password: Math.random().toString(36).slice(-10) + "Aa1!",
-      avatar: avatar || "",
-    });
-  }
-
-  const accessToken = user.generateAccessToken();
-  const refreshToken = user.generateRefreshToken();
-
-  user.refreshToken = refreshToken;
-  await user.save({ validateBeforeSave: false });
-
-  if (isNewUser) {
-    createNotification({
-      user: user._id,
-      type: "SYSTEM",
-      title: "Welcome to WayMark! 🚀",
-      message: `Hi ${user.name}, your AI travel engine is ready. Let's plan your first trip!`,
-    }).catch((e) => console.error("Welcome notification error:", e));
-  }
-
-  const authenticatedUser = await User.findById(user._id).select("-password -refreshToken");
-  return { user: authenticatedUser, accessToken, refreshToken };
-};

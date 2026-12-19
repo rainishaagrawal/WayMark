@@ -61,12 +61,3 @@ export const resetPasswordController = asyncHandler(async (req, res) => {
   const result = await authService.resetPassword(token, newPassword);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, result, result.message));
 });
-
-export const googleAuthController = asyncHandler(async (req, res) => {
-  const { user, accessToken, refreshToken } = await authService.googleOAuthPlaceholder(req.body);
-  return res
-    .status(HTTP_STATUS.OK)
-    .cookie("accessToken", accessToken, { ...cookieOptions, maxAge: 24 * 60 * 60 * 1000 })
-    .cookie("refreshToken", refreshToken, { ...cookieOptions, maxAge: 10 * 24 * 60 * 60 * 1000 })
-    .json(new ApiResponse(HTTP_STATUS.OK, { user, accessToken, refreshToken }, "Google authentication successful"));
-});

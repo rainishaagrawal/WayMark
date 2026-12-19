@@ -10,7 +10,6 @@ import {
   verifyEmailController,
   forgotPasswordController,
   resetPasswordController,
-  googleAuthController,
 } from "../controllers/authController.js";
 
 const router = Router();
@@ -21,7 +20,6 @@ router.post("/refresh-token", refreshTokenController);
 router.post("/forgot-password", validate(forgotPasswordSchema), forgotPasswordController);
 router.post("/reset-password", validate(resetPasswordSchema), resetPasswordController);
 router.get("/verify-email", verifyEmailController);
-router.post("/google", googleAuthController);
 router.post("/logout", verifyJWT, logoutController);
 
 export default router;

@@ -54,4 +54,19 @@ describe("Auth & P0-1 Role Hardening", () => {
 
     expect(adminRes.status).toBe(403);
   });
+
+  test("rejects unverified POST /api/v1/auth/google placeholder login (P0-2)", async () => {
+    await request(app).post("/api/v1/auth/register").send({
+      name: "Alice Victim",
+      email: "victim@example.com",
+      password: "Password123!",
+    });
+
+    const res = await request(app)
+      .post("/api/v1/auth/google")
+      .send({ email: "victim@example.com", name: "Attacker" });
+
+    expect(res.status).toBe(404);
+    expect(res.body?.data?.accessToken).toBeUndefined();
+  });
 });
