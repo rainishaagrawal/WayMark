@@ -473,7 +473,7 @@ export default function Explore() {
       const firstRes = await api.get('/destinations?page=1&limit=50&minRating=4');
       const all = [...(firstRes.data?.destinations || [])];
       const totalPages = firstRes.data?.pagination?.totalPages || 1;
-      for (let page = 2; page <= Math.min(totalPages, 6); page++) {
+      for (let page = 2; page <= Math.min(totalPages, 8); page++) {
         const nextRes = await api.get(`/destinations?page=${page}&limit=50&minRating=4`);
         all.push(...(nextRes.data?.destinations || []));
       }
@@ -663,7 +663,7 @@ export default function Explore() {
                       : 'bg-white/15 backdrop-blur-sm text-white/80 hover:bg-white/25 border border-white/20'
                   }`}
                 >
-                  <Globe className="w-3.5 h-3.5" /> Discover All ({catalogDestinations.length || 160})
+                  <Globe className="w-3.5 h-3.5" /> Discover All ({catalogDestinations.length || 300})
                 </button>
                 <button
                   onClick={() => setActiveTab('ai')}

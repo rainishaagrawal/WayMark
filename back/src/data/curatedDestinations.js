@@ -1,4 +1,4 @@
-// Auto-curated global destination catalog (160 destinations with verified HTTP-200 Wikimedia/Unsplash media)
+// Auto-curated global destination catalog (300 destinations with verified HTTP-200 Wikimedia/Unsplash media)
 export const CURATED_DESTINATIONS = [
   {
     "name": "Jaipur, India",
@@ -7038,6 +7038,6166 @@ export const CURATED_DESTINATIONS = [
     "description": "The South Pacific's jewel lagoon ringed by emerald volcanic spires and sapphire reefs.",
     "images": [
       "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Bora_Bora_ISS006.jpg/960px-Bora_Bora_ISS006.jpg"
+    ]
+  },
+  {
+    "name": "Nainital, India",
+    "city": "Nainital",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      79.4542,
+      29.3919
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "lakes",
+      "mountains",
+      "relaxation"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Naini Lake",
+      "Snow View Point",
+      "Naina Devi Temple",
+      "Mall Road"
+    ],
+    "localFood": [
+      "Bal Mithai",
+      "Bhatt ki Churkani",
+      "Momos",
+      "Bun Tikki"
+    ],
+    "description": "Emerald pear-shaped Himalayan lake town framed by oak hills in Uttarakhand.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Nainital_metro.jpg/960px-Nainital_metro.jpg"
+    ]
+  },
+  {
+    "name": "Mussoorie, India",
+    "city": "Mussoorie",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      78.0644,
+      30.4598
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "mountains",
+      "nature",
+      "relaxation"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 60,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Kempty Falls",
+      "Gun Hill",
+      "Camel's Back Road",
+      "Lal Tibba"
+    ],
+    "localFood": [
+      "Garhwali Thali",
+      "Aloo Ke Gutke",
+      "Momos",
+      "Hot Chocolate"
+    ],
+    "description": "Queen of the Hills overlooking Doon Valley with misty ridge walks and waterfalls.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Mussoorie_Snow_Over_Dehradun_%2814831297545%29.jpg/960px-Mussoorie_Snow_Over_Dehradun_%2814831297545%29.jpg"
+    ]
+  },
+  {
+    "name": "Jim Corbett, India",
+    "city": "Jim Corbett",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      78.7747,
+      29.53
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "wildlife",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Jun",
+    "bestTimeToVisit": [
+      "Nov â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 85,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Dhikala Tiger Zone",
+      "Bijrani Safari",
+      "Garjiya Devi Temple",
+      "Kosi River"
+    ],
+    "localFood": [
+      "Kumaoni Raita",
+      "Baadi",
+      "Tandoori Grill",
+      "Herbal Tea"
+    ],
+    "description": "India's oldest national park sheltering Bengal tigers, elephants, and Himalayan foothills.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg/960px-Bengal-Tiger_Corbett_Uttarakhand_Dec-2013.jpg"
+    ]
+  },
+  {
+    "name": "Ranthambore, India",
+    "city": "Ranthambore",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      76.5026,
+      26.0173
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "wildlife",
+      "heritage",
+      "adventure"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Jun",
+    "bestTimeToVisit": [
+      "Oct â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Tiger Gypsy Safari",
+      "Ranthambore Fort",
+      "Padam Talao",
+      "Trinetra Ganesh Temple"
+    ],
+    "localFood": [
+      "Dal Baati Churma",
+      "Gatte ki Sabzi",
+      "Rajasthani Thali",
+      "Masala Chai"
+    ],
+    "description": "Dramatic jungle safari park where tigers prowl beside 10th-century hilltop fort ruins.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Ranthambore_National_Park.JPG/960px-Ranthambore_National_Park.JPG"
+    ]
+  },
+  {
+    "name": "Mount Abu, India",
+    "city": "Mount Abu",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      72.7156,
+      24.5926
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "mountains",
+      "heritage",
+      "lakes"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Dilwara Jain Temples",
+      "Nakki Lake",
+      "Guru Shikhar",
+      "Sunset Point"
+    ],
+    "localFood": [
+      "Dal Baati",
+      "Rabri",
+      "Rajasthani Thali",
+      "Ice Gola"
+    ],
+    "description": "Rajasthan's lone lush hill oasis famous for intricately carved marble Dilwara temples.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Mount_Abu.jpg/960px-Mount_Abu.jpg"
+    ]
+  },
+  {
+    "name": "Bikaner, India",
+    "city": "Bikaner",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      73.3119,
+      28.0229
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "heritage",
+      "desert",
+      "food"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 50,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Junagarh Fort",
+      "Karni Mata Temple",
+      "Lalgarh Palace",
+      "Camel Breeding Farm"
+    ],
+    "localFood": [
+      "Bikaneri Bhujia",
+      "Rasgulla",
+      "Kesar Feni",
+      "Kachori"
+    ],
+    "description": "Desert caravan town prized for red sandstone forts and crisp savory bhujia.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/India_Bikaner_Junagarh_Fort.jpg/960px-India_Bikaner_Junagarh_Fort.jpg"
+    ]
+  },
+  {
+    "name": "Kanyakumari, India",
+    "city": "Kanyakumari",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      77.5385,
+      8.0883
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "spirituality",
+      "beach",
+      "photography"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Vivekananda Rock Memorial",
+      "Thiruvalluvar Statue",
+      "Tri-Sea Sangam",
+      "Padmanabhapuram Palace"
+    ],
+    "localFood": [
+      "Fish Curry",
+      "Appam",
+      "Banana Chips",
+      "Parotta"
+    ],
+    "description": "India's southernmost tip where the Indian Ocean, Bay of Bengal, and Arabian Sea meet.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg/960px-Vivekananda_Rock_Memorial%2C_Kanyakumari.jpg"
+    ]
+  },
+  {
+    "name": "Madurai, India",
+    "city": "Madurai",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      78.1198,
+      9.9252
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "spirituality",
+      "heritage",
+      "architecture"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Meenakshi Amman Temple",
+      "Thirumalai Nayakkar Palace",
+      "Gandhi Memorial Museum",
+      "Vaigai Banks"
+    ],
+    "localFood": [
+      "Jigarthanda",
+      "Madurai Kari Dosa",
+      "Idli Sambar",
+      "Paruthi Paal"
+    ],
+    "description": "Ancient Tamil temple city crowned by kaleidoscope gopuram towers.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg/960px-An_aerial_view_of_Madurai_city_from_atop_of_Meenakshi_Amman_temple.jpg"
+    ]
+  },
+  {
+    "name": "Mahabalipuram, India",
+    "city": "Mahabalipuram",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      80.1927,
+      12.6269
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "heritage",
+      "beach",
+      "history"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Feb",
+    "bestTimeToVisit": [
+      "Nov â€“ Feb"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 50,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Shore Temple",
+      "Pancha Rathas",
+      "Arjuna's Penance",
+      "Krishna's Butterball"
+    ],
+    "localFood": [
+      "Fresh Grilled Fish",
+      "Masala Dosa",
+      "Prawn Curry",
+      "Filter Coffee"
+    ],
+    "description": "Coastal UNESCO Pallava rock-cut temple town along the Coromandel surf.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg/960px-A_collage_of_Mamallapuram_town_Tamil_Nadu_India.jpg"
+    ]
+  },
+  {
+    "name": "Rameswaram, India",
+    "city": "Rameswaram",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      79.3129,
+      9.2876
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "spirituality",
+      "island",
+      "heritage"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Apr",
+    "bestTimeToVisit": [
+      "Oct â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Ramanathaswamy Temple",
+      "Pamban Bridge",
+      "Dhanushkodi",
+      "APJ Abdul Kalam Memorial"
+    ],
+    "localFood": [
+      "South Indian Meals",
+      "Filter Coffee",
+      "Keerai Vadai",
+      "Seafood Fry"
+    ],
+    "description": "Sacred island pilgrimage town famed for endless carved temple corridors and twin-sea dunes.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Ramanathaswamy_temple7.JPG/960px-Ramanathaswamy_temple7.JPG"
+    ]
+  },
+  {
+    "name": "Kodaikanal, India",
+    "city": "Kodaikanal",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      77.4892,
+      10.2381
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "mountains",
+      "lakes",
+      "nature"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Kodaikanal Lake",
+      "Coaker's Walk",
+      "Pillar Rocks",
+      "Pine Forest"
+    ],
+    "localFood": [
+      "Homemade Chocolates",
+      "Cheese",
+      "Idiyappam",
+      "Hot Corn"
+    ],
+    "description": "Misty Palani Hills retreat anchored by star-shaped lakes and shola forests.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/Boating_in_Kodaikanal_Lake_with_Mist.jpg/960px-Boating_in_Kodaikanal_Lake_with_Mist.jpg"
+    ]
+  },
+  {
+    "name": "Wayanad, India",
+    "city": "Wayanad",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      76.132,
+      11.6854
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "nature",
+      "wildlife",
+      "adventure"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ May",
+    "bestTimeToVisit": [
+      "Oct â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 60,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Edakkal Caves",
+      "Chembra Peak",
+      "Banasura Sagar Dam",
+      "Soochipara Falls"
+    ],
+    "localFood": [
+      "Malabar Sadya",
+      "Bamboo Rice Payasam",
+      "Pathiri",
+      "Spiced Coffee"
+    ],
+    "description": "Lush spice-plantation plateau hiding Neolithic rock carvings and jungle treks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Blue%2C_Green_%26_White.jpg/960px-Blue%2C_Green_%26_White.jpg"
+    ]
+  },
+  {
+    "name": "Kovalam, India",
+    "city": "Kovalam",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      76.9784,
+      8.4004
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "beach",
+      "wellness",
+      "relaxation"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Feb",
+    "bestTimeToVisit": [
+      "Nov â€“ Feb"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 70,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Lighthouse Beach",
+      "Hawa Beach",
+      "Samudra Beach",
+      "Ayurvedic Spas"
+    ],
+    "localFood": [
+      "Grilled Kingfish",
+      "Appam & Stew",
+      "Tapioca & Fish Curry",
+      "Fresh Tender Coconut"
+    ],
+    "description": "Crescent-bay Kerala beach resort famous for its striped lighthouse and Ayurveda.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Kovalam_beach_trivandrum_kerala.jpg/960px-Kovalam_beach_trivandrum_kerala.jpg"
+    ]
+  },
+  {
+    "name": "Thekkady, India",
+    "city": "Thekkady",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      77.1615,
+      9.6031
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "wildlife",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "5 Days",
+    "bestSeason": "Sep â€“ May",
+    "bestTimeToVisit": [
+      "Sep â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Periyar Lake Boat Safari",
+      "Spice Plantations",
+      "Gavi Eco Tour",
+      "Kathakali Cultural Show"
+    ],
+    "localFood": [
+      "Kerala Cardamom Tea",
+      "Fish Moilee",
+      "Puttu",
+      "Banana Fry"
+    ],
+    "description": "Cardamom Hills sanctuary offering wildlife boat cruises beside wild elephants.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Periyar_National_Park.JPG/960px-Periyar_National_Park.JPG"
+    ]
+  },
+  {
+    "name": "Varkala, India",
+    "city": "Varkala",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      76.7163,
+      8.7379
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "wellness",
+      "photography"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Mar",
+    "bestTimeToVisit": [
+      "Nov â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Papanasam Cliff",
+      "Varkala Beach",
+      "Janardanaswamy Temple",
+      "Kappil Lake"
+    ],
+    "localFood": [
+      "Fresh Red Snapper",
+      "Smoothie Bowls",
+      "Appam",
+      "Kerala Curry"
+    ],
+    "description": "Dramatic red laterite sea cliffs lined with cafes overlooking the Arabian Sea.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/Varkala_Beach%2C_Varkala%2C_Kerala.jpg/960px-Varkala_Beach%2C_Varkala%2C_Kerala.jpg"
+    ]
+  },
+  {
+    "name": "Gokarna, India",
+    "city": "Gokarna",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      74.3188,
+      14.5479
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "spirituality",
+      "nature"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 50,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Om Beach",
+      "Kudle Beach",
+      "Half Moon Beach",
+      "Mahabaleshwar Temple"
+    ],
+    "localFood": [
+      "Neer Dosa",
+      "Seafood Thali",
+      "Toddy Palm Treats",
+      "Masala Chai"
+    ],
+    "description": "Serene coastal temple town prized for scenic beach-hopping cliff trails.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/d/dd/Delight_india.jpg"
+    ]
+  },
+  {
+    "name": "Chikmagalur, India",
+    "city": "Chikmagalur",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      75.772,
+      13.3161
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "mountains",
+      "nature",
+      "relaxation"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Sep â€“ Mar",
+    "bestTimeToVisit": [
+      "Sep â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 60,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Mullayanagiri Peak",
+      "Baba Budangiri",
+      "Hebbe Falls",
+      "Coffee Museum"
+    ],
+    "localFood": [
+      "Akki Roti",
+      "Koli Saaru",
+      "Filter Coffee",
+      "Neer Dosa"
+    ],
+    "description": "Birthplace of Indian coffee wrapped in misty Mullayanagiri mountain estates.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Chikmagalur%2C_India._%287793316622%29.jpg/960px-Chikmagalur%2C_India._%287793316622%29.jpg"
+    ]
+  },
+  {
+    "name": "Dharamshala, India",
+    "city": "Dharamshala",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      76.3234,
+      32.219
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "mountains",
+      "spirituality",
+      "nature"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "HPCA Cricket Stadium",
+      "Kangra Fort",
+      "War Memorial",
+      "Tea Gardens"
+    ],
+    "localFood": [
+      "Thukpa",
+      "Kangri Dham",
+      "Momos",
+      "Honey Ginger Lemon Tea"
+    ],
+    "description": "Cedar-draped Kangra Valley town blending Tibetan monasteries with crisp Himalayan views.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Dharamshala_03_%28Cropped%29.jpg/960px-Dharamshala_03_%28Cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Spiti Valley, India",
+    "city": "Spiti Valley",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      78.0349,
+      32.2461
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "mountains",
+      "adventure",
+      "photography"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Key Monastery",
+      "Chandratal Lake",
+      "Hikkim Post Office",
+      "Tabo Monastery"
+    ],
+    "localFood": [
+      "Thukpa",
+      "Tsampa",
+      "Skyu",
+      "Sea Buckthorn Juice"
+    ],
+    "description": "Cold mountain desert valley perched between Tibet and Himachal's stark canyons.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg/960px-Spiti_River_Kaza_Himachal_Jun18_D72_7232.jpg"
+    ]
+  },
+  {
+    "name": "Kasol, India",
+    "city": "Kasol",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      77.315,
+      32.01
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "mountains",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Parvati River",
+      "Kheerganga Trek",
+      "Tosh Village",
+      "Chalal Trail"
+    ],
+    "localFood": [
+      "Shakshuka",
+      "Wood-Fired Pizza",
+      "Thukpa",
+      "Himalayan Trout"
+    ],
+    "description": "Pine-scented Parvati Valley hamlet serving as basecamp for alpine hot-spring treks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/a/a2/Kasol_mountain_view.jpg"
+    ]
+  },
+  {
+    "name": "Dalhousie, India",
+    "city": "Dalhousie",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      75.971,
+      32.5387
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "mountains",
+      "nature",
+      "relaxation"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Khajjiar Meadow",
+      "Dainkund Peak",
+      "St. John's Church",
+      "Kalatop Wildlife Sanctuary"
+    ],
+    "localFood": [
+      "Chana Madra",
+      "Himachali Dham",
+      "Sidu",
+      "Hot Tea"
+    ],
+    "description": "Quiet colonial-era hill retreat leading to Khajjiar's emerald Alpine meadow.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Dalhouise_1.jpg/960px-Dalhouise_1.jpg"
+    ]
+  },
+  {
+    "name": "Auli, India",
+    "city": "Auli",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      79.5666,
+      30.5284
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "mountains",
+      "winter",
+      "adventure"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 75,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Auli Ski Slopes",
+      "Asia's Longest Cable Car",
+      "Gorson Bugyal",
+      "Nanda Devi Views"
+    ],
+    "localFood": [
+      "Garhwali Kafuli",
+      "Bhang ki Chutney",
+      "Kachori",
+      "Hot Soup"
+    ],
+    "description": "Himalayan ski destination framing panoramic views of snow-clad Nanda Devi.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg/960px-Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+    ]
+  },
+  {
+    "name": "Tawang, India",
+    "city": "Tawang",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      91.8594,
+      27.5861
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "mountains",
+      "spirituality",
+      "culture"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Oct",
+    "bestTimeToVisit": [
+      "Mar â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 70,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Tawang Monastery",
+      "Sela Pass",
+      "Madhuri Lake",
+      "Nuranang Falls"
+    ],
+    "localFood": [
+      "Thukpa",
+      "Zan",
+      "Momos",
+      "Butter Tea"
+    ],
+    "description": "Remote Arunachal mountain town home to India's largest Buddhist monastery.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/TawangMonastery.jpg/960px-TawangMonastery.jpg"
+    ]
+  },
+  {
+    "name": "Cherrapunji, India",
+    "city": "Cherrapunji",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      91.7323,
+      25.2702
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "nature",
+      "adventure",
+      "photography"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ May",
+    "bestTimeToVisit": [
+      "Oct â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Double Decker Living Root Bridge",
+      "Nohkalikai Falls",
+      "Mawsmai Cave",
+      "Seven Sisters Falls"
+    ],
+    "localFood": [
+      "Jadoh",
+      "Bamboo Shoot Curry",
+      "Khasi Pork",
+      "Sohra Oranges"
+    ],
+    "description": "Lush cloud-swept canyon plateau famous for bio-engineered living root bridges.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/ff/Cherrapunji.jpg"
+    ]
+  },
+  {
+    "name": "Pelling, India",
+    "city": "Pelling",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      88.24,
+      27.3198
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "mountains",
+      "nature",
+      "heritage"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Pelling Skywalk",
+      "Pemayangtse Monastery",
+      "Khecheopalri Lake",
+      "Rabdentse Ruins"
+    ],
+    "localFood": [
+      "Gundruk",
+      "Thukpa",
+      "Churpi Soup",
+      "Momos"
+    ],
+    "description": "Front-row Western Sikkim viewpoint gazing straight at Kanchenjunga.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Sunrise_over_Kangchenjunga.jpg/960px-Sunrise_over_Kangchenjunga.jpg"
+    ]
+  },
+  {
+    "name": "Aizawl, India",
+    "city": "Aizawl",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      92.7176,
+      23.7271
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "mountains",
+      "culture",
+      "nature"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Mar",
+    "bestTimeToVisit": [
+      "Nov â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Solomon's Temple",
+      "Reiek Tlang",
+      "Durtlang Hills",
+      "Bara Bazar"
+    ],
+    "localFood": [
+      "Bai",
+      "Vawksa Rep",
+      "Sawhchiar",
+      "Bamboo Shoots"
+    ],
+    "description": "Scenic cliff-perched capital of Mizoram celebrated for choral music and hillside vistas.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/DowntownAizawl.png/960px-DowntownAizawl.png"
+    ]
+  },
+  {
+    "name": "Bodh Gaya, India",
+    "city": "Bodh Gaya",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      84.987,
+      24.6961
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "spirituality",
+      "heritage",
+      "history"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Mahabodhi Temple",
+      "Bodhi Tree",
+      "Great Buddha Statue",
+      "International Monasteries"
+    ],
+    "localFood": [
+      "Litti Chokha",
+      "Sattu Paratha",
+      "Khaja",
+      "Tilkut"
+    ],
+    "description": "Buddhism's holiest pilgrimage sanctuary where Gautama Buddha attained enlightenment.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Mahabodhitemple.jpg/960px-Mahabodhitemple.jpg"
+    ]
+  },
+  {
+    "name": "Sanchi, India",
+    "city": "Sanchi",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      77.7418,
+      23.4873
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "heritage",
+      "history",
+      "architecture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Great Stupa of Sanchi",
+      "Ashoka Pillar",
+      "Torana Gateways",
+      "Udayagiri Caves"
+    ],
+    "localFood": [
+      "Poha Jalebi",
+      "Dal Bafla",
+      "Malwa Thali",
+      "Bhutte Ka Kees"
+    ],
+    "description": "Hilltop UNESCO Buddhist monument preserving 3rd-century BCE Mauryan domes.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG/960px-East_Gateway_-_Stupa_1_-_Sanchi_Hill_2013-02-21_4398.JPG"
+    ]
+  },
+  {
+    "name": "Gwalior, India",
+    "city": "Gwalior",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      78.1828,
+      26.2183
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "heritage",
+      "history",
+      "music"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 50,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Gwalior Fort",
+      "Jai Vilas Palace",
+      "Tansen Tomb",
+      "Sas Bahu Temples"
+    ],
+    "localFood": [
+      "Bedai",
+      "Gajak",
+      "Poha",
+      "Malpua"
+    ],
+    "description": "Hill-fortress city steep in Maratha palaces and Hindustani classical music legacy.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Gwalior_Fort_front.jpg/960px-Gwalior_Fort_front.jpg"
+    ]
+  },
+  {
+    "name": "Orchha, India",
+    "city": "Orchha",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      78.6419,
+      25.3519
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "history",
+      "photography"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Jehangir Mahal",
+      "Chaturbhuj Temple",
+      "Betwa River Cenotaphs",
+      "Raja Mahal"
+    ],
+    "localFood": [
+      "Bundeli Thali",
+      "Kachori",
+      "Mawa Bati",
+      "Lassi"
+    ],
+    "description": "Frozen-in-time Bundela riverbank town crowned by atmospheric cenotaphs.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Chaturbhuj_Temple%2C_Orchha.jpg/960px-Chaturbhuj_Temple%2C_Orchha.jpg"
+    ]
+  },
+  {
+    "name": "Ujjain, India",
+    "city": "Ujjain",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      75.7885,
+      23.1765
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "spirituality",
+      "heritage",
+      "culture"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Mahakaleshwar Jyotirlinga",
+      "Ram Ghat",
+      "Kal Bhairav Temple",
+      "Ved Shala Observatory"
+    ],
+    "localFood": [
+      "Indori Poha",
+      "Dal Bafla",
+      "Jalebi",
+      "Malpua"
+    ],
+    "description": "Sacred Shipra river city housing one of India's revered twelve Jyotirlingas.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/75/Mahakaleshwar_Temple%2C_Ujjain.jpg/960px-Mahakaleshwar_Temple%2C_Ujjain.jpg"
+    ]
+  },
+  {
+    "name": "Aurangabad, India",
+    "city": "Aurangabad",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      75.3433,
+      19.8762
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "history",
+      "architecture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Ellora Caves",
+      "Ajanta Caves",
+      "Bibi Ka Maqbara",
+      "Daulatabad Fort"
+    ],
+    "localFood": [
+      "Naan Qalia",
+      "Tahri",
+      "Sheer Khurma",
+      "Jowar Bhakri"
+    ],
+    "description": "Basecamp for UNESCO rock-cut Buddhist, Hindu, and Jain cave temples at Ajanta and Ellora.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg/960px-Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+    ]
+  },
+  {
+    "name": "Pachmarhi, India",
+    "city": "Pachmarhi",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      78.4346,
+      22.4674
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "nature",
+      "mountains",
+      "adventure"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Jun",
+    "bestTimeToVisit": [
+      "Oct â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Bee Falls",
+      "Dhupgarh Sunset",
+      "Jata Shankar Caves",
+      "Satpura Tiger Reserve"
+    ],
+    "localFood": [
+      "Bhutte Ka Kees",
+      "Mawa Bati",
+      "Dal Bafla",
+      "Masala Chai"
+    ],
+    "description": "Satpura's green biosphere hill station hidden with sandstone caves and waterfalls.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Pachmarhi_valley_Madhya_Pradesh_INDIA.jpg/960px-Pachmarhi_valley_Madhya_Pradesh_INDIA.jpg"
+    ]
+  },
+  {
+    "name": "Diu, India",
+    "city": "Diu",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      70.9874,
+      20.7144
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "beach",
+      "heritage",
+      "relaxation"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Diu Fort",
+      "Nagoa Beach",
+      "Naida Caves",
+      "St. Paul's Church"
+    ],
+    "localFood": [
+      "Seafood Platter",
+      "Gujarati Thali",
+      "Coconut Water",
+      "Prawn Curry"
+    ],
+    "description": "Quiet Arabian Sea island pairing palm-fringed coves with historic Portuguese forts.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/1/17/Diu%2CGujarat%2CIndia_%2837%29.jpg"
+    ]
+  },
+  {
+    "name": "Gir National Park, India",
+    "city": "Gir National Park",
+    "country": "India",
+    "region": "India",
+    "coordinates": [
+      70.8242,
+      21.1243
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "wildlife",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 75,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Asiatic Lion Jeep Safari",
+      "Devalia Safari Park",
+      "Kamleshwar Dam",
+      "Kankai Mata"
+    ],
+    "localFood": [
+      "Kathiyawadi Thali",
+      "Bajra Rotlo",
+      "Undhiyu",
+      "Chaas"
+    ],
+    "description": "The sole wild sanctuary on Earth protecting the endangered Asiatic lion.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/9/90/Gir_lion-Gir_forest%2Cjunagadh%2Cgujarat%2Cindia.jpeg"
+    ]
+  },
+  {
+    "name": "Nara, Japan",
+    "city": "Nara",
+    "country": "Japan",
+    "region": "Asia",
+    "coordinates": [
+      135.8048,
+      34.6851
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "nature",
+      "spirituality"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 125,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Todai-ji Great Buddha",
+      "Nara Park Sacred Deer",
+      "Kasuga Taisha",
+      "Naramachi"
+    ],
+    "localFood": [
+      "Kakinoha Sushi",
+      "Kuzu Mochi",
+      "Miwa Somen",
+      "Matcha Sweets"
+    ],
+    "description": "Japan's first permanent capital famed for bowing wild deer and giant wooden temples.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/T%C5%8Ddai-ji_Kon-d%C5%8D.jpg/960px-T%C5%8Ddai-ji_Kon-d%C5%8D.jpg"
+    ]
+  },
+  {
+    "name": "Hakone, Japan",
+    "city": "Hakone",
+    "country": "Japan",
+    "region": "Asia",
+    "coordinates": [
+      139.1069,
+      35.2324
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "nature",
+      "wellness",
+      "mountains"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Apr",
+    "bestTimeToVisit": [
+      "Oct â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 175,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Lake Ashi Sightseeing Cruise",
+      "Hakone Open-Air Museum",
+      "Owakudani Valley",
+      "Onsen Hot Springs"
+    ],
+    "localFood": [
+      "Black Kuro-Tamago Eggs",
+      "Kaiseki Ryokan Dinner",
+      "Soba Noodles",
+      "Amazake"
+    ],
+    "description": "Volcanic hot-spring resort town framing iconic reflections of Mount Fuji.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/View_of_Mount_Fuji_from_Lake_Ashi.jpg/960px-View_of_Mount_Fuji_from_Lake_Ashi.jpg"
+    ]
+  },
+  {
+    "name": "Hiroshima, Japan",
+    "city": "Hiroshima",
+    "country": "Japan",
+    "region": "Asia",
+    "coordinates": [
+      132.4553,
+      34.3853
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "history",
+      "culture",
+      "island"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 135,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Peace Memorial Park",
+      "Miyajima Itsukushima Torii",
+      "Hiroshima Castle",
+      "Shukkeien Garden"
+    ],
+    "localFood": [
+      "Hiroshima-style Okonomiyaki",
+      "Grilled Oysters",
+      "Momiji Manju",
+      "Tsukemen"
+    ],
+    "description": "Resilient city uniting moving peace memorials with Miyajima's floating vermilion shrine.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg/960px-Atomic_Bomb_Dome_and_Motoyaso_River%2C_Hiroshima%2C_Northwest_view_20190417_1.jpg"
+    ]
+  },
+  {
+    "name": "Takayama, Japan",
+    "city": "Takayama",
+    "country": "Japan",
+    "region": "Asia",
+    "coordinates": [
+      137.2522,
+      36.1461
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "mountains",
+      "food"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Nov",
+    "bestTimeToVisit": [
+      "Apr â€“ Nov"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 145,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Sanmachi Suji Old Town",
+      "Shirakawa-go Day Trip",
+      "Miyagawa Morning Market",
+      "Takayama Jinya"
+    ],
+    "localFood": [
+      "Hida Wagyu Beef",
+      "Takayama Ramen",
+      "Mitarashi Dango",
+      "Local Sake"
+    ],
+    "description": "Preserved Edo-period Alpine timber town tucked deep inside the Japanese Alps.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f8/Takayama%27s_Early_Winter_Welcome_%28NE%29.jpg/960px-Takayama%27s_Early_Winter_Welcome_%28NE%29.jpg"
+    ]
+  },
+  {
+    "name": "Fukuoka, Japan",
+    "city": "Fukuoka",
+    "country": "Japan",
+    "region": "Asia",
+    "coordinates": [
+      130.4017,
+      33.5902
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "food",
+      "urban",
+      "culture"
+    ],
+    "tag": "Culinary Hotspot",
+    "tagIcon": "ðŸ½",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Nov",
+    "bestTimeToVisit": [
+      "Mar â€“ Nov"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 125,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Nakasu Yatai Food Stalls",
+      "Ohori Park",
+      "Dazaifu Tenmangu",
+      "Fukuoka Tower"
+    ],
+    "localFood": [
+      "Hakata Tonkotsu Ramen",
+      "Motsunabe",
+      "Mentaiko",
+      "Gyoza"
+    ],
+    "description": "Laid-back Kyushu harbour city celebrated nationwide for riverside ramen stalls.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Fukuoka_Skyline_of_Seaside_Momochi.jpg/960px-Fukuoka_Skyline_of_Seaside_Momochi.jpg"
+    ]
+  },
+  {
+    "name": "Okinawa, Japan",
+    "city": "Okinawa",
+    "country": "Japan",
+    "region": "Asia",
+    "coordinates": [
+      127.6809,
+      26.2124
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "island",
+      "culture"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 135,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Shuri Castle",
+      "Churaumi Aquarium",
+      "Kabira Bay",
+      "Kerama Coral Islands"
+    ],
+    "localFood": [
+      "Okinawa Soba",
+      "Goya Champuru",
+      "Beni-imo Tart",
+      "Taco Rice"
+    ],
+    "description": "Subtropical Ryukyu islands offering emerald coral reefs and distinct Okinawan longevity culture.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Okinawa_Island-ISS042.jpg/960px-Okinawa_Island-ISS042.jpg"
+    ]
+  },
+  {
+    "name": "Yogyakarta, Indonesia",
+    "city": "Yogyakarta",
+    "country": "Indonesia",
+    "region": "Asia",
+    "coordinates": [
+      110.3695,
+      -7.7956
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "history",
+      "culture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 50,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Borobudur Sunrise",
+      "Prambanan Temple",
+      "Malioboro Street",
+      "Mount Merapi Jeep Tour"
+    ],
+    "localFood": [
+      "Gudeg",
+      "Bakpia",
+      "Sate Klathak",
+      "Kopi Joss"
+    ],
+    "description": "Java's artistic soul guarding the monumental Buddhist and Hindu temples of Borobudur and Prambanan.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg/960px-Yogyakarta_Indonesia_Prambanan-temple-complex-02.jpg"
+    ]
+  },
+  {
+    "name": "Lombok, Indonesia",
+    "city": "Lombok",
+    "country": "Indonesia",
+    "region": "Asia",
+    "coordinates": [
+      116.3249,
+      -8.6509
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "mountains",
+      "adventure"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Gili Islands Snorkeling",
+      "Mount Rinjani",
+      "Pink Beach",
+      "Kuta Mandalika Surf"
+    ],
+    "localFood": [
+      "Ayam Taliwang",
+      "Plecing Kangkung",
+      "Sate Rembiga",
+      "Fresh Coconut"
+    ],
+    "description": "Untamed neighbor to Bali offering dramatic volcano craters and tranquil Gili coral reefs.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Camping_above_the_clouds_at_Rinjani.jpg/960px-Camping_above_the_clouds_at_Rinjani.jpg"
+    ]
+  },
+  {
+    "name": "Komodo Island, Indonesia",
+    "city": "Komodo Island",
+    "country": "Indonesia",
+    "region": "Asia",
+    "coordinates": [
+      119.4917,
+      -8.5892
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "wildlife",
+      "island",
+      "adventure"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Nov",
+    "bestTimeToVisit": [
+      "Apr â€“ Nov"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 110,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Komodo Dragon Trek",
+      "Padar Island Panorama",
+      "Pink Beach",
+      "Manta Point Diving"
+    ],
+    "localFood": [
+      "Grilled Reef Fish",
+      "Nasi Campur",
+      "Sambal Matah",
+      "Tropical Fruit"
+    ],
+    "description": "Jurassic archipelago sheltered inside UNESCO-protected Komodo National Park.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Komodo_Island_north_aerial.jpg/960px-Komodo_Island_north_aerial.jpg"
+    ]
+  },
+  {
+    "name": "Koh Samui, Thailand",
+    "city": "Koh Samui",
+    "country": "Thailand",
+    "region": "Asia",
+    "coordinates": [
+      100.0136,
+      9.512
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "island",
+      "wellness"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Jan â€“ Aug",
+    "bestTimeToVisit": [
+      "Jan â€“ Aug"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Ang Thong Marine Park",
+      "Big Buddha Temple",
+      "Chaweng Beach",
+      "Na Muang Waterfalls"
+    ],
+    "localFood": [
+      "Massaman Curry",
+      "Pad Thai",
+      "Coconut Ice Cream",
+      "Grilled Sea Bass"
+    ],
+    "description": "Coconut-fringed Gulf of Thailand island blending luxury resorts with coral marine parks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Koh_Samui_Lipa_Noi2.jpg/960px-Koh_Samui_Lipa_Noi2.jpg"
+    ]
+  },
+  {
+    "name": "Ayutthaya, Thailand",
+    "city": "Ayutthaya",
+    "country": "Thailand",
+    "region": "Asia",
+    "coordinates": [
+      100.5877,
+      14.3692
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "history",
+      "heritage",
+      "photography"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Feb",
+    "bestTimeToVisit": [
+      "Nov â€“ Feb"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Wat Mahathat Buddha Head",
+      "Wat Chaiwatthanaram",
+      "Chao Phraya Boat Tour",
+      "Night Market"
+    ],
+    "localFood": [
+      "Roti Sai Mai",
+      "Boat Noodles",
+      "River Prawns",
+      "Pad See Ew"
+    ],
+    "description": "UNESCO ruins of Siam's 14th-century river-island royal capital.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Ayutthaya_World_Heritage_sign.jpg/960px-Ayutthaya_World_Heritage_sign.jpg"
+    ]
+  },
+  {
+    "name": "Pattaya, Thailand",
+    "city": "Pattaya",
+    "country": "Thailand",
+    "region": "Asia",
+    "coordinates": [
+      100.8825,
+      12.9236
+    ],
+    "averageRating": 4.5,
+    "category": [
+      "beach",
+      "nightlife",
+      "urban"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Mar",
+    "bestTimeToVisit": [
+      "Nov â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 70,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Sanctuary of Truth",
+      "Coral Island (Koh Larn)",
+      "Nong Nooch Tropical Garden",
+      "Floating Market"
+    ],
+    "localFood": [
+      "Som Tum",
+      "Grilled Seafood",
+      "Mango Sticky Rice",
+      "Tom Yum"
+    ],
+    "description": "Lively Gulf resort city famed for the hand-carved Sanctuary of Truth and nearby islands.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Pattaya_beach_from_view_point.jpg/960px-Pattaya_beach_from_view_point.jpg"
+    ]
+  },
+  {
+    "name": "Ho Chi Minh City, Vietnam",
+    "city": "Ho Chi Minh City",
+    "country": "Vietnam",
+    "region": "Asia",
+    "coordinates": [
+      106.6297,
+      10.8231
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "urban",
+      "history",
+      "food"
+    ],
+    "tag": "City Break",
+    "tagIcon": "ðŸŒ†",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Apr",
+    "bestTimeToVisit": [
+      "Dec â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 60,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Cu Chi Tunnels",
+      "War Remnants Museum",
+      "Ben Thanh Market",
+      "Notre-Dame Cathedral"
+    ],
+    "localFood": [
+      "Banh Mi",
+      "Com Tam",
+      "Hu Tieu",
+      "Vietnamese Iced Coffee"
+    ],
+    "description": "Dynamic southern metropolis uniting French landmarks with buzzing scooter-lined markets.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg/960px-Ho_Chi_Minh_City%2C_City_Hall%2C_2020-01_CN-03.jpg"
+    ]
+  },
+  {
+    "name": "Da Nang, Vietnam",
+    "city": "Da Nang",
+    "country": "Vietnam",
+    "region": "Asia",
+    "coordinates": [
+      108.2022,
+      16.0544
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "architecture",
+      "adventure"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Feb â€“ Aug",
+    "bestTimeToVisit": [
+      "Feb â€“ Aug"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Golden Bridge Ba Na Hills",
+      "Marble Mountains",
+      "My Khe Beach",
+      "Dragon Bridge Fire Show"
+    ],
+    "localFood": [
+      "Mi Quang",
+      "Banh Xeo",
+      "Grilled Seafood",
+      "Coconut Coffee"
+    ],
+    "description": "Clean coastal hub connecting Golden Bridge mountain views with central Vietnam beaches.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Dragon_Bridge%2C_Da_Nang_during_day_-_20230819_%28cropped%29.jpg/960px-Dragon_Bridge%2C_Da_Nang_during_day_-_20230819_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Sapa, Vietnam",
+    "city": "Sapa",
+    "country": "Vietnam",
+    "region": "Asia",
+    "coordinates": [
+      103.8438,
+      22.3364
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "mountains",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 50,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Fansipan Cable Car",
+      "Muong Hoa Rice Terraces",
+      "Cat Cat Village",
+      "Love Waterfall"
+    ],
+    "localFood": [
+      "Salmon Hotpot",
+      "Grilled Skewers",
+      "Thang Co",
+      "Sticky Bamboo Rice"
+    ],
+    "description": "Cloud-wrapped northern highlands sculpted by centuries-old emerald rice terraces.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Sa_Pa.jpg/960px-Sa_Pa.jpg"
+    ]
+  },
+  {
+    "name": "Ninh Binh, Vietnam",
+    "city": "Ninh Binh",
+    "country": "Vietnam",
+    "region": "Asia",
+    "coordinates": [
+      105.9745,
+      20.2506
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "nature",
+      "photography",
+      "lakes"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 50,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Trang An Boat Tour",
+      "Hang Mua Peak",
+      "Tam Coc River",
+      "Bai Dinh Pagoda"
+    ],
+    "localFood": [
+      "Crispy Burnt Rice (Com Chay)",
+      "Mountain Goat Curry",
+      "Eel Vermicelli",
+      "Fresh Spring Rolls"
+    ],
+    "description": "Inland Ha Long Bay where rowboats glide past towering karst cliffs and lotus caves.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/0/08/Muaxuantamcoc.jpg"
+    ]
+  },
+  {
+    "name": "Luang Prabang, Laos",
+    "city": "Luang Prabang",
+    "country": "Laos",
+    "region": "Asia",
+    "coordinates": [
+      102.1387,
+      19.8833
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "spirituality",
+      "nature",
+      "heritage"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Mar",
+    "bestTimeToVisit": [
+      "Nov â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 60,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Kuang Si Waterfalls",
+      "Morning Alms Ceremony",
+      "Mount Phousi Sunset",
+      "Night Market"
+    ],
+    "localFood": [
+      "Laap Salad",
+      "Khao Soi Lao",
+      "Sticky Rice",
+      "Lao Coffee"
+    ],
+    "description": "UNESCO Mekong town gleaming with golden wats and turquoise waterfall tiers.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg/960px-Phou_si_Luang_Prabang_Laos_%E3%83%97%E3%83%BC%E3%82%B7%E3%83%BC%E3%81%AE%E4%B8%98_%E3%83%A9%E3%82%AA%E3%82%B9%E3%83%BB%E3%83%AB%E3%82%A2%E3%83%B3%E3%83%97%E3%83%A9%E3%83%90%E3%83%BC%E3%83%B3_DSCF6777.jpg"
+    ]
+  },
+  {
+    "name": "Vang Vieng, Laos",
+    "city": "Vang Vieng",
+    "country": "Laos",
+    "region": "Asia",
+    "coordinates": [
+      102.4478,
+      18.9235
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "adventure",
+      "nature",
+      "mountains"
+    ],
+    "tag": "Adventure Hub",
+    "tagIcon": "ðŸ§—",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Mar",
+    "bestTimeToVisit": [
+      "Nov â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 45,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Nam Xay Viewpoint",
+      "Blue Lagoon",
+      "Nam Song Kayaking",
+      "Hot Air Balloon"
+    ],
+    "localFood": [
+      "Baguette Sandwiches",
+      "Mango Pancakes",
+      "Pad Lao",
+      "Grilled Fish"
+    ],
+    "description": "Dramatic limestone-karst river town prized for lagoon swimming and sunrise balloons.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/VientianeProvince_VangVieng9_tango7174.jpg/960px-VientianeProvince_VangVieng9_tango7174.jpg"
+    ]
+  },
+  {
+    "name": "Penang, Malaysia",
+    "city": "Penang",
+    "country": "Malaysia",
+    "region": "Asia",
+    "coordinates": [
+      100.3288,
+      5.4141
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "food",
+      "heritage",
+      "art"
+    ],
+    "tag": "Culinary Hotspot",
+    "tagIcon": "ðŸ½",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "George Town Street Art",
+      "Penang Hill",
+      "Kek Lok Si Temple",
+      "Clan Jetties"
+    ],
+    "localFood": [
+      "Char Kway Teow",
+      "Assam Laksa",
+      "Cendol",
+      "Nasi Kandar"
+    ],
+    "description": "UNESCO multicultural heritage island celebrated as Southeast Asia's street-food capital.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Skyline_of_George_Town%2C_Penang_at_night_Nov2024-29-17.jpg/960px-Skyline_of_George_Town%2C_Penang_at_night_Nov2024-29-17.jpg"
+    ]
+  },
+  {
+    "name": "Malacca, Malaysia",
+    "city": "Malacca",
+    "country": "Malaysia",
+    "region": "Asia",
+    "coordinates": [
+      102.2501,
+      2.1896
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "heritage",
+      "history",
+      "food"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 55,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Jonker Walk",
+      "A Famosa Fort",
+      "Christ Church Red Square",
+      "Melaka River Cruise"
+    ],
+    "localFood": [
+      "Chicken Rice Balls",
+      "Nyonya Laksa",
+      "Cendol",
+      "Satay Celup"
+    ],
+    "description": "Historic Strait of Malacca port layered with Dutch, Portuguese, and Peranakan charm.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Melaka_View.jpg/960px-Melaka_View.jpg"
+    ]
+  },
+  {
+    "name": "Boracay, Philippines",
+    "city": "Boracay",
+    "country": "Philippines",
+    "region": "Asia",
+    "coordinates": [
+      121.9248,
+      11.9674
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "island",
+      "relaxation"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ May",
+    "bestTimeToVisit": [
+      "Nov â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 85,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "White Beach",
+      "Puka Shell Beach",
+      "Ariel's Point",
+      "Paraw Sunset Sailing"
+    ],
+    "localFood": [
+      "Chicken Inasal",
+      "Halo-Halo",
+      "Calamansi Muffins",
+      "Grilled Seafood"
+    ],
+    "description": "Powdery coral-sand island celebrated globally for calm azure lagoons and sunset sails.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Boracay_White_Beach.png/960px-Boracay_White_Beach.png"
+    ]
+  },
+  {
+    "name": "Palawan, Philippines",
+    "city": "Palawan",
+    "country": "Philippines",
+    "region": "Asia",
+    "coordinates": [
+      119.4075,
+      11.1956
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "island",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Island Paradise",
+    "tagIcon": "ðŸ",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ May",
+    "bestTimeToVisit": [
+      "Dec â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 90,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "El Nido Bacuit Lagoons",
+      "Puerto Princesa Underground River",
+      "Coron Kayangan Lake",
+      "Island Hopping"
+    ],
+    "localFood": [
+      "Kinilaw Ceviche",
+      "Sisig",
+      "Garlic Butter Prawns",
+      "Halo-Halo"
+    ],
+    "description": "Emerald karst lagoons and crystal shipwrecks consistently ranked among the world's finest islands.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/El_Nido_Bay_December_2018.jpg/960px-El_Nido_Bay_December_2018.jpg"
+    ]
+  },
+  {
+    "name": "Cebu, Philippines",
+    "city": "Cebu",
+    "country": "Philippines",
+    "region": "Asia",
+    "coordinates": [
+      123.8854,
+      10.3157
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "adventure",
+      "history"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ May",
+    "bestTimeToVisit": [
+      "Dec â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 70,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Kawasan Falls Canyoneering",
+      "Magellan's Cross",
+      "Moalboal Sardine Run",
+      "Oslob Coast"
+    ],
+    "localFood": [
+      "Cebu Lechon",
+      "Sinigang",
+      "Mango Shakes",
+      "Pochero"
+    ],
+    "description": "Visayan adventure hub offering turquoise canyon waterfalls and coral-wall diving.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Cebu_Cathedral_2024-07-07.jpg/960px-Cebu_Cathedral_2024-07-07.jpg"
+    ]
+  },
+  {
+    "name": "Galle, Sri Lanka",
+    "city": "Galle",
+    "country": "Sri Lanka",
+    "region": "Asia",
+    "coordinates": [
+      80.221,
+      6.0535
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "beach",
+      "architecture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Apr",
+    "bestTimeToVisit": [
+      "Dec â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 70,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Galle Dutch Fort",
+      "Galle Lighthouse",
+      "Flag Rock",
+      "Unawatuna Beach"
+    ],
+    "localFood": [
+      "Seafood Curry",
+      "Hoppers",
+      "Kottu",
+      "Ceylon Cinnamon Tea"
+    ],
+    "description": "16th-century walled coastal fortress filled with boutique cafes and rampart ocean views.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/77/Galle_Fort.jpg/960px-Galle_Fort.jpg"
+    ]
+  },
+  {
+    "name": "Sigiriya, Sri Lanka",
+    "city": "Sigiriya",
+    "country": "Sri Lanka",
+    "region": "Asia",
+    "coordinates": [
+      80.7603,
+      7.957
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "heritage",
+      "history",
+      "nature"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Jan â€“ Apr",
+    "bestTimeToVisit": [
+      "Jan â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Lion Rock Fortress",
+      "Pidurangala Sunrise",
+      "Minneriya Elephant Safari",
+      "Frescoes Gallery"
+    ],
+    "localFood": [
+      "Village Rice & Curry",
+      "Pol Roti",
+      "Curd & Treacle",
+      "King Coconut"
+    ],
+    "description": "Towering ancient volcanic-plug palace rising 200 meters above Sri Lanka's emerald jungle.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e6/Sigiriya_%28141688197%29.jpeg/960px-Sigiriya_%28141688197%29.jpeg"
+    ]
+  },
+  {
+    "name": "Kandy, Sri Lanka",
+    "city": "Kandy",
+    "country": "Sri Lanka",
+    "region": "Asia",
+    "coordinates": [
+      80.6337,
+      7.2906
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "spirituality",
+      "culture",
+      "lakes"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Apr",
+    "bestTimeToVisit": [
+      "Dec â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 60,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Temple of the Sacred Tooth",
+      "Kandy Lake",
+      "Peradeniya Royal Botanical Gardens",
+      "Cultural Dance Show"
+    ],
+    "localFood": [
+      "Kandyan Curry",
+      "String Hoppers",
+      "Kithul Jaggery Sweets",
+      "Ceylon Tea"
+    ],
+    "description": "Misty hill capital guarding Sri Lanka's most sacred Buddhist relic beside lush gardens.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg/960px-SL_Kandy_asv2020-01_img33_Sacred_Tooth_Temple.jpg"
+    ]
+  },
+  {
+    "name": "Chitwan, Nepal",
+    "city": "Chitwan",
+    "country": "Nepal",
+    "region": "Asia",
+    "coordinates": [
+      84.3542,
+      27.5291
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "wildlife",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Rapti River Canoe Safari",
+      "One-Horned Rhino Tracking",
+      "Tharu Cultural Village",
+      "Jungle Jeep Drive"
+    ],
+    "localFood": [
+      "Tharu Ghongi",
+      "Dal Bhat",
+      "Grilled River Fish",
+      "Momos"
+    ],
+    "description": "Subtropical Himalayan foothills park sheltering Bengal tigers, rhinos, and gharial crocodiles.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Chitwan_swamp.jpg/960px-Chitwan_swamp.jpg"
+    ]
+  },
+  {
+    "name": "Thimphu, Bhutan",
+    "city": "Thimphu",
+    "country": "Bhutan",
+    "region": "Asia",
+    "coordinates": [
+      89.639,
+      27.4728
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "spirituality",
+      "culture",
+      "mountains"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 175,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Buddha Dordenma",
+      "Tashichho Dzong",
+      "Dochula Pass",
+      "Centenary Farmers Market"
+    ],
+    "localFood": [
+      "Ema Datshi",
+      "Red Rice",
+      "Momos",
+      "Suja Butter Tea"
+    ],
+    "description": "Traffic-light-free Himalayan capital blending monastic fortresses with mountain trails.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Tashichho_Dzong%2C_Bhutan_02.jpg/960px-Tashichho_Dzong%2C_Bhutan_02.jpg"
+    ]
+  },
+  {
+    "name": "Chengdu, China",
+    "city": "Chengdu",
+    "country": "China",
+    "region": "Asia",
+    "coordinates": [
+      104.0668,
+      30.5728
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "wildlife",
+      "food",
+      "culture"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 100,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Giant Panda Research Base",
+      "Jinli Ancient Street",
+      "Wuhou Shrine",
+      "Leshan Giant Buddha"
+    ],
+    "localFood": [
+      "Sichuan Hot Pot",
+      "Mapo Tofu",
+      "Dan Dan Noodles",
+      "Kung Pao Chicken"
+    ],
+    "description": "UNESCO City of Gastronomy home to adorable giant pandas and fiery Sichuan cuisine.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg/960px-%E9%9B%AA%E5%B1%B1%E4%B8%8B%E7%9A%84%E6%88%90%E9%83%BD%E5%B8%82%E5%A4%A9%E9%99%85%E7%BA%BF_Chengdu_skyline_with_snow_capped_mountains.jpg"
+    ]
+  },
+  {
+    "name": "Xi'an, China",
+    "city": "Xi'an",
+    "country": "China",
+    "region": "Asia",
+    "coordinates": [
+      108.9398,
+      34.3416
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "history",
+      "heritage",
+      "food"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 100,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Terracotta Warriors",
+      "Ancient City Wall Cycling",
+      "Muslim Quarter",
+      "Giant Wild Goose Pagoda"
+    ],
+    "localFood": [
+      "Biangbiang Noodles",
+      "Roujiamo Burger",
+      "Yangrou Paomo",
+      "Persimmon Cakes"
+    ],
+    "description": "Eastern Silk Road terminus guarding 8,000 life-sized Qin dynasty Terracotta soldiers.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/51714-Terracota-Army.jpg/960px-51714-Terracota-Army.jpg"
+    ]
+  },
+  {
+    "name": "Guilin, China",
+    "city": "Guilin",
+    "country": "China",
+    "region": "Asia",
+    "coordinates": [
+      110.29,
+      25.2736
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "nature",
+      "photography",
+      "lakes"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Li River Cruise to Yangshuo",
+      "Reed Flute Cave",
+      "Longji Rice Terraces",
+      "Elephant Trunk Hill"
+    ],
+    "localFood": [
+      "Guilin Rice Noodles",
+      "Beer Fish",
+      "Stuffed River Snails",
+      "Osmanthus Cake"
+    ],
+    "description": "Dreamlike karst landscape inspiring centuries of classical Chinese ink-wash paintings.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Xiangshan_Scenic_Area_89468-Guilin_%2831130832628%29.jpg/960px-Xiangshan_Scenic_Area_89468-Guilin_%2831130832628%29.jpg"
+    ]
+  },
+  {
+    "name": "Samarkand, Uzbekistan",
+    "city": "Samarkand",
+    "country": "Uzbekistan",
+    "region": "Asia",
+    "coordinates": [
+      66.975,
+      39.627
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "heritage",
+      "history",
+      "architecture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 70,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Registan Square",
+      "Shah-i-Zinda",
+      "Gur-e-Amir Mausoleum",
+      "Bibi-Khanym Mosque"
+    ],
+    "localFood": [
+      "Samarkand Plov",
+      "Samsa",
+      "Shashlik",
+      "Fresh Tandoor Non"
+    ],
+    "description": "Jewel of the Silk Road dazzling with turquoise-tiled Timurid madrasahs and domes.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/RegistanSquare_Samarkand.jpg/960px-RegistanSquare_Samarkand.jpg"
+    ]
+  },
+  {
+    "name": "Bukhara, Uzbekistan",
+    "city": "Bukhara",
+    "country": "Uzbekistan",
+    "region": "Asia",
+    "coordinates": [
+      64.4286,
+      39.7747
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "history",
+      "culture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 65,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Poi Kalyan Minaret",
+      "Ark Fortress",
+      "Lyab-i Hauz",
+      "Trading Domes"
+    ],
+    "localFood": [
+      "Bukharan Plov",
+      "Manti Dumplings",
+      "Lagman Soup",
+      "Green Tea & Halva"
+    ],
+    "description": "2,500-year-old Silk Road oasis preserving vaulted bazaars and caravanserais.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Kalon-Ensemble_Buchara.jpg/960px-Kalon-Ensemble_Buchara.jpg"
+    ]
+  },
+  {
+    "name": "Tbilisi, Georgia",
+    "city": "Tbilisi",
+    "country": "Georgia",
+    "region": "Asia",
+    "coordinates": [
+      44.8271,
+      41.7151
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "culture",
+      "food",
+      "history"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 80,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Narikala Fortress",
+      "Old Town Sulfur Baths",
+      "Holy Trinity Cathedral",
+      "Bridge of Peace"
+    ],
+    "localFood": [
+      "Khachapuri",
+      "Khinkali Dumplings",
+      "Churchkhela",
+      "Georgian Amber Wine"
+    ],
+    "description": "Bohemian Caucasus capital uniting carved wooden balconies, ancient sulfur baths, and winemaking.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg/960px-View_of_Tbilisi_from_Tabori_Church_2023-10-08-2.jpg"
+    ]
+  },
+  {
+    "name": "Yerevan, Armenia",
+    "city": "Yerevan",
+    "country": "Armenia",
+    "region": "Asia",
+    "coordinates": [
+      44.5152,
+      40.1872
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "history",
+      "heritage",
+      "mountains"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 70,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Cascade Complex",
+      "Republic Square",
+      "Khor Virap (Ararat View)",
+      "Garni Temple"
+    ],
+    "localFood": [
+      "Khorovats BBQ",
+      "Lavash",
+      "Dolma",
+      "Armenian Brandy"
+    ],
+    "description": "The Pink City built from volcanic tuff gazing out toward snow-capped Mount Ararat.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Mount_Ararat_and_the_Yerevan_skyline_%28June_2018%29.jpg/960px-Mount_Ararat_and_the_Yerevan_skyline_%28June_2018%29.jpg"
+    ]
+  },
+  {
+    "name": "Hallstatt, Austria",
+    "city": "Hallstatt",
+    "country": "Austria",
+    "region": "Europe",
+    "coordinates": [
+      13.6493,
+      47.5622
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "lakes",
+      "mountains",
+      "photography"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 170,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Classic Viewpoint",
+      "Hallstatt Salt Mine",
+      "Skywalk Welterbeblick",
+      "Dachstein Ice Cave"
+    ],
+    "localFood": [
+      "Fresh Lake Trout",
+      "Wiener Schnitzel",
+      "Apple Strudel",
+      "Austrian Coffee"
+    ],
+    "description": "16th-century Alpine lakeside village mirrored on glassy Dachstein waters.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Hallstatt_-_Zentrum_.JPG/960px-Hallstatt_-_Zentrum_.JPG"
+    ]
+  },
+  {
+    "name": "Innsbruck, Austria",
+    "city": "Innsbruck",
+    "country": "Austria",
+    "region": "Europe",
+    "coordinates": [
+      11.4041,
+      47.2692
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "mountains",
+      "winter",
+      "heritage"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 155,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Golden Roof",
+      "Nordkette Cable Car",
+      "Swarovski Crystal Worlds",
+      "Ambras Castle"
+    ],
+    "localFood": [
+      "Tiroler Grostl",
+      "Kaiserschmarrn",
+      "Kaspressknodel",
+      "Gluhwein"
+    ],
+    "description": "Tyrolean Olympic capital surrounded directly by 2,000-meter snow peaks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/B%C3%BCrgerstra%C3%9Fe_26%2B24_%28BT0A2830%29.jpg/960px-B%C3%BCrgerstra%C3%9Fe_26%2B24_%28BT0A2830%29.jpg"
+    ]
+  },
+  {
+    "name": "Antwerp, Belgium",
+    "city": "Antwerp",
+    "country": "Belgium",
+    "region": "Europe",
+    "coordinates": [
+      4.4025,
+      51.2194
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "art",
+      "architecture",
+      "fashion"
+    ],
+    "tag": "Art & Design",
+    "tagIcon": "ðŸŽ¨",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 145,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Antwerp Central Station",
+      "Grote Markt",
+      "Rubens House",
+      "Diamond Quarter"
+    ],
+    "localFood": [
+      "Antwerp Handjes Biscuits",
+      "Belgian Fries",
+      "Stoofvlees",
+      "Local Beer"
+    ],
+    "description": "Fashionable Scheldt port blending Renaissance guildhouses with Europe's diamond capital.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Amberes%3B_vistas_MAS_2.jpg/960px-Amberes%3B_vistas_MAS_2.jpg"
+    ]
+  },
+  {
+    "name": "Ghent, Belgium",
+    "city": "Ghent",
+    "country": "Belgium",
+    "region": "Europe",
+    "coordinates": [
+      3.7174,
+      51.0543
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "romance",
+      "culture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 140,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Gravensteen Castle",
+      "St. Bavo's Cathedral",
+      "Graslei & Korenlei",
+      "Canal Cruise"
+    ],
+    "localFood": [
+      "Waterzooi",
+      "Cuberdons",
+      "Belgian Waffles",
+      "Gruut Beer"
+    ],
+    "description": "Lively medieval Flemish university town glowing with illuminated stone castles along canals.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Gent%2C_de_Graslei_vanaf_de_Korenlei_met_oeg24758tm61%2B25159_IMG_0447_2021-08-13_18.37.jpg/960px-Gent%2C_de_Graslei_vanaf_de_Korenlei_met_oeg24758tm61%2B25159_IMG_0447_2021-08-13_18.37.jpg"
+    ]
+  },
+  {
+    "name": "Hvar, Croatia",
+    "city": "Hvar",
+    "country": "Croatia",
+    "region": "Europe",
+    "coordinates": [
+      16.4412,
+      43.1729
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "island",
+      "beach",
+      "nightlife"
+    ],
+    "tag": "Island Paradise",
+    "tagIcon": "ðŸ",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 165,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Fortica Fortress",
+      "Pakleni Islands Boat",
+      "St. Stephen's Square",
+      "Lavender Fields"
+    ],
+    "localFood": [
+      "Gregada Fish Stew",
+      "Black Risotto",
+      "Grilled Octopus",
+      "Croatian Wine"
+    ],
+    "description": "Sunniest Adriatic island combining Venetian stone piazzas with pine-lined yacht coves.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/View_of_Hvar_02.jpg/960px-View_of_Hvar_02.jpg"
+    ]
+  },
+  {
+    "name": "Zadar, Croatia",
+    "city": "Zadar",
+    "country": "Croatia",
+    "region": "Europe",
+    "coordinates": [
+      15.2314,
+      44.1194
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "history",
+      "photography"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 125,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Sea Organ",
+      "Greeting to the Sun",
+      "Roman Forum",
+      "Plitvice Lakes Day Trip"
+    ],
+    "localFood": [
+      "Peka",
+      "Pag Cheese",
+      "Maraschino Cherry Liqueur",
+      "Adriatic Calamari"
+    ],
+    "description": "Dalmatian peninsula famous for wave-powered musical Sea Organ steps and epic sunsets.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Roman_Forum_in_Zadar%2C_Croatia_%2848607823862%29.jpg/960px-Roman_Forum_in_Zadar%2C_Croatia_%2848607823862%29.jpg"
+    ]
+  },
+  {
+    "name": "Rovinj, Croatia",
+    "city": "Rovinj",
+    "country": "Croatia",
+    "region": "Europe",
+    "coordinates": [
+      13.6387,
+      45.0812
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "romance",
+      "heritage",
+      "beach"
+    ],
+    "tag": "Romantic Escape",
+    "tagIcon": "ðŸŒ…",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 135,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "St. Euphemia Basilica",
+      "Old Town Cobbled Lanes",
+      "Lone Bay",
+      "Lim Fjord"
+    ],
+    "localFood": [
+      "Istrian Truffle Pasta (FuÅ¾i)",
+      "Grilled Sea Bass",
+      "Istrian Olive Oil",
+      "Gelato"
+    ],
+    "description": "Pastel Venetian fishing port rising cleanly from the clear Istrian peninsula sea.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5b/Rovinj%2C_Croatia.jpg/960px-Rovinj%2C_Croatia.jpg"
+    ]
+  },
+  {
+    "name": "Tallinn, Estonia",
+    "city": "Tallinn",
+    "country": "Estonia",
+    "region": "Europe",
+    "coordinates": [
+      24.7536,
+      59.437
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "architecture",
+      "urban"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 120,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Toompea Hill",
+      "Alexander Nevsky Cathedral",
+      "Town Hall Square",
+      "Telliskivi Creative City"
+    ],
+    "localFood": [
+      "Black Rye Bread",
+      "Elk Stew",
+      "Vana Tallinn",
+      "Marzipan"
+    ],
+    "description": "Fairy-tale walled Baltic Old Town meeting Estonia's vibrant Nordic startup scene.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Raekoja_plats_at_night.jpg/960px-Raekoja_plats_at_night.jpg"
+    ]
+  },
+  {
+    "name": "Helsinki, Finland",
+    "city": "Helsinki",
+    "country": "Finland",
+    "region": "Europe",
+    "coordinates": [
+      24.9384,
+      60.1699
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "design",
+      "urban",
+      "wellness"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 165,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Suomenlinna Sea Fortress",
+      "Senate Square",
+      "Oodi Library",
+      "Public Harbour Saunas"
+    ],
+    "localFood": [
+      "Salmon Soup (Lohikeitto)",
+      "Karelian Pies",
+      "Korvapuusti Cinnamon Rolls",
+      "Reindeer Roast"
+    ],
+    "description": "Minimalist Nordic coastal capital famous for archipelago ferries and wood-fired saunas.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Suomenlinna_%28cropped%29.jpg/960px-Suomenlinna_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Rovaniemi, Finland",
+    "city": "Rovaniemi",
+    "country": "Finland",
+    "region": "Europe",
+    "coordinates": [
+      25.7294,
+      66.5039
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "winter",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "6 Days",
+    "bestSeason": "Nov â€“ Mar",
+    "bestTimeToVisit": [
+      "Nov â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 210,
+      "priceLevel": "LUXURY"
+    },
+    "highlights": [
+      "Santa Claus Village",
+      "Arctic Circle Crossing",
+      "Husky & Reindeer Safaris",
+      "Glass Igloo Aurora Nights"
+    ],
+    "localFood": [
+      "Sauteed Reindeer",
+      "Cloudberry Jam",
+      "Salmon Soup",
+      "Hot Berry Juice"
+    ],
+    "description": "Official Arctic Circle hometown of Santa Claus glowing beneath winter Northern Lights.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Rovaniemi_Montage.jpg/960px-Rovaniemi_Montage.jpg"
+    ]
+  },
+  {
+    "name": "Bordeaux, France",
+    "city": "Bordeaux",
+    "country": "France",
+    "region": "Europe",
+    "coordinates": [
+      -0.5792,
+      44.8378
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "food",
+      "architecture",
+      "culture"
+    ],
+    "tag": "Culinary Hotspot",
+    "tagIcon": "ðŸ½",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 155,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Place de la Bourse Water Mirror",
+      "Cite du Vin",
+      "Saint-Emilion Vineyards",
+      "Dune du Pilat"
+    ],
+    "localFood": [
+      "Caneles",
+      "Entrecote Bordelaise",
+      "Oysters",
+      "Grand Cru Wine"
+    ],
+    "description": "Sunlit UNESCO limestone port celebrated globally as the capital of fine French wine.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Bordeaux_place_de_la_bourse_with_tram.JPG/960px-Bordeaux_place_de_la_bourse_with_tram.JPG"
+    ]
+  },
+  {
+    "name": "Marseille, France",
+    "city": "Marseille",
+    "country": "France",
+    "region": "Europe",
+    "coordinates": [
+      5.3698,
+      43.2965
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "beach",
+      "history",
+      "food"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 135,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Calanques National Park",
+      "Old Port (Vieux-Port)",
+      "Basilica Notre-Dame de la Garde",
+      "Chateau d'If"
+    ],
+    "localFood": [
+      "Bouillabaisse",
+      "Navettes Biscuits",
+      "Panisse",
+      "Pastis"
+    ],
+    "description": "2,600-year-old Mediterranean port flanked by turquoise limestone fjords of the Calanques.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Notre_Dame_de_la_Garde.jpg/960px-Notre_Dame_de_la_Garde.jpg"
+    ]
+  },
+  {
+    "name": "Strasbourg, France",
+    "city": "Strasbourg",
+    "country": "France",
+    "region": "Europe",
+    "coordinates": [
+      7.7521,
+      48.5734
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "architecture",
+      "food"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Dec",
+    "bestTimeToVisit": [
+      "May â€“ Dec"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 145,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "La Petite France",
+      "Strasbourg Cathedral",
+      "Covered Bridges",
+      "Christmas Markets"
+    ],
+    "localFood": [
+      "Tarte Flambee",
+      "Choucroute Garnie",
+      "Pretzels",
+      "Alsace White Wine"
+    ],
+    "description": "Half-timbered Franco-German jewel woven by flower-lined canals along the Rhine.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Strasbourg_Cathedral.jpg/960px-Strasbourg_Cathedral.jpg"
+    ]
+  },
+  {
+    "name": "Colmar, France",
+    "city": "Colmar",
+    "country": "France",
+    "region": "Europe",
+    "coordinates": [
+      7.3585,
+      48.0794
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "romance",
+      "heritage",
+      "photography"
+    ],
+    "tag": "Romantic Escape",
+    "tagIcon": "ðŸŒ…",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Dec",
+    "bestTimeToVisit": [
+      "May â€“ Dec"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 140,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Little Venice Canals",
+      "Old Town Half-Timbered Houses",
+      "Unterlinden Museum",
+      "Alsace Wine Route"
+    ],
+    "localFood": [
+      "Baeckeoffe",
+      "Kougelhopf",
+      "Flammekueche",
+      "Gewurztraminer"
+    ],
+    "description": "Pastel storybook Alsace town lined with flower-draped canals and cobblestone squares.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg/960px-View_of_%C3%89glise_Saint-Martin_%2843833049001%29.jpg"
+    ]
+  },
+  {
+    "name": "Berlin, Germany",
+    "city": "Berlin",
+    "country": "Germany",
+    "region": "Europe",
+    "coordinates": [
+      13.405,
+      52.52
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "history",
+      "art",
+      "nightlife"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 150,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Brandenburg Gate",
+      "Berlin Wall East Side Gallery",
+      "Museum Island",
+      "Reichstag Dome"
+    ],
+    "localFood": [
+      "Currywurst",
+      "Doner Kebab",
+      "Berliner Pfannkuchen",
+      "Craft Pilsner"
+    ],
+    "description": "Bold creative capital mixing poignant Cold War history with edgy galleries and nightlife.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg/960px-Museumsinsel_Berlin_Juli_2021_1_%28cropped%29_b.jpg"
+    ]
+  },
+  {
+    "name": "Munich, Germany",
+    "city": "Munich",
+    "country": "Germany",
+    "region": "Europe",
+    "coordinates": [
+      11.582,
+      48.1351
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "culture",
+      "food",
+      "heritage"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 165,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Marienplatz Glockenspiel",
+      "English Garden",
+      "Nymphenburg Palace",
+      "Neuschwanstein Day Trip"
+    ],
+    "localFood": [
+      "Weisswurst",
+      "Bavarian Pretzel",
+      "Schweinshaxe",
+      "Helles Beer"
+    ],
+    "description": "Warm Bavarian capital combining fairytale castles, beer gardens, and Alpine proximity.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG/960px-Frauenkirche_and_Neues_Rathaus_Munich_March_2013.JPG"
+    ]
+  },
+  {
+    "name": "Heidelberg, Germany",
+    "city": "Heidelberg",
+    "country": "Germany",
+    "region": "Europe",
+    "coordinates": [
+      8.6724,
+      49.3988
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "heritage",
+      "romance",
+      "history"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 135,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Heidelberg Castle",
+      "Old Bridge (Alte Brucke)",
+      "Philosopher's Walk",
+      "Historic University"
+    ],
+    "localFood": [
+      "Schnitzel",
+      "Flammkuchen",
+      "Studentenkuss Chocolates",
+      "Riesling"
+    ],
+    "description": "Romantic Neckar river university town crowned by red-sandstone castle ruins.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/K%C3%B6nigstuhl%2C_Heidelberg%2C_U-17.jpg/960px-K%C3%B6nigstuhl%2C_Heidelberg%2C_U-17.jpg"
+    ]
+  },
+  {
+    "name": "Meteora, Greece",
+    "city": "Meteora",
+    "country": "Greece",
+    "region": "Europe",
+    "coordinates": [
+      21.6306,
+      39.7217
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "spirituality",
+      "nature",
+      "photography"
+    ],
+    "tag": "Sacred Journey",
+    "tagIcon": "ðŸ•Š",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 110,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Cliffside Monasteries",
+      "Great Meteoron",
+      "Sunset Rock Viewpoints",
+      "Kastraki Village"
+    ],
+    "localFood": [
+      "Greek Moussaka",
+      "Truffle Mushrooms",
+      "Feta Pie",
+      "Mountain Tea"
+    ],
+    "description": "Otherworldly UNESCO sandstone pillars topped with soaring medieval Orthodox monasteries.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Meteora%27s_monastery_2.jpg/960px-Meteora%27s_monastery_2.jpg"
+    ]
+  },
+  {
+    "name": "Crete, Greece",
+    "city": "Crete",
+    "country": "Greece",
+    "region": "Europe",
+    "coordinates": [
+      24.8093,
+      35.2401
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "history",
+      "food"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 125,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Elafonissi Pink Beach",
+      "Knossos Palace",
+      "Balos Lagoon",
+      "Chania Venetian Harbour"
+    ],
+    "localFood": [
+      "Dakos Salad",
+      "Slow-Roasted Lamb",
+      "Kalitsounia",
+      "Raki"
+    ],
+    "description": "Greece's largest island uniting Minoan ruins, rose-tinted lagoons, and famed Mediterranean cuisine.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg/960px-Panoramic_view_of_Joshimath_town_on_mountain_slope.jpg"
+    ]
+  },
+  {
+    "name": "Rhodes, Greece",
+    "city": "Rhodes",
+    "country": "Greece",
+    "region": "Europe",
+    "coordinates": [
+      28.2176,
+      36.4341
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "heritage",
+      "beach",
+      "history"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 125,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Medieval Old Town",
+      "Palace of the Grand Master",
+      "Lindos Acropolis",
+      "Anthony Quinn Bay"
+    ],
+    "localFood": [
+      "Pitaroudia Chickpea Fritters",
+      "Fresh Grilled Sea Bream",
+      "Melekouni",
+      "Greek Yogurt"
+    ],
+    "description": "Sun-drenched Dodecanese island preserved behind Knights Hospitaller medieval walls.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Medieval_City_of_Rhodes_03.jpg/960px-Medieval_City_of_Rhodes_03.jpg"
+    ]
+  },
+  {
+    "name": "Naples, Italy",
+    "city": "Naples",
+    "country": "Italy",
+    "region": "Europe",
+    "coordinates": [
+      14.2681,
+      40.8518
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "food",
+      "history",
+      "urban"
+    ],
+    "tag": "Culinary Hotspot",
+    "tagIcon": "ðŸ½",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Jun",
+    "bestTimeToVisit": [
+      "Apr â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 120,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Spaccanapoli",
+      "Pompeii Ruins",
+      "Mount Vesuvius",
+      "Castel dell'Ovo"
+    ],
+    "localFood": [
+      "Authentic Margherita Pizza",
+      "Sfogliatella",
+      "Pasta alla Genovese",
+      "Espresso"
+    ],
+    "description": "Passionate southern Italian port â€” birthplace of pizza and gateway to Pompeii and Capri.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Napoli_-_Maschio_Angioino_-_202209302342_3.jpg/960px-Napoli_-_Maschio_Angioino_-_202209302342_3.jpg"
+    ]
+  },
+  {
+    "name": "Cinque Terre, Italy",
+    "city": "Cinque Terre",
+    "country": "Italy",
+    "region": "Europe",
+    "coordinates": [
+      9.6439,
+      44.1461
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "romance",
+      "beach",
+      "nature"
+    ],
+    "tag": "Romantic Escape",
+    "tagIcon": "ðŸŒ…",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 165,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Vernazza Harbor",
+      "Manarola Sunset",
+      "Monterosso Beach",
+      "Coastal Hiking Trails"
+    ],
+    "localFood": [
+      "Trofie al Pesto",
+      "Focaccia Ligure",
+      "Fried Anchovies",
+      "Sciacchetra Wine"
+    ],
+    "description": "Five jewel-toned Ligurian cliffside villages connected by scenic sea-view trails.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Cinque_Terre_%28Italy%2C_October_2020%29_-_24_%2850543603956%29.jpg/960px-Cinque_Terre_%28Italy%2C_October_2020%29_-_24_%2850543603956%29.jpg"
+    ]
+  },
+  {
+    "name": "Lake Como, Italy",
+    "city": "Lake Como",
+    "country": "Italy",
+    "region": "Europe",
+    "coordinates": [
+      9.257,
+      45.987
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "lakes",
+      "luxury",
+      "romance"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "6 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 210,
+      "priceLevel": "LUXURY"
+    },
+    "highlights": [
+      "Bellagio Promenade",
+      "Villa del Balbianello",
+      "Varenna",
+      "Private Boat Cruise"
+    ],
+    "localFood": [
+      "Risotto con Pesce Persico",
+      "Polenta",
+      "Gelato",
+      "Italian Espresso"
+    ],
+    "description": "Glamorous glacier-carved Alpine lake lined with cypress gardens and neoclassical villas.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg/960px-Sentiero_del_Viandante_DSC_6340_%2814020554463%29.jpg"
+    ]
+  },
+  {
+    "name": "Verona, Italy",
+    "city": "Verona",
+    "country": "Italy",
+    "region": "Europe",
+    "coordinates": [
+      10.9916,
+      45.4384
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "romance",
+      "heritage",
+      "architecture"
+    ],
+    "tag": "Romantic Escape",
+    "tagIcon": "ðŸŒ…",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 140,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Verona Arena",
+      "Juliet's Balcony",
+      "Piazza delle Erbe",
+      "Castelvecchio"
+    ],
+    "localFood": [
+      "Risotto all'Amarone",
+      "Tortellini di Valeggio",
+      "Pandoro",
+      "Valpolicella Wine"
+    ],
+    "description": "Marble-paved northern Italian city famed for its Roman amphitheatre and Shakespearean romance.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/Verona_cityscape_sunny.jpg/960px-Verona_cityscape_sunny.jpg"
+    ]
+  },
+  {
+    "name": "Riga, Latvia",
+    "city": "Riga",
+    "country": "Latvia",
+    "region": "Europe",
+    "coordinates": [
+      24.1052,
+      56.9496
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "architecture",
+      "heritage",
+      "urban"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 105,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Art Nouveau District",
+      "Old Town House of Blackheads",
+      "Central Market",
+      "Freedom Monument"
+    ],
+    "localFood": [
+      "Grey Peas & Bacon",
+      "Rye Bread Soup",
+      "Rupjmaize",
+      "Riga Black Balsam"
+    ],
+    "description": "Vibrant Baltic metropolis boasting Europe's densest showcase of Art Nouveau facades.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Riga_%2833844464828%29.jpg/960px-Riga_%2833844464828%29.jpg"
+    ]
+  },
+  {
+    "name": "Valletta, Malta",
+    "city": "Valletta",
+    "country": "Malta",
+    "region": "Europe",
+    "coordinates": [
+      14.5146,
+      35.8989
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "history",
+      "beach"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 130,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "St. John's Co-Cathedral",
+      "Upper Barrakka Gardens",
+      "Mdina Silent City",
+      "Blue Lagoon Comino"
+    ],
+    "localFood": [
+      "Pastizzi",
+      "Stuffat tal-Fenek",
+      "Ftira",
+      "Kinnie"
+    ],
+    "description": "Golden limestone fortress capital surrounded by crystal-clear Mediterranean harbours.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/St_Sebastian_Curtain_%28cropped%29.jpg/960px-St_Sebastian_Curtain_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Kotor, Montenegro",
+    "city": "Kotor",
+    "country": "Montenegro",
+    "region": "Europe",
+    "coordinates": [
+      18.7712,
+      42.4247
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "heritage",
+      "mountains",
+      "lakes"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 110,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Kotor Fortress Climb",
+      "Bay of Kotor Boat Tour",
+      "Perast & Our Lady of the Rocks",
+      "Old Town Walls"
+    ],
+    "localFood": [
+      "Njegusi Prosciutto",
+      "Black Risotto",
+      "Burek",
+      "Fresh Mussels"
+    ],
+    "description": "Dramatic fjord-like Adriatic bay tucked below steep limestone cliffs and Venetian walls.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg/960px-20090719_Crkva_Gospa_od_Zdravlja_Kotor_Bay_Montenegro.jpg"
+    ]
+  },
+  {
+    "name": "Oslo, Norway",
+    "city": "Oslo",
+    "country": "Norway",
+    "region": "Europe",
+    "coordinates": [
+      10.7522,
+      59.9139
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "urban",
+      "nature",
+      "architecture"
+    ],
+    "tag": "City Break",
+    "tagIcon": "ðŸŒ†",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 195,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Oslo Opera House",
+      "Vigeland Sculpture Park",
+      "MUNCH Museum",
+      "Akershus Fortress"
+    ],
+    "localFood": [
+      "Norwegian Salmon",
+      "Kanelbolle",
+      "Brunost",
+      "Reindeer Burgers"
+    ],
+    "description": "Eco-forward fjord capital uniting cutting-edge architecture with island-hopping ferries.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Nationaltheatret_evening.jpg/960px-Nationaltheatret_evening.jpg"
+    ]
+  },
+  {
+    "name": "Lofoten Islands, Norway",
+    "city": "Lofoten Islands",
+    "country": "Norway",
+    "region": "Europe",
+    "coordinates": [
+      13.8819,
+      68.2086
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "nature",
+      "mountains",
+      "photography"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "6 Days",
+    "bestSeason": "Jun â€“ Sep",
+    "bestTimeToVisit": [
+      "Jun â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 200,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Reinebringen Hike",
+      "Henningsvaer Fishing Village",
+      "Kvalvika Beach",
+      "Red Rorbuer Cabins"
+    ],
+    "localFood": [
+      "Arctic Stockfish",
+      "Whale Steak",
+      "Fresh Cod",
+      "Cinnamon Buns"
+    ],
+    "description": "Rugged Arctic archipelago where jagged granite peaks plunge directly into turquoise fjords.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg/960px-Moskenes_Reinebringen_lub_2025-07-21_img09_Aussicht.jpg"
+    ]
+  },
+  {
+    "name": "Krakow, Poland",
+    "city": "Krakow",
+    "country": "Poland",
+    "region": "Europe",
+    "coordinates": [
+      19.945,
+      50.0647
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "history",
+      "heritage",
+      "food"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Main Market Square",
+      "Wawel Royal Castle",
+      "Wieliczka Salt Mine",
+      "Kazimierz District"
+    ],
+    "localFood": [
+      "Pierogi",
+      "Zurek Soup",
+      "Obwarzanek Bagel",
+      "Paczki"
+    ],
+    "description": "Untouched medieval Polish royal capital famed for vast market squares and salt cathedrals.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Krakow_Rynek_Glowny_panorama_2.jpg/960px-Krakow_Rynek_Glowny_panorama_2.jpg"
+    ]
+  },
+  {
+    "name": "Gdansk, Poland",
+    "city": "Gdansk",
+    "country": "Poland",
+    "region": "Europe",
+    "coordinates": [
+      18.6466,
+      54.352
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "heritage",
+      "architecture",
+      "history"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Long Market & Neptune Fountain",
+      "Medieval Crane Gate",
+      "European Solidarity Centre",
+      "Sopot Pier"
+    ],
+    "localFood": [
+      "Baltic Herring",
+      "Pierogi",
+      "Goldwasser",
+      "Apple Pie"
+    ],
+    "description": "Colorful Baltic Hanseatic port rebuilt in dazzling Dutch-inspired merchant facades.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg/960px-Calle_Dlugie_Pobrzeze%2C_Gdansk%2C_Polonia%2C_2013-05-20%2C_DD_06.jpg"
+    ]
+  },
+  {
+    "name": "Lagos, Portugal",
+    "city": "Lagos",
+    "country": "Portugal",
+    "region": "Europe",
+    "coordinates": [
+      -8.673,
+      37.1028
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "nature",
+      "photography"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 120,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Ponta da Piedade Grottoes",
+      "Praia do Camilo",
+      "Benagil Cave Boat Tour",
+      "Old Town Walls"
+    ],
+    "localFood": [
+      "Cataplana Seafood",
+      "Grilled Sardines",
+      "Piri-Piri Chicken",
+      "Dom Rodrigo"
+    ],
+    "description": "Sun-drenched Algarve cliff town famed for golden sea arches and hidden turquoise grottos.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Vista_Centro_Hist%C3%B3rico_de_Lagos_%28cropped%29.jpg/960px-Vista_Centro_Hist%C3%B3rico_de_Lagos_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Sintra, Portugal",
+    "city": "Sintra",
+    "country": "Portugal",
+    "region": "Europe",
+    "coordinates": [
+      -9.3817,
+      38.8029
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "heritage",
+      "architecture",
+      "nature"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 115,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Pena Palace",
+      "Quinta da Regaleira",
+      "Moorish Castle",
+      "Cabo da Roca"
+    ],
+    "localFood": [
+      "Travesseiros Pastries",
+      "Queijadas de Sintra",
+      "Bacalhau",
+      "Port Wine"
+    ],
+    "description": "Misty UNESCO mountain woodland studded with candy-colored romantic palaces.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg/960px-Sintra_-_Palacio_da_Pena_%2820332995770%29.jpg"
+    ]
+  },
+  {
+    "name": "Brasov, Romania",
+    "city": "Brasov",
+    "country": "Romania",
+    "region": "Europe",
+    "coordinates": [
+      25.5887,
+      45.6427
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "mountains",
+      "history"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 85,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Bran (Dracula) Castle",
+      "Council Square",
+      "Black Church",
+      "Tampa Mountain Cable Car"
+    ],
+    "localFood": [
+      "Sarmale",
+      "Mici",
+      "Papanasi",
+      "Ciorba de Fasole"
+    ],
+    "description": "Transylvanian Saxon city tucked beneath forested Carpathian slopes and Gothic fortresses.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/Bra%C8%99ov%2C_Pia%C8%9Ba_Sfatului_-_Flickr_-_Jorge_Franganillo.jpg/960px-Bra%C8%99ov%2C_Pia%C8%9Ba_Sfatului_-_Flickr_-_Jorge_Franganillo.jpg"
+    ]
+  },
+  {
+    "name": "Granada, Spain",
+    "city": "Granada",
+    "country": "Spain",
+    "region": "Europe",
+    "coordinates": [
+      -3.5986,
+      37.1773
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "heritage",
+      "history",
+      "architecture"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 115,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Alhambra Palace",
+      "Albaicin Quarter",
+      "Mirador San Nicolas",
+      "Sierra Nevada Backdrop"
+    ],
+    "localFood": [
+      "Free Tapas with Drinks",
+      "Piononos",
+      "Jamon de Trevelez",
+      "Churros"
+    ],
+    "description": "Moorish masterpiece home to the intricately carved Alhambra palaces beneath Sierra Nevada peaks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg/960px-Granada_-_View_from_Mirador_de_San_Nicol%C3%A1s_-_02.jpg"
+    ]
+  },
+  {
+    "name": "Seattle, USA",
+    "city": "Seattle",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -122.3321,
+      47.6062
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "urban",
+      "nature",
+      "food"
+    ],
+    "tag": "City Break",
+    "tagIcon": "ðŸŒ†",
+    "duration": "5 Days",
+    "bestSeason": "Jun â€“ Sep",
+    "bestTimeToVisit": [
+      "Jun â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 185,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Pike Place Market",
+      "Space Needle",
+      "Chihuly Garden",
+      "Bainbridge Ferry"
+    ],
+    "localFood": [
+      "Fresh Pacific Salmon",
+      "Clam Chowder",
+      "Specialty Coffee",
+      "Dungeness Crab"
+    ],
+    "description": "Emerald Pacific Northwest hub framed by Puget Sound ferries, coffee culture, and Mount Rainier.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Seattle_Center_as_night_falls.jpg/960px-Seattle_Center_as_night_falls.jpg"
+    ]
+  },
+  {
+    "name": "Boston, USA",
+    "city": "Boston",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -71.0589,
+      42.3601
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "history",
+      "urban",
+      "food"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 195,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Freedom Trail",
+      "Fenway Park",
+      "Harvard Yard",
+      "Quincy Market"
+    ],
+    "localFood": [
+      "Lobster Roll",
+      "New England Clam Chowder",
+      "Boston Cream Pie",
+      "Cannoli"
+    ],
+    "description": "Walkable red-brick harbor city steeped in American Revolutionary history.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e2/Boston_-Massachusetts_State_House_%2848718911666%29.jpg/960px-Boston_-Massachusetts_State_House_%2848718911666%29.jpg"
+    ]
+  },
+  {
+    "name": "Austin, USA",
+    "city": "Austin",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -97.7431,
+      30.2672
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "music",
+      "food",
+      "urban"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 165,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Sixth Street Live Music",
+      "Barton Springs Pool",
+      "Congress Avenue Bats",
+      "Lake Travis"
+    ],
+    "localFood": [
+      "Central Texas Brisket BBQ",
+      "Breakfast Tacos",
+      "Queso",
+      "Craft Beer"
+    ],
+    "description": "Quirky live-music capital famed for oak-smoked brisket and spring-fed swimming holes.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f4/Skyline_of_Austin%2C_Texas_%28cropped%29.jpg/960px-Skyline_of_Austin%2C_Texas_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Honolulu, USA",
+    "city": "Honolulu",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -157.8583,
+      21.3069
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "history",
+      "island"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "6 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 220,
+      "priceLevel": "LUXURY"
+    },
+    "highlights": [
+      "Waikiki Beach",
+      "Diamond Head Hike",
+      "Pearl Harbor",
+      "Hanauma Bay Snorkeling"
+    ],
+    "localFood": [
+      "Ahi Poke",
+      "Malasadas",
+      "Loco Moco",
+      "Shave Ice"
+    ],
+    "description": "Vibrant Oahu island capital blending golden surf breaks with Polynesian heritage.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/2022_Views_from_Diamond_Head_02.jpg/960px-2022_Views_from_Diamond_Head_02.jpg"
+    ]
+  },
+  {
+    "name": "San Diego, USA",
+    "city": "San Diego",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -117.1611,
+      32.7157
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "nature",
+      "urban"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 185,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Balboa Park",
+      "La Jolla Cove Sea Lions",
+      "Coronado Beach",
+      "Gaslamp Quarter"
+    ],
+    "localFood": [
+      "Baja Fish Tacos",
+      "California Burritos",
+      "Craft Beer",
+      "Ceviche"
+    ],
+    "description": "Year-round sunny Southern California coastal city prized for beaches and surf coves.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/La_Jolla_Shores_view_%28cropped%29.jpg/960px-La_Jolla_Shores_view_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Yellowstone, USA",
+    "city": "Yellowstone",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -110.5885,
+      44.428
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "nature",
+      "wildlife",
+      "adventure"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 170,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Old Faithful Geyser",
+      "Grand Prismatic Spring",
+      "Grand Canyon of the Yellowstone",
+      "Lamar Valley Bison"
+    ],
+    "localFood": [
+      "Bison Burger",
+      "Huckleberry Ice Cream",
+      "Montana Trout",
+      "Chili"
+    ],
+    "description": "America's first national park pulsing with rainbow hot springs, geysers, and roaming bison.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Grand_Canyon_of_the_Yellowstone_Lower_Falls_%2895819p%29.jpg/960px-Grand_Canyon_of_the_Yellowstone_Lower_Falls_%2895819p%29.jpg"
+    ]
+  },
+  {
+    "name": "Yosemite, USA",
+    "city": "Yosemite",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -119.5383,
+      37.8651
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "mountains",
+      "nature",
+      "adventure"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 175,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Half Dome",
+      "El Capitan",
+      "Yosemite Falls",
+      "Tunnel View"
+    ],
+    "localFood": [
+      "Trailhead BBQ",
+      "Fresh Mountain Apples",
+      "Wood-Fired Pizza",
+      "Craft Cider"
+    ],
+    "description": "Glacier-sculpted Sierra Nevada valley towered over by granite monoliths and giant sequoias.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Half_Dome_with_Eastern_Yosemite_Valley_%2850MP%29.jpg/960px-Half_Dome_with_Eastern_Yosemite_Valley_%2850MP%29.jpg"
+    ]
+  },
+  {
+    "name": "Sedona, USA",
+    "city": "Sedona",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -111.761,
+      34.8697
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "desert",
+      "wellness",
+      "nature"
+    ],
+    "tag": "Desert Odyssey",
+    "tagIcon": "ðŸœ",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 190,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Cathedral Rock",
+      "Bell Rock",
+      "Chapel of the Holy Cross",
+      "Oak Creek Canyon"
+    ],
+    "localFood": [
+      "Sonoran Mexican",
+      "Prickly Pear Margarita",
+      "Rattlesnake Sausage",
+      "Navajo Frybread"
+    ],
+    "description": "Mystical red-sandstone desert haven famed for canyon hikes and stargazing skies.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Cathedral_Rock_-_Sedona_AZ-1.jpg/960px-Cathedral_Rock_-_Sedona_AZ-1.jpg"
+    ]
+  },
+  {
+    "name": "Charleston, USA",
+    "city": "Charleston",
+    "country": "USA",
+    "region": "Americas",
+    "coordinates": [
+      -79.9311,
+      32.7765
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "food",
+      "romance"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 180,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Rainbow Row",
+      "Historic Battery Promenade",
+      "Boone Hall Plantation",
+      "King Street"
+    ],
+    "localFood": [
+      "Shrimp & Grits",
+      "She-Crab Soup",
+      "Biscuits",
+      "Lowcountry Boil"
+    ],
+    "description": "Graceful pastel antebellum harbor city celebrated for Lowcountry Southern hospitality.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/East_Battery_Street_Charleston_Aug2010.jpg/960px-East_Battery_Street_Charleston_Aug2010.jpg"
+    ]
+  },
+  {
+    "name": "Quebec City, Canada",
+    "city": "Quebec City",
+    "country": "Canada",
+    "region": "Americas",
+    "coordinates": [
+      -71.208,
+      46.8139
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "heritage",
+      "romance",
+      "winter"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Jun â€“ Oct",
+    "bestTimeToVisit": [
+      "Jun â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 155,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Fairmont Le Chateau Frontenac",
+      "Old Quebec Walled Town",
+      "Montmorency Falls",
+      "Petit Champlain"
+    ],
+    "localFood": [
+      "Poutine",
+      "Tourtiere Meat Pie",
+      "Maple Taffy",
+      "French Pastries"
+    ],
+    "description": "Only fortified walled city north of Mexico radiating timeless French charm.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a9/Quebec_City_in_September_2026.jpg/960px-Quebec_City_in_September_2026.jpg"
+    ]
+  },
+  {
+    "name": "Victoria, Canada",
+    "city": "Victoria",
+    "country": "Canada",
+    "region": "Americas",
+    "coordinates": [
+      -123.3656,
+      48.4284
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "nature",
+      "heritage",
+      "relaxation"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 155,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Butchart Gardens",
+      "Inner Harbour",
+      "Royal BC Museum",
+      "Whale Watching"
+    ],
+    "localFood": [
+      "Afternoon Tea",
+      "Pacific Spot Prawns",
+      "Nanaimo Bars",
+      "Fish & Chips"
+    ],
+    "description": "Flower-filled Vancouver Island harbour capital famed for gardens and orca tours.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c3/Victoria_BC%2C_Canada_%28Johnson_Street%29_-_panoramio.jpg/960px-Victoria_BC%2C_Canada_%28Johnson_Street%29_-_panoramio.jpg"
+    ]
+  },
+  {
+    "name": "San Miguel de Allende, Mexico",
+    "city": "San Miguel de Allende",
+    "country": "Mexico",
+    "region": "Americas",
+    "coordinates": [
+      -100.7452,
+      20.9144
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "art",
+      "heritage",
+      "architecture"
+    ],
+    "tag": "Art & Design",
+    "tagIcon": "ðŸŽ¨",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Apr",
+    "bestTimeToVisit": [
+      "Oct â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 115,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Parroquia de San Miguel Arcangel",
+      "El Jardin Plaza",
+      "Fabrica La Aurora",
+      "Hot Springs"
+    ],
+    "localFood": [
+      "Chiles en Nogada",
+      "Tacos al Pastor",
+      "Enchiladas Mineras",
+      "Artisan Mezcal"
+    ],
+    "description": "UNESCO Baroque hilltop town glowing in terracotta facades and vibrant artisan workshops.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/San_Miguel_de_Allende_Collage.jpg/960px-San_Miguel_de_Allende_Collage.jpg"
+    ]
+  },
+  {
+    "name": "Puerto Vallarta, Mexico",
+    "city": "Puerto Vallarta",
+    "country": "Mexico",
+    "region": "Americas",
+    "coordinates": [
+      -105.2253,
+      20.6534
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "food",
+      "nature"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Apr",
+    "bestTimeToVisit": [
+      "Nov â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 120,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Malecon Boardwalk",
+      "Zona Romantica",
+      "Los Arcos Marine Park",
+      "Marietas Islands"
+    ],
+    "localFood": [
+      "Fish Tacos",
+      "Aguachile",
+      "Birria",
+      "Raicilla"
+    ],
+    "description": "Pacific bay resort blending Sierra Madre jungle mountains with cobbled old-town charm.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Collage_Puerto_Vallarta.jpg/960px-Collage_Puerto_Vallarta.jpg"
+    ]
+  },
+  {
+    "name": "Guadalajara, Mexico",
+    "city": "Guadalajara",
+    "country": "Mexico",
+    "region": "Americas",
+    "coordinates": [
+      -103.3496,
+      20.6597
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "culture",
+      "food",
+      "music"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Apr",
+    "bestTimeToVisit": [
+      "Oct â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Tlaquepaque Artisan Quarter",
+      "Catedral de Guadalajara",
+      "Tequila Express Day Trip",
+      "Hospicio Cabanas"
+    ],
+    "localFood": [
+      "Birria",
+      "Tortas Ahogadas",
+      "Jericalla",
+      "Artisanal Tequila"
+    ],
+    "description": "Cultural heartland of mariachi music, heritage plazas, and blue-agave tequila country.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_%28cropped%29.jpg/960px-Panor%C3%A1mica_Guadalajara_desde_edificio_Bansi_hacia_norte_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Antigua Guatemala, Guatemala",
+    "city": "Antigua Guatemala",
+    "country": "Guatemala",
+    "region": "Americas",
+    "coordinates": [
+      -90.7295,
+      14.5586
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "mountains",
+      "photography"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Apr",
+    "bestTimeToVisit": [
+      "Nov â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 85,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Santa Catalina Arch",
+      "Cerro de la Cruz",
+      "Volcan Pacaya Hike",
+      "Local Coffee Farms"
+    ],
+    "localFood": [
+      "Pepian Stew",
+      "Kak'ik",
+      "Antigua Highland Coffee",
+      "Rellenitos"
+    ],
+    "description": "Pastel Spanish colonial town framed dramatically by three towering volcanic cones.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Antigua_-_Arco.jpg/960px-Antigua_-_Arco.jpg"
+    ]
+  },
+  {
+    "name": "Cusco, Peru",
+    "city": "Cusco",
+    "country": "Peru",
+    "region": "Americas",
+    "coordinates": [
+      -71.9675,
+      -13.5319
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "heritage",
+      "history",
+      "mountains"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Sep",
+    "bestTimeToVisit": [
+      "May â€“ Sep"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Plaza de Armas",
+      "Sacsayhuaman",
+      "San Pedro Market",
+      "Rainbow Mountain Day Trip"
+    ],
+    "localFood": [
+      "Lomo Saltado",
+      "Alpaca Steak",
+      "Causa",
+      "Mate de Coca"
+    ],
+    "description": "High-altitude former Incan imperial capital paved over monumental fitted stone walls.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d7/Vista_Calle_Suecia.jpg/960px-Vista_Calle_Suecia.jpg"
+    ]
+  },
+  {
+    "name": "Mendoza, Argentina",
+    "city": "Mendoza",
+    "country": "Argentina",
+    "region": "Americas",
+    "coordinates": [
+      -68.8458,
+      -32.8895
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "food",
+      "mountains",
+      "nature"
+    ],
+    "tag": "Culinary Hotspot",
+    "tagIcon": "ðŸ½",
+    "duration": "5 Days",
+    "bestSeason": "Feb â€“ Apr",
+    "bestTimeToVisit": [
+      "Feb â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 100,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Maipu & Uco Valley Wineries",
+      "Aconcagua Lookout",
+      "Parque General San Martin",
+      "Andes Cycling"
+    ],
+    "localFood": [
+      "Bife de Chorizo Steak",
+      "Empanadas",
+      "Malbec Wine",
+      "Olive Oil Tasting"
+    ],
+    "description": "Sunlit Andean oasis famous worldwide for high-altitude Malbec vineyards.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/f/f9/Aerial_view_of_Mendoza.png"
+    ]
+  },
+  {
+    "name": "El Chalten, Argentina",
+    "city": "El Chalten",
+    "country": "Argentina",
+    "region": "Americas",
+    "coordinates": [
+      -72.8863,
+      -49.3315
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "mountains",
+      "adventure",
+      "nature"
+    ],
+    "tag": "Alpine Escape",
+    "tagIcon": "ðŸ”",
+    "duration": "5 Days",
+    "bestSeason": "Nov â€“ Mar",
+    "bestTimeToVisit": [
+      "Nov â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 125,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Laguna de los Tres (Fitz Roy)",
+      "Laguna Torre",
+      "Viedma Glacier",
+      "Chorrillo del Salto"
+    ],
+    "localFood": [
+      "Patagonian Lamb Stew",
+      "Empanadas",
+      "Craft Patagonia Beer",
+      "Calafate Desserts"
+    ],
+    "description": "Argentina's Trekking Capital nestled directly at the base of Mount Fitz Roy's granite spires.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/El_Chalt%C3%A9n.jpg/960px-El_Chalt%C3%A9n.jpg"
+    ]
+  },
+  {
+    "name": "Florianopolis, Brazil",
+    "city": "Florianopolis",
+    "country": "Brazil",
+    "region": "Americas",
+    "coordinates": [
+      -48.548,
+      -27.5954
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "island",
+      "nature"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Joaquina Dunes",
+      "Praia Mole",
+      "Lagoado Conceicao",
+      "Campeche Island"
+    ],
+    "localFood": [
+      "Sequencia de Camarao",
+      "Oysters",
+      "Acai",
+      "Caipirinha"
+    ],
+    "description": "The Magic Island offering 42 surf beaches, sand dunes, and lush Atlantic lagoons.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Morro_da_Cruz%2C_Florian%C3%B3polis_-_SC%2C_Brazil_-_panoramio_%28cropped%29.jpg/960px-Morro_da_Cruz%2C_Florian%C3%B3polis_-_SC%2C_Brazil_-_panoramio_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Medellin, Colombia",
+    "city": "Medellin",
+    "country": "Colombia",
+    "region": "Americas",
+    "coordinates": [
+      -75.5658,
+      6.2476
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "urban",
+      "nature",
+      "culture"
+    ],
+    "tag": "City Break",
+    "tagIcon": "ðŸŒ†",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 85,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Comuna 13 Street Art",
+      "Guatape & El Penol",
+      "Botero Plaza",
+      "Metrocable Views"
+    ],
+    "localFood": [
+      "Bandeja Paisa",
+      "Arepas",
+      "Empanadas",
+      "Colombian Specialty Coffee"
+    ],
+    "description": "City of Eternal Spring transformed into a lush mountain hub of cable cars and street art.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/76/Centro_de_Medell%C3%ADn_en_dron_04.jpg/960px-Centro_de_Medell%C3%ADn_en_dron_04.jpg"
+    ]
+  },
+  {
+    "name": "Aswan, Egypt",
+    "city": "Aswan",
+    "country": "Egypt",
+    "region": "Africa",
+    "coordinates": [
+      32.8998,
+      24.0889
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "history",
+      "lakes",
+      "culture"
+    ],
+    "tag": "Historic Wonder",
+    "tagIcon": "ðŸº",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Apr",
+    "bestTimeToVisit": [
+      "Oct â€“ Apr"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 75,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Philae Temple",
+      "Abu Simbel Excursion",
+      "Nubian Village",
+      "Nile Felucca Sail"
+    ],
+    "localFood": [
+      "Nubian Tagine",
+      "Fresh Nile Tilapia",
+      "Koshari",
+      "Hibiscus Karkadeh"
+    ],
+    "description": "Peaceful golden-granite Nile bend lined with Nubian villages and island temples.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/Panoramic_view_of_Aswan%2C_Egypt.jpg/960px-Panoramic_view_of_Aswan%2C_Egypt.jpg"
+    ]
+  },
+  {
+    "name": "Sharm El Sheikh, Egypt",
+    "city": "Sharm El Sheikh",
+    "country": "Egypt",
+    "region": "Africa",
+    "coordinates": [
+      34.3299,
+      27.9158
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "adventure",
+      "nature"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ May",
+    "bestTimeToVisit": [
+      "Oct â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 105,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Ras Mohammed Reef Diving",
+      "Naama Bay",
+      "Mount Sinai Sunrise",
+      "Tiran Island Snorkel"
+    ],
+    "localFood": [
+      "Grilled Red Sea Calamari",
+      "Shawarma",
+      "Baklava",
+      "Mint Tea"
+    ],
+    "description": "Sun-drenched Red Sea diving capital famous for vibrant coral walls and desert peaks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ac/Sharm_El_Sheikh_-_panoramio_%2815%29.jpg/960px-Sharm_El_Sheikh_-_panoramio_%2815%29.jpg"
+    ]
+  },
+  {
+    "name": "Essaouira, Morocco",
+    "city": "Essaouira",
+    "country": "Morocco",
+    "region": "Africa",
+    "coordinates": [
+      -9.7595,
+      31.5085
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "heritage",
+      "relaxation"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 80,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Skala de la Ville Ramparts",
+      "Medina Art Galleries",
+      "Fishing Port",
+      "Kitesurfing Beach"
+    ],
+    "localFood": [
+      "Fresh Grilled Sardines",
+      "Seafood Tagine",
+      "Argan Oil Amlou",
+      "Mint Tea"
+    ],
+    "description": "Breezy white-and-blue Atlantic citadel renowned for surfing winds and laid-back medina souks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/%22Ein_bemerkenswertes_historisches_Denkmal%22._16.jpg/960px-%22Ein_bemerkenswertes_historisches_Denkmal%22._16.jpg"
+    ]
+  },
+  {
+    "name": "Chefchaouen, Morocco",
+    "city": "Chefchaouen",
+    "country": "Morocco",
+    "region": "Africa",
+    "coordinates": [
+      -5.2636,
+      35.1688
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "photography",
+      "mountains",
+      "culture"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ Jun",
+    "bestTimeToVisit": [
+      "Mar â€“ Jun"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 75,
+      "priceLevel": "BUDGET"
+    },
+    "highlights": [
+      "Blue Pearl Medina",
+      "Spanish Mosque Sunset",
+      "Kasbah Museum",
+      "Akchour Waterfalls"
+    ],
+    "localFood": [
+      "Goat Cheese Tagine",
+      "Bissara Soup",
+      "Fresh Bread",
+      "Mint Tea"
+    ],
+    "description": "Enchanting Rif Mountain town painted head-to-toe in soothing shades of powder blue.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg/960px-Chefchaouen-the-blue-city-of-morocco-with-palm-trees-and-the-mountain-view-in-the-backrgound.jpg"
+    ]
+  },
+  {
+    "name": "Wadi Rum, Jordan",
+    "city": "Wadi Rum",
+    "country": "Jordan",
+    "region": "Middle East",
+    "coordinates": [
+      35.4194,
+      29.5765
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "desert",
+      "adventure",
+      "photography"
+    ],
+    "tag": "Desert Odyssey",
+    "tagIcon": "ðŸœ",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 115,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "4x4 Red Sand Jeep Tour",
+      "Khazali Canyon",
+      "Stargazing Desert Camp",
+      "Um Fruth Rock Bridge"
+    ],
+    "localFood": [
+      "Zarb Underground Bedouin BBQ",
+      "Hummus",
+      "Pita",
+      "Sweet Sage Tea"
+    ],
+    "description": "Mars-like Valley of the Moon carved from towering sandstone arches and glowing red dunes.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Mountain_in_Wadi_Rum%2C_Jordan.jpg/960px-Mountain_in_Wadi_Rum%2C_Jordan.jpg"
+    ]
+  },
+  {
+    "name": "Dead Sea, Jordan",
+    "city": "Dead Sea",
+    "country": "Jordan",
+    "region": "Middle East",
+    "coordinates": [
+      35.4732,
+      31.559
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "wellness",
+      "nature",
+      "lakes"
+    ],
+    "tag": "Wellness Retreat",
+    "tagIcon": "ðŸŒ¿",
+    "duration": "5 Days",
+    "bestSeason": "Mar â€“ May",
+    "bestTimeToVisit": [
+      "Mar â€“ May"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 150,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Mineral Salt Floating",
+      "Therapeutic Black Mud Spa",
+      "Wadi Mujib Canyon",
+      "Mount Nebo Nearby"
+    ],
+    "localFood": [
+      "Mansaf",
+      "Grilled Halloumi",
+      "Tabbouleh",
+      "Fresh Dates"
+    ],
+    "description": "Earth's lowest elevation land point offering effortless mineral-rich salt water floating.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Dead_Sea_beach_00.JPG/960px-Dead_Sea_beach_00.JPG"
+    ]
+  },
+  {
+    "name": "Masai Mara, Kenya",
+    "city": "Masai Mara",
+    "country": "Kenya",
+    "region": "Africa",
+    "coordinates": [
+      35.016,
+      -1.4061
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "wildlife",
+      "adventure",
+      "nature"
+    ],
+    "tag": "Wildlife Safari",
+    "tagIcon": "ðŸ¦",
+    "duration": "6 Days",
+    "bestSeason": "Jul â€“ Oct",
+    "bestTimeToVisit": [
+      "Jul â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 260,
+      "priceLevel": "LUXURY"
+    },
+    "highlights": [
+      "Great Migration River Crossings",
+      "Big Five Game Drives",
+      "Hot Air Balloon Dawn",
+      "Maasai Village Visit"
+    ],
+    "localFood": [
+      "Nyama Choma",
+      "Ugali",
+      "Sukuma Wiki",
+      "Kenyan Tea"
+    ],
+    "description": "World-famous savanna reserve teeming with lions, cheetahs, and wildebeest herds.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/Sunset_and_clouds_over_Maasai_Mara_savanna_landscape%2C_Kenya.jpg/960px-Sunset_and_clouds_over_Maasai_Mara_savanna_landscape%2C_Kenya.jpg"
+    ]
+  },
+  {
+    "name": "Lalibela, Ethiopia",
+    "city": "Lalibela",
+    "country": "Ethiopia",
+    "region": "Africa",
+    "coordinates": [
+      39.0472,
+      12.0319
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "heritage",
+      "spirituality",
+      "history"
+    ],
+    "tag": "Cultural Gem",
+    "tagIcon": "ðŸ›",
+    "duration": "5 Days",
+    "bestSeason": "Oct â€“ Mar",
+    "bestTimeToVisit": [
+      "Oct â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 95,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Bete Giyorgis Cross Church",
+      "Eleven Rock-Hewn Monolithic Churches",
+      "Asheten Maryam",
+      "Saturday Market"
+    ],
+    "localFood": [
+      "Injera & Doro Wat",
+      "Shiro",
+      "Tej Honey Wine",
+      "Ethiopian Coffee Ceremony"
+    ],
+    "description": "UNESCO pilgrimage town famous for 12th-century churches carved downward from single living rock.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Lalibela%2C_san_giorgio%2C_esterno_24.jpg/960px-Lalibela%2C_san_giorgio%2C_esterno_24.jpg"
+    ]
+  },
+  {
+    "name": "Windhoek, Namibia",
+    "city": "Windhoek",
+    "country": "Namibia",
+    "region": "Africa",
+    "coordinates": [
+      17.0658,
+      -22.5609
+    ],
+    "averageRating": 4.6,
+    "category": [
+      "urban",
+      "wildlife",
+      "culture"
+    ],
+    "tag": "City Break",
+    "tagIcon": "ðŸŒ†",
+    "duration": "5 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 125,
+      "priceLevel": "MODERATE"
+    },
+    "highlights": [
+      "Christuskirche",
+      "Independence Memorial Museum",
+      "Daan Viljoen Reserve",
+      "Craft Markets"
+    ],
+    "localFood": [
+      "Game Steak (Oryx/Kudu)",
+      "Biltong",
+      "Kapana Street Beef",
+      "Namibian Lager"
+    ],
+    "description": "Clean highland safari gateway framed by arid savannas and German-era landmarks.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Christ_Church_in_Windhoek%2C_Namibia.jpg/960px-Christ_Church_in_Windhoek%2C_Namibia.jpg"
+    ]
+  },
+  {
+    "name": "Sossusvlei, Namibia",
+    "city": "Sossusvlei",
+    "country": "Namibia",
+    "region": "Africa",
+    "coordinates": [
+      15.2917,
+      -24.7274
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "desert",
+      "photography",
+      "nature"
+    ],
+    "tag": "Desert Odyssey",
+    "tagIcon": "ðŸœ",
+    "duration": "6 Days",
+    "bestSeason": "May â€“ Oct",
+    "bestTimeToVisit": [
+      "May â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 210,
+      "priceLevel": "LUXURY"
+    },
+    "highlights": [
+      "Dune 45 Sunrise",
+      "Deadvlei Camel Thorn Trees",
+      "Big Daddy Dune",
+      "Sesriem Canyon"
+    ],
+    "localFood": [
+      "Venison Braai",
+      "Potjiekos",
+      "Warm Bread",
+      "Rooibos Tea"
+    ],
+    "description": "Surreal Namib Desert salt pan ringed by the tallest apricot-red sand dunes on Earth.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Sossusvlei.jpg/960px-Sossusvlei.jpg"
+    ]
+  },
+  {
+    "name": "Gold Coast, Australia",
+    "city": "Gold Coast",
+    "country": "Australia",
+    "region": "Oceania",
+    "coordinates": [
+      153.4,
+      -28.0167
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "beach",
+      "adventure",
+      "urban"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Apr â€“ Oct",
+    "bestTimeToVisit": [
+      "Apr â€“ Oct"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 175,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Surfers Paradise",
+      "Burleigh Heads National Park",
+      "Springbrook Glow Worms",
+      "Theme Parks"
+    ],
+    "localFood": [
+      "Fresh Prawns",
+      "Acai Bowls",
+      "Flat White",
+      "Modern Australian Surf & Turf"
+    ],
+    "description": "Golden 57-kilometer Pacific surfing strip backed by lush subtropical rainforests.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Gold_Coast_skyline_%28Unsplash%29.jpg/960px-Gold_Coast_skyline_%28Unsplash%29.jpg"
+    ]
+  },
+  {
+    "name": "Byron Bay, Australia",
+    "city": "Byron Bay",
+    "country": "Australia",
+    "region": "Oceania",
+    "coordinates": [
+      153.602,
+      -28.6474
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "beach",
+      "wellness",
+      "nature"
+    ],
+    "tag": "Coastal Paradise",
+    "tagIcon": "ðŸ–",
+    "duration": "5 Days",
+    "bestSeason": "Sep â€“ Nov",
+    "bestTimeToVisit": [
+      "Sep â€“ Nov"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 180,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Cape Byron Lighthouse Sunrise",
+      "Wategos Beach",
+      "Kayaking with Dolphins",
+      "Minyon Falls"
+    ],
+    "localFood": [
+      "Organic Plant-Based Cafes",
+      "Fresh Fish Tacos",
+      "Cold-Pressed Juices",
+      "Specialty Coffee"
+    ],
+    "description": "Bohemian Australian headland town famed for whale watching and laid-back surf coves.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Byron_Bay_Lighthouse%2C_Beach_and_Hinterland_in_the_Northern_Rivers%2C_NSW%2C_Australia.jpg/960px-Byron_Bay_Lighthouse%2C_Beach_and_Hinterland_in_the_Northern_Rivers%2C_NSW%2C_Australia.jpg"
+    ]
+  },
+  {
+    "name": "Hobart, Australia",
+    "city": "Hobart",
+    "country": "Australia",
+    "region": "Oceania",
+    "coordinates": [
+      147.3272,
+      -42.8821
+    ],
+    "averageRating": 4.8,
+    "category": [
+      "nature",
+      "art",
+      "food"
+    ],
+    "tag": "Nature Retreat",
+    "tagIcon": "ðŸŒ²",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 165,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "MONA Museum",
+      "kunanyi / Mount Wellington",
+      "Salamanca Market",
+      "Freycinet Day Trip"
+    ],
+    "localFood": [
+      "Tasmanian Scallop Pie",
+      "Fresh Oysters",
+      "Tasmanian Pinot Noir",
+      "Leatherwood Honey"
+    ],
+    "description": "Historic Tasmanian harbour city pairing bold contemporary art with wild alpine trails.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Franklin_Wharf_2015_b_%28cropped%29.jpg/960px-Franklin_Wharf_2015_b_%28cropped%29.jpg"
+    ]
+  },
+  {
+    "name": "Wellington, New Zealand",
+    "city": "Wellington",
+    "country": "New Zealand",
+    "region": "Oceania",
+    "coordinates": [
+      174.7762,
+      -41.2865
+    ],
+    "averageRating": 4.7,
+    "category": [
+      "culture",
+      "food",
+      "urban"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 160,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "Te Papa Museum",
+      "Wellington Cable Car",
+      "Weta Workshop",
+      "Zealandia Sanctuary"
+    ],
+    "localFood": [
+      "Craft Coffee",
+      "Lamb Shank",
+      "Green-Lipped Mussels",
+      "Pavlova"
+    ],
+    "description": "Windy hillside creative capital celebrated for museums, craft roasteries, and harbor trails.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Seddon_Statue_in_Parliament_Grounds.jpg/960px-Seddon_Statue_in_Parliament_Grounds.jpg"
+    ]
+  },
+  {
+    "name": "Wanaka, New Zealand",
+    "city": "Wanaka",
+    "country": "New Zealand",
+    "region": "Oceania",
+    "coordinates": [
+      169.1321,
+      -44.7
+    ],
+    "averageRating": 4.9,
+    "category": [
+      "lakes",
+      "mountains",
+      "adventure"
+    ],
+    "tag": "Top Destination",
+    "tagIcon": "âœˆ",
+    "duration": "5 Days",
+    "bestSeason": "Dec â€“ Mar",
+    "bestTimeToVisit": [
+      "Dec â€“ Mar"
+    ],
+    "budgetInfo": {
+      "currency": "USD",
+      "averageDailyBudget": 185,
+      "priceLevel": "EXPENSIVE"
+    },
+    "highlights": [
+      "That Wanaka Tree",
+      "Roys Peak Sunrise Hike",
+      "Lake Wanaka",
+      "Cardrona Alpine"
+    ],
+    "localFood": [
+      "Central Otago Pinot",
+      "Wild Venison",
+      "Artisan Bakery Pies",
+      "Manuka Ice Cream"
+    ],
+    "description": "Tranquil Southern Alps lakeside town offering New Zealand's finest ridge panoramas.",
+    "images": [
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e9/LakeWanakaNov262024_01.jpg/960px-LakeWanakaNov262024_01.jpg"
     ]
   }
 ];

@@ -230,22 +230,26 @@ describe("Phase 4 (P3-1, F3, F6, F7, F9): Polish & Defense-in-Depth", () => {
     expect(regexSearch.body.data.festivals.some((f) => f.name === "Thrissur Pooram")).toBe(true);
   });
 
-  test("Explore (P2-10, P1-3, Location): seeds 160 destinations, resolves Udaipur->India, guards NoSQL queries, and prioritizes location country", async () => {
+  test("Explore (P2-10, P1-3, Location): seeds 300 destinations, resolves Udaipur->India, guards NoSQL queries, and prioritizes location country", async () => {
     const p1 = await request(app).get("/api/v1/destinations?page=1&limit=1000&minRating=4");
     expect(p1.status).toBe(200);
     expect(p1.body.data.pagination.limit).toBe(50);
-    expect(p1.body.data.pagination.total).toBe(160);
-    expect(p1.body.data.pagination.totalPages).toBe(4);
+    expect(p1.body.data.pagination.total).toBe(300);
+    expect(p1.body.data.pagination.totalPages).toBe(6);
     expect(p1.body.data.destinations).toHaveLength(50);
 
     const searchRes = await request(app).get("/api/v1/destinations/search?q=Udaipur");
     expect(searchRes.status).toBe(200);
     expect(searchRes.body.data.some((d) => d.city === "Udaipur" && d.country === "India")).toBe(true);
 
+    const hallstattRes = await request(app).get("/api/v1/destinations/search?q=Hallstatt");
+    expect(hallstattRes.status).toBe(200);
+    expect(hallstattRes.body.data.some((d) => d.city === "Hallstatt" && d.country === "Austria")).toBe(true);
+
     // Non-string country filter object must not inject NoSQL operators
     const opRes = await request(app).get("/api/v1/destinations?country[$ne]=India&minRating=4");
     expect(opRes.status).toBe(200);
-    expect(opRes.body.data.pagination.total).toBe(160);
+    expect(opRes.body.data.pagination.total).toBe(300);
 
     // Array q param returns 400 cleanly instead of crashing
     const badQ = await request(app).get("/api/v1/destinations/search?q[]=goa");
