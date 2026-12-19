@@ -1,6 +1,7 @@
 import Festival from "../models/Festival.js";
 import { findOrCreateDestinationByName } from "./destinationService.js";
 import { getDestinationImage } from "../utils/destinationImageHelper.js";
+import { escapeRegex } from "../utils/regexHelper.js";
 
 /**
  * Festival Service - was missing a controller/service/routes entirely in the
@@ -219,7 +220,14 @@ export const searchFestivals = async (keyword) => {
   await seedFestivalsIfEmpty();
   if (!keyword) return getAllFestivals();
 
-  const words = keyword.trim().split(/\s+/).map(w => new RegExp(w, "i"));
+  const words = keyword
+    .trim()
+    .slice(0, 50)
+    .split(/\s+/)
+    .map((w) => escapeRegex(w))
+    .filter(Boolean)
+    .map((w) => new RegExp(w, "i"));
+  if (words.length === 0) return getAllFestivals();
   
   const festivals = await Festival.find({
     $and: words.map(regex => ({ name: regex }))

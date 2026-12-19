@@ -9,6 +9,7 @@ import { uploadFileToCloud } from "./uploadService.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
 import { assertTripAccess } from "../utils/access.js";
+import { escapeRegex } from "../utils/regexHelper.js";
 
 const unfurlUrlMetadata = async (targetUrl) => {
   try {
@@ -95,8 +96,11 @@ export const getUserMemories = async (userId, filters = {}) => {
   if (filters.collectionRef) query.collectionRef = filters.collectionRef;
   if (filters.tripRef) query.tripRef = filters.tripRef;
   if (filters.q) {
-    const regex = new RegExp(filters.q, "i");
-    query.$or = [{ summary: regex }, { locationName: regex }, { tags: regex }];
+    const safeQ = escapeRegex(String(filters.q).trim());
+    if (safeQ) {
+      const regex = new RegExp(safeQ, "i");
+      query.$or = [{ summary: regex }, { locationName: regex }, { tags: regex }];
+    }
   }
 
   return await TravelMemory.find(query).sort({ createdAt: -1 });

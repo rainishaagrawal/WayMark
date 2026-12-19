@@ -2,13 +2,14 @@ import Destination from "../models/Destination.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
 import { getDestinationImage } from "../utils/destinationImageHelper.js";
+import { escapeRegex } from "../utils/regexHelper.js";
 
 export const getAllDestinations = async (queryParams = {}) => {
   const { page = 1, limit = 10, category, country, minRating } = queryParams;
 
   const query = {};
   if (category) query.category = { $in: [category] };
-  if (country) query.country = new RegExp(country, "i");
+  if (country) query.country = new RegExp(escapeRegex(country), "i");
   if (minRating) query.averageRating = { $gte: parseFloat(minRating) };
 
   const skip = (parseInt(page, 10) - 1) * parseInt(limit, 10);
@@ -32,7 +33,9 @@ export const getDestinationById = async (id) => {
 
 export const searchDestinations = async (keyword) => {
   if (!keyword) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Search keyword is required");
-  const regex = new RegExp(keyword, "i");
+  const safeKeyword = escapeRegex(String(keyword).trim());
+  if (!safeKeyword) return [];
+  const regex = new RegExp(safeKeyword, "i");
   const destinations = await Destination.find({
     $or: [{ name: regex }, { city: regex }, { country: regex }, { description: regex }],
   }).limit(20);
@@ -48,8 +51,9 @@ export const findOrCreateDestinationByName = async (destinationName, { lat, lon,
   if (!destinationName) return null;
 
   const cityName = destinationName.split(",")[0].trim();
+  const safeCity = escapeRegex(cityName);
   let existing = await Destination.findOne({
-    $or: [{ name: new RegExp(`^${cityName}$`, "i") }, { city: new RegExp(`^${cityName}$`, "i") }],
+    $or: [{ name: new RegExp(`^${safeCity}$`, "i") }, { city: new RegExp(`^${safeCity}$`, "i") }],
   });
 
   if (existing) return existing;
