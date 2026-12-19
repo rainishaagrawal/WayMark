@@ -27,33 +27,48 @@ export default function Festivals() {
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
+  const [visibleCount, setVisibleCount] = useState(32);
 
   useEffect(() => {
     fetchFestivals();
   }, []);
 
+  useEffect(() => {
+    setVisibleCount(32);
+  }, [activeCategory]);
+
   const fetchFestivals = async (q) => {
     setLoading(true);
+    setVisibleCount(32);
     try {
       if (q) {
         const res = await api.get(`/festivals/search?q=${encodeURIComponent(q)}`);
         setFestivals(res.data?.festivals || []);
+        setLoading(false);
         return;
       }
 
       const firstRes = await api.get('/festivals?page=1&limit=100');
-      const all = [...(firstRes.data?.festivals || [])];
+      const firstBatch = firstRes.data?.festivals || [];
+      setFestivals(firstBatch);
+      setLoading(false);
+
       const totalPages = firstRes.data?.pagination?.totalPages || 1;
-
-      for (let page = 2; page <= Math.min(totalPages, 5); page++) {
-        const nextRes = await api.get(`/festivals?page=${page}&limit=100`);
-        all.push(...(nextRes.data?.festivals || []));
+      if (totalPages > 1) {
+        const pageNumbers = Array.from(
+          { length: Math.min(totalPages, 5) - 1 },
+          (_, i) => i + 2
+        );
+        const restResponses = await Promise.all(
+          pageNumbers.map((page) => api.get(`/festivals?page=${page}&limit=100`))
+        );
+        setFestivals([
+          ...firstBatch,
+          ...restResponses.flatMap((res) => res.data?.festivals || []),
+        ]);
       }
-
-      setFestivals(all);
     } catch (e) {
       setFestivals([]);
-    } finally {
       setLoading(false);
     }
   };
@@ -155,8 +170,9 @@ export default function Festivals() {
             <p className="text-sm text-[#8B8B8B]">No festivals found.</p>
           </div>
         ) : (
+          <>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {displayed.map((fest) => (
+            {displayed.slice(0, visibleCount).map((fest) => (
               <div
                 key={fest._id}
                 className="bg-white rounded-[20px] overflow-hidden shadow-sm border border-gray-100 cursor-pointer hover:shadow-md transition-all group"
@@ -197,6 +213,17 @@ export default function Festivals() {
               </div>
             ))}
           </div>
+          {displayed.length > visibleCount && (
+            <div className="flex justify-center pt-2">
+              <button
+                onClick={() => setVisibleCount((prev) => prev + 32)}
+                className="px-6 py-3 rounded-full bg-white border border-gray-200 hover:border-[#1A3626] text-xs font-bold text-[#1A3626] shadow-sm transition-all"
+              >
+                Show More ({displayed.length - visibleCount} remaining)
+              </button>
+            </div>
+          )}
+          </>
         )}
 
         {/* ── Footer Stats Banner ── */}

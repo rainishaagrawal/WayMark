@@ -334,7 +334,21 @@ const shiftToCurrentYear = (isoDateStr) => {
 let syncPromise = null;
 let imagesSynced = false;
 
+const festivalListCache = new Map();
+const FEST_CACHE_TTL = 5 * 60 * 1000;
+const MAX_FEST_CACHE = 50;
+
+const setFestivalListCache = (key, value) => {
+  if (festivalListCache.size >= MAX_FEST_CACHE && !festivalListCache.has(key)) {
+    const oldest = festivalListCache.keys().next().value;
+    if (oldest !== undefined) festivalListCache.delete(oldest);
+  }
+  festivalListCache.set(key, value);
+};
+
 const seedFestivalsIfEmpty = async () => {
+  if (imagesSynced && process.env.NODE_ENV !== "test") return;
+
   const count = await Festival.countDocuments();
   if (count >= CURATED_FESTIVALS.length && imagesSynced) return;
 
@@ -396,6 +410,7 @@ const seedFestivalsIfEmpty = async () => {
       if (bulkImageUpdates.length > 0) {
         await Festival.bulkWrite(bulkImageUpdates);
       }
+      festivalListCache.clear();
       imagesSynced = true;
     } finally {
       syncPromise = null;
@@ -418,13 +433,21 @@ export const getAllFestivals = async (queryParams = {}) => {
     query.category = rawCategory;
   }
 
+  const cacheKey = `${rawCategory || "ALL"}_${page}_${limit}`;
+  if (process.env.NODE_ENV !== "test") {
+    const cached = festivalListCache.get(cacheKey);
+    if (cached && Date.now() - cached.timestamp < FEST_CACHE_TTL) {
+      return cached.data;
+    }
+  }
+
   const skip = (page - 1) * limit;
   const [festivals, count] = await Promise.all([
-    Festival.find(query).populate("destination").sort({ startDate: 1 }).skip(skip).limit(limit),
+    Festival.find(query).populate("destination").sort({ startDate: 1 }).skip(skip).limit(limit).lean(),
     Festival.countDocuments(query),
   ]);
 
-  return {
+  const result = {
     festivals,
     pagination: {
       total: count,
@@ -433,6 +456,11 @@ export const getAllFestivals = async (queryParams = {}) => {
       totalPages: Math.ceil(count / limit) || 1,
     },
   };
+
+  if (process.env.NODE_ENV !== "test") {
+    setFestivalListCache(cacheKey, { data: result, timestamp: Date.now() });
+  }
+  return result;
 };
 
 export const searchFestivals = async (keyword) => {
@@ -453,10 +481,11 @@ export const searchFestivals = async (keyword) => {
     $and: words.map((regex) => ({ name: regex })),
   })
     .populate("destination")
-    .limit(30);
+    .limit(30)
+    .lean();
 
   // Also match on populated destination name/city/country
-  const allFestivals = await Festival.find({}).populate("destination").sort({ startDate: 1 }).limit(500);
+  const allFestivals = await Festival.find({}).populate("destination").sort({ startDate: 1 }).limit(500).lean();
   const destinationMatches = allFestivals.filter((f) =>
     words.every(
       (regex) =>

@@ -17,12 +17,26 @@ const CURATED_BY_CITY = new Map(
 let catalogSyncPromise = null;
 let catalogSynced = false;
 
+const destListCache = new Map();
+const DEST_CACHE_TTL = 5 * 60 * 1000;
+const MAX_DEST_CACHE = 50;
+
+const setDestListCache = (key, value) => {
+  if (destListCache.size >= MAX_DEST_CACHE && !destListCache.has(key)) {
+    const oldest = destListCache.keys().next().value;
+    if (oldest !== undefined) destListCache.delete(oldest);
+  }
+  destListCache.set(key, value);
+};
+
 /**
- * Ensures all 160 curated destinations exist in MongoDB and upgrades any
+ * Ensures all curated destinations exist in MongoDB and upgrades any
  * placeholder/stale records matching curated cities without breaking
  * existing Destination ObjectId references.
  */
 export const seedCuratedDestinations = async () => {
+  if (catalogSynced && process.env.NODE_ENV !== "test") return;
+
   const count = await Destination.countDocuments();
   if (count >= CURATED_DESTINATIONS.length && catalogSynced) return;
 
@@ -106,9 +120,11 @@ export const seedCuratedDestinations = async () => {
 
       if (updates.length > 0) {
         await Destination.bulkWrite(updates);
+        destListCache.clear();
       }
       if (inserts.length > 0) {
         await Destination.insertMany(inserts, { ordered: false });
+        destListCache.clear();
       }
       catalogSynced = true;
     } finally {
@@ -169,17 +185,30 @@ export const getAllDestinations = async (queryParams = {}) => {
     }
   }
 
+  const cacheKey = JSON.stringify({ query: Object.fromEntries(Object.entries(query).map(([k, v]) => [k, String(v)])), page, limit });
+  if (process.env.NODE_ENV !== "test") {
+    const cached = destListCache.get(cacheKey);
+    if (cached && Date.now() - cached.timestamp < DEST_CACHE_TTL) {
+      return cached.data;
+    }
+  }
+
   const skip = (page - 1) * limit;
 
   const [destinations, count] = await Promise.all([
-    Destination.find(query).skip(skip).limit(limit).sort({ averageRating: -1, _id: 1 }),
+    Destination.find(query).skip(skip).limit(limit).sort({ averageRating: -1, _id: 1 }).lean(),
     Destination.countDocuments(query),
   ]);
 
-  return {
+  const result = {
     destinations: destinations.map(enrichDestinationDoc),
     pagination: { total: count, page, limit, totalPages: Math.ceil(count / limit) || 1 },
   };
+
+  if (process.env.NODE_ENV !== "test") {
+    setDestListCache(cacheKey, { data: result, timestamp: Date.now() });
+  }
+  return result;
 };
 
 export const getDestinationById = async (id) => {
@@ -211,7 +240,8 @@ export const searchDestinations = async (keyword) => {
     ],
   })
     .sort({ averageRating: -1 })
-    .limit(50);
+    .limit(50)
+    .lean();
 
   if (destinations.length > 0) {
     return destinations.map(enrichDestinationDoc);

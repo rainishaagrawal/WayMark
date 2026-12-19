@@ -440,6 +440,7 @@ export default function Explore() {
   const [selectedTrip, setSelectedTrip] = useState(null);
   const [activeTab, setActiveTab] = useState('all');
   const [activeRegion, setActiveRegion] = useState('All');
+  const [visibleCount, setVisibleCount] = useState(30);
   const [userLocation, setUserLocation] = useState(() => {
     try {
       const saved = sessionStorage.getItem('waymark_user_location');
@@ -467,20 +468,35 @@ export default function Explore() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlQuery]);
 
+  useEffect(() => {
+    setVisibleCount(30);
+  }, [activeTab, activeRegion, urlQuery]);
+
   const fetchCatalog = async () => {
     setCatalogLoading(true);
     try {
       const firstRes = await api.get('/destinations?page=1&limit=50&minRating=4');
-      const all = [...(firstRes.data?.destinations || [])];
+      const firstBatch = firstRes.data?.destinations || [];
+      setCatalogDestinations(firstBatch);
+      setCatalogLoading(false);
+
       const totalPages = firstRes.data?.pagination?.totalPages || 1;
-      for (let page = 2; page <= Math.min(totalPages, 8); page++) {
-        const nextRes = await api.get(`/destinations?page=${page}&limit=50&minRating=4`);
-        all.push(...(nextRes.data?.destinations || []));
+      if (totalPages > 1) {
+        const pageNumbers = Array.from(
+          { length: Math.min(totalPages, 8) - 1 },
+          (_, i) => i + 2
+        );
+        const restResponses = await Promise.all(
+          pageNumbers.map((page) => api.get(`/destinations?page=${page}&limit=50&minRating=4`))
+        );
+        const merged = [
+          ...firstBatch,
+          ...restResponses.flatMap((res) => res.data?.destinations || []),
+        ];
+        setCatalogDestinations(merged);
       }
-      setCatalogDestinations(all);
     } catch (_) {
       setCatalogDestinations([]);
-    } finally {
       setCatalogLoading(false);
     }
   };
@@ -789,8 +805,9 @@ export default function Explore() {
           </p>
         </div>
       ) : (
+        <>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {displayList.map((dest, idx) => {
+          {displayList.slice(0, visibleCount).map((dest, idx) => {
             const id = dest.id || dest._id || idx;
             const img = dest.image || dest.images?.[0];
             const name = dest.name;
@@ -877,6 +894,17 @@ export default function Explore() {
             );
           })}
         </div>
+        {displayList.length > visibleCount && (
+          <div className="flex justify-center pt-2">
+            <button
+              onClick={() => setVisibleCount((prev) => prev + 30)}
+              className="px-6 py-3 rounded-full bg-white border border-[#E5E5E7] hover:border-[#0F2B24] text-xs font-bold text-[#0F2B24] shadow-sm transition-all"
+            >
+              Show More ({displayList.length - visibleCount} remaining)
+            </button>
+          </div>
+        )}
+        </>
       )}
 
       {/* Detail Modal */}
