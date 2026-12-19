@@ -153,3 +153,29 @@ export const aiChatSchema = Joi.object({
   message: Joi.string().trim().min(1).max(500).required(),
   context: Joi.object().unknown(true).optional(),
 });
+
+export const updateBannerSchema = Joi.object({
+  bannerImage: Joi.string()
+    .trim()
+    .uri({ scheme: ["https"] })
+    .max(2048)
+    .required()
+    .messages({
+      "string.uriCustomScheme": "Banner image must be a valid https:// URL",
+    }),
+});
+
+export const updateTripDaysSchema = Joi.object({
+  tripDays: Joi.array()
+    .items(
+      Joi.object({
+        date: Joi.date().optional(),
+        morning: Joi.array().max(20).optional(),
+        afternoon: Joi.array().max(20).optional(),
+        evening: Joi.array().max(20).optional(),
+      }).unknown(true)
+    )
+    .min(1)
+    .max(14)
+    .required(),
+});

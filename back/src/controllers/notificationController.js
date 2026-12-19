@@ -4,7 +4,7 @@ import { HTTP_STATUS } from "../constants.js";
 import * as notificationService from "../services/notificationService.js";
 
 export const getUserNotificationsController = asyncHandler(async (req, res) => {
-  const notifications = await notificationService.getUserNotifications(req.user._id);
+  const notifications = await notificationService.getUserNotifications(req.user._id, req.query);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, notifications, "User notifications retrieved"));
 });
 

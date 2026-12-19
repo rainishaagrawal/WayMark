@@ -11,9 +11,35 @@ import { HTTP_STATUS } from "../constants.js";
 import { assertTripAccess } from "../utils/access.js";
 import { escapeRegex } from "../utils/regexHelper.js";
 
-const unfurlUrlMetadata = async (targetUrl) => {
+const isSafePublicHttpsUrl = (rawUrl) => {
   try {
-    const res = await axios.get(`https://api.microlink.io?url=${encodeURIComponent(targetUrl)}`);
+    const parsed = new URL(String(rawUrl || "").trim());
+    if (parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === "localhost" ||
+      host.endsWith(".local") ||
+      host === "::1" ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^169\.254\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+const unfurlUrlMetadata = async (targetUrl) => {
+  if (!isSafePublicHttpsUrl(targetUrl)) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Memory link must be a valid public https:// URL");
+  }
+  try {
+    const res = await axios.get(`https://api.microlink.io?url=${encodeURIComponent(targetUrl)}`, { timeout: 5000 });
     const data = res.data?.data || {};
     return {
       title: data.title || "",

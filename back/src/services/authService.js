@@ -22,10 +22,17 @@ export const registerUser = async (userData) => {
   const accessToken = user.generateAccessToken();
   const refreshToken = user.generateRefreshToken();
 
+  const rawVerifyToken = crypto.randomBytes(32).toString("hex");
+  const verifyHash = crypto.createHash("sha256").update(rawVerifyToken).digest("hex");
+
   user.refreshToken = refreshToken;
+  user.emailVerification = {
+    hash: verifyHash,
+    expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000),
+  };
   await user.save({ validateBeforeSave: false });
 
-  sendVerificationEmail(user.email, accessToken).catch((err) => console.error("Email send error:", err));
+  sendVerificationEmail(user.email, rawVerifyToken).catch((err) => console.error("Email send error:", err));
 
   // Explicit welcome notification on account creation (point 22) - real event,
   // not a lazy-seeded fake one.
@@ -88,7 +95,23 @@ export const refreshAccessToken = async (incomingRefreshToken) => {
 };
 
 export const verifyEmail = async (token) => {
-  if (!token) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Verification token is required");
+  const rawToken = String(token || "").trim();
+  if (!rawToken) throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Verification token is required");
+
+  const hash = crypto.createHash("sha256").update(rawToken).digest("hex");
+  const user = await User.findOne({
+    "emailVerification.hash": hash,
+    "emailVerification.expiresAt": { $gt: new Date() },
+  }).select("+emailVerification.hash +emailVerification.expiresAt");
+
+  if (!user) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Invalid or expired verification token");
+  }
+
+  user.isEmailVerified = true;
+  user.emailVerification = undefined;
+  await user.save({ validateBeforeSave: false });
+
   return { message: "Email verified successfully" };
 };
 

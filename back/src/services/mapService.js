@@ -9,6 +9,15 @@ const axiosConfig = { headers: { "User-Agent": "WayMark-Backend/1.0 (contact@Way
 
 const mapCache = new Map();
 const MAP_CACHE_TTL = 7 * 24 * 60 * 60 * 1000; // 7 days (Map data rarely changes)
+const MAX_MAP_CACHE = 500;
+
+const setMapCache = (key, value) => {
+  if (mapCache.size >= MAX_MAP_CACHE && !mapCache.has(key)) {
+    const oldestKey = mapCache.keys().next().value;
+    if (oldestKey !== undefined) mapCache.delete(oldestKey);
+  }
+  mapCache.set(key, value);
+};
 
 const COUNTRY_ALIASES = {
   usa: ["united states", "us"],
@@ -70,7 +79,7 @@ export const getCoordinates = async (query) => {
       countryCode: place.country_code || "",
     }));
 
-    mapCache.set(cacheKey, { data: result, timestamp: Date.now() });
+    setMapCache(cacheKey, { data: result, timestamp: Date.now() });
     return result;
   } catch (error) {
     console.error("❌ Geocoding API Error:", error.message);
@@ -89,6 +98,7 @@ export const getNearbyPois = async ({ lat, lon, radius = 5000, category = "touri
     const response = await axios.get("https://nominatim.openstreetmap.org/reverse", {
       ...axiosConfig,
       params: { lat, lon, format: "json", addressdetails: 1 },
+      timeout: 8000,
     });
     const result = {
       center: { lat: parseFloat(lat), lon: parseFloat(lon) },
@@ -97,7 +107,7 @@ export const getNearbyPois = async ({ lat, lon, radius = 5000, category = "touri
       radius,
       category,
     };
-    mapCache.set(cacheKey, { data: result, timestamp: Date.now() });
+    setMapCache(cacheKey, { data: result, timestamp: Date.now() });
     return result;
   } catch (error) {
     console.error("❌ Nearby POI API Error:", error.message);
@@ -115,10 +125,10 @@ export const getRoute = async ({ startLat, startLon, endLat, endLon, mode = "dri
   try {
     const osrmMode = mode === "walking" ? "foot" : mode === "cycling" ? "bike" : "driving";
     const url = `${OSRM_URL}/${osrmMode}/${startLon},${startLat};${endLon},${endLat}`;
-    const response = await axios.get(url, { params: { overview: "full", geometries: "geojson" } });
+    const response = await axios.get(url, { params: { overview: "full", geometries: "geojson" }, timeout: 8000 });
     const route = response.data?.routes?.[0] || {};
     const result = { distanceMeters: route.distance, durationSeconds: route.duration, geometry: route.geometry };
-    mapCache.set(cacheKey, { data: result, timestamp: Date.now() });
+    setMapCache(cacheKey, { data: result, timestamp: Date.now() });
     return result;
   } catch (error) {
     console.error("❌ OSRM Routing Error:", error.message);

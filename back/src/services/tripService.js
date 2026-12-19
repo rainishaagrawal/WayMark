@@ -111,9 +111,12 @@ export const deleteTrip = async (tripId, userId) => {
 };
 
 export const updateTripBanner = async (tripId, userId, bannerImage) => {
+  if (!String(bannerImage || "").trim().startsWith("https://")) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "Banner image must be a valid https:// URL");
+  }
   const trip = await Trip.findOneAndUpdate(
     { _id: tripId, user: userId },
-    { $set: { bannerImage, isCustomBanner: true } },
+    { $set: { bannerImage: bannerImage.trim(), isCustomBanner: true } },
     { new: true }
   );
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
@@ -131,27 +134,28 @@ export const updateTripNotes = async (tripId, userId, notes) => {
 };
 
 export const updateTripDays = async (tripId, userId, daysData) => {
+  if (!Array.isArray(daysData) || daysData.length === 0 || daysData.length > 14) {
+    throw new ApiError(HTTP_STATUS.BAD_REQUEST, "tripDays must contain between 1 and 14 days");
+  }
+
   const trip = await Trip.findOne({ _id: tripId, user: userId });
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
 
-  // Delete existing TripDays for this trip to replace with new data
-  await TripDay.deleteMany({ trip: tripId });
+  const dayPayloads = daysData.map((day, i) => ({
+    trip: tripId,
+    dayNumber: i + 1,
+    date: day.date || new Date(new Date(trip.startDate).getTime() + i * 24 * 60 * 60 * 1000),
+    morning: Array.isArray(day.morning) ? day.morning : [],
+    afternoon: Array.isArray(day.afternoon) ? day.afternoon : [],
+    evening: Array.isArray(day.evening) ? day.evening : [],
+  }));
 
-  const tripDays = [];
-  for (let i = 0; i < daysData.length; i++) {
-    const day = daysData[i];
-    const newDay = await TripDay.create({
-      trip: tripId,
-      dayNumber: i + 1,
-      date: day.date || new Date(new Date(trip.startDate).getTime() + i * 24 * 60 * 60 * 1000),
-      morning: day.morning || [],
-      afternoon: day.afternoon || [],
-      evening: day.evening || [],
-    });
-    tripDays.push(newDay._id);
-  }
+  const insertedDays = await TripDay.insertMany(dayPayloads);
+  const insertedIds = insertedDays.map((d) => d._id);
 
-  trip.tripDays = tripDays;
+  await TripDay.deleteMany({ trip: tripId, _id: { $nin: insertedIds } });
+
+  trip.tripDays = insertedIds;
   trip.cacheable = false;
   await trip.save();
 

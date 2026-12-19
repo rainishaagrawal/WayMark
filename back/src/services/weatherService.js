@@ -5,7 +5,16 @@ import { HTTP_STATUS } from "../constants.js";
 const OPEN_METEO_BASE_URL = "https://api.open-meteo.com/v1/forecast";
 
 const weatherCache = new Map();
-const WEATHER_CACHE_TTL = 30 * 60 * 1000; // 30 minutes cache for weather to avoid spamming the Open-Meteo API
+const WEATHER_CACHE_TTL = 30 * 60 * 1000;
+const MAX_WEATHER_CACHE = 500;
+
+const setWeatherCache = (key, value) => {
+  if (weatherCache.size >= MAX_WEATHER_CACHE && !weatherCache.has(key)) {
+    const oldestKey = weatherCache.keys().next().value;
+    if (oldestKey !== undefined) weatherCache.delete(oldestKey);
+  }
+  weatherCache.set(key, value);
+};
 
 const hasCoord = (v) => v !== undefined && v !== null && v !== "" && !Number.isNaN(Number(v));
 
@@ -21,6 +30,7 @@ export const getCurrentWeather = async ({ lat, lon }) => {
   try {
     const response = await axios.get(OPEN_METEO_BASE_URL, {
       params: { latitude: lat, longitude: lon, current_weather: true, hourly: "relativehumidity_2m,rain,windspeed_10m" },
+      timeout: 8000,
     });
     const data = response.data;
     const result = {
@@ -32,7 +42,7 @@ export const getCurrentWeather = async ({ lat, lon }) => {
       rain: data.hourly?.rain?.[0] || 0,
       time: data.current_weather?.time,
     };
-    weatherCache.set(cacheKey, { data: result, timestamp: Date.now() });
+    setWeatherCache(cacheKey, { data: result, timestamp: Date.now() });
     return result;
   } catch (error) {
     console.error("❌ Weather API Error:", error.message);
@@ -58,6 +68,7 @@ export const getWeatherForecast = async ({ lat, lon, days = 7 }) => {
         timezone: "auto",
         forecast_days: days,
       },
+      timeout: 8000,
     });
     const daily = response.data?.daily || {};
     const forecast = (daily.time || []).map((date, index) => ({
@@ -71,7 +82,7 @@ export const getWeatherForecast = async ({ lat, lon, days = 7 }) => {
       humidity: daily.relative_humidity_2m_mean?.[index] !== undefined ? Math.round(daily.relative_humidity_2m_mean[index]) : undefined,
     }));
     const result = { forecast };
-    weatherCache.set(cacheKey, { data: result, timestamp: Date.now() });
+    setWeatherCache(cacheKey, { data: result, timestamp: Date.now() });
     return result;
   } catch (error) {
     console.error("❌ Weather Forecast API Error:", error.message);

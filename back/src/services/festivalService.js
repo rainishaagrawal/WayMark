@@ -172,6 +172,12 @@ const CURATED_FESTIVALS = [
   { name: "Halloween", destinationName: "Global", description: "Global spooky celebrations featuring costumes, trick-or-treating, and haunted houses.", start: "2026-10-31", end: "2026-10-31", category: "CULTURAL" }
 ];
 
+const shiftToCurrentYear = (isoDateStr) => {
+  const [, month, day] = String(isoDateStr).split("-");
+  const currentYear = new Date().getFullYear();
+  return new Date(`${currentYear}-${month}-${day}`);
+};
+
 const seedFestivalsIfEmpty = async () => {
   const count = await Festival.countDocuments();
   if (count > 0) return;
@@ -180,8 +186,11 @@ const seedFestivalsIfEmpty = async () => {
     const fest = CURATED_FESTIVALS[i];
     try {
       const destination = await findOrCreateDestinationByName(fest.destinationName);
-      const startDate = new Date(fest.start);
-      const endDate = new Date(fest.end);
+      const startDate = shiftToCurrentYear(fest.start);
+      let endDate = shiftToCurrentYear(fest.end);
+      if (endDate < startDate) {
+        endDate.setFullYear(endDate.getFullYear() + 1);
+      }
       
       const imageUrl = getDestinationImage(fest.destinationName);
 
