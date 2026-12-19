@@ -2,8 +2,73 @@ import React, { useEffect, useState, useRef } from 'react';
 import { Calendar, MapPin, CheckCircle2, Clock, Sparkles, Loader2, Camera, DollarSign, PackageCheck, BookOpen, Edit2, Plus, Trash2, Save, X } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useTrips } from '../context/TripContext';
+import { useCurrency, ALL_CURRENCIES } from '../context/CurrencyContext';
 import toast from 'react-hot-toast';
 import api from '../utils/axios';
+
+const CURRENCY_CODES_REGEX = new RegExp(
+  `\\b(${ALL_CURRENCIES.map((c) => c.code).join('|')})\\b`,
+  'i'
+);
+
+const SYMBOL_TO_CURRENCY = [
+  ['NZ$', 'NZD'],
+  ['NT$', 'TWD'],
+  ['HK$', 'HKD'],
+  ['GH₵', 'GHS'],
+  ['KSh', 'KES'],
+  ['A$', 'AUD'],
+  ['C$', 'CAD'],
+  ['S$', 'SGD'],
+  ['R$', 'BRL'],
+  ['د.إ', 'AED'],
+  ['₹', 'INR'],
+  ['€', 'EUR'],
+  ['£', 'GBP'],
+  ['¥', 'JPY'],
+  ['₩', 'KRW'],
+  ['฿', 'THB'],
+  ['₱', 'PHP'],
+  ['৳', 'BDT'],
+  ['₺', 'TRY'],
+  ['₽', 'RUB'],
+  ['₴', 'UAH'],
+  ['₫', 'VND'],
+  ['₪', 'ILS'],
+  ['$', 'USD'],
+];
+
+const detectSourceCurrency = (text, fallbackCurrency) => {
+  const str = String(text || '');
+  const codeMatch = str.match(CURRENCY_CODES_REGEX);
+  if (codeMatch) return codeMatch[1].toUpperCase();
+  if (/\bRs\.?\s*\d/i.test(str)) return 'INR';
+  for (const [sym, code] of SYMBOL_TO_CURRENCY) {
+    if (str.includes(sym)) return code;
+  }
+  return (fallbackCurrency || 'USD').toUpperCase();
+};
+
+const formatApproxCost = (costStr, fallbackCurrency, formatAmount) => {
+  if (!costStr) return '';
+  const str = String(costStr);
+  if (!/\d/.test(str)) return str;
+
+  const fromCurrency = detectSourceCurrency(str, fallbackCurrency);
+  const codeGroup = ALL_CURRENCIES.map((c) => c.code).join('|');
+  const symGroup = '(?:NZ\\$|NT\\$|HK\\$|GH₵|KSh|A\\$|C\\$|S\\$|R\\$|د\\.إ|Rs\\.?|[$€£₹¥₩฿₱৳₺₽₴₫₪])';
+  const tokenRegex = new RegExp(
+    `(?:(?:${codeGroup})\\s*|${symGroup}\\s*)?(\\d[\\d,]*(?:\\.\\d+)?)(\\s*[kK]\\b)?(?:\\s*(?:${codeGroup}))?`,
+    'g'
+  );
+
+  return str.replace(tokenRegex, (_, numStr, kSuffix) => {
+    let val = parseFloat(numStr.replace(/,/g, ''));
+    if (Number.isNaN(val)) return numStr;
+    if (kSuffix) val *= 1000;
+    return formatAmount(val, { fromCurrency, decimals: 0 });
+  });
+};
 
 const formatDateRange = (start, end) => {
   if (!start || !end) return '';
@@ -18,6 +83,7 @@ export default function TripDetails() {
   const navigate = useNavigate();
   const { id } = useParams();
   const { getTripById, activeTrip, completeTrip, updateTripBanner, updateTripDays } = useTrips();
+  const { formatAmount } = useCurrency();
   const [loading, setLoading] = useState(true);
   const [completing, setCompleting] = useState(false);
   const fileInputRef = useRef(null);
@@ -186,7 +252,9 @@ export default function TripDetails() {
             {trip.aiMeta.transportOptions.map((opt, i) => (
               <div key={i} className="bg-white border border-[#E5E5E7] p-4 rounded-2xl shadow-sm flex flex-col items-center text-center hover:border-[#D4AF37]/30 transition-all">
                 <span className="text-[#1A1A1A] font-bold text-sm mb-1">{opt.mode}</span>
-                <span className="text-[#D4AF37] font-extrabold text-sm mb-1">{opt.approxCost}</span>
+                <span className="text-[#D4AF37] font-extrabold text-sm mb-1">
+                  {formatApproxCost(opt.approxCost, trip.budget?.currency, formatAmount)}
+                </span>
                 <span className="text-[#8B8B8B] text-[10px] font-semibold uppercase tracking-wider">{opt.duration}</span>
               </div>
             ))}
