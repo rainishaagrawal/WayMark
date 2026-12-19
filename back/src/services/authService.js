@@ -1,6 +1,6 @@
 import User from "../models/User.js";
 import { ApiError } from "../utils/ApiError.js";
-import { HTTP_STATUS } from "../constants.js";
+import { HTTP_STATUS, USER_ROLES } from "../constants.js";
 import { verifyRefreshToken, verifyAccessToken } from "../utils/jwtHelper.js";
 import { sendVerificationEmail, sendPasswordResetEmail } from "../utils/emailHelper.js";
 import { createNotification } from "./notificationService.js";
@@ -13,7 +13,10 @@ export const registerUser = async (userData) => {
     throw new ApiError(HTTP_STATUS.CONFLICT, "User with this email already exists");
   }
 
-  const user = await User.create(userData);
+  const user = await User.create({
+    ...userData,
+    role: USER_ROLES.USER,
+  });
 
   const accessToken = user.generateAccessToken();
   const refreshToken = user.generateRefreshToken();
@@ -43,6 +46,10 @@ export const loginUser = async ({ email, password }) => {
 
   const isPasswordValid = await user.isPasswordCorrect(password);
   if (!isPasswordValid) throw new ApiError(HTTP_STATUS.UNAUTHORIZED, "Invalid email or password");
+
+  if (!user.isActive) {
+    throw new ApiError(HTTP_STATUS.FORBIDDEN, "Account has been deactivated or suspended");
+  }
 
   const accessToken = user.generateAccessToken();
   const refreshToken = user.generateRefreshToken();

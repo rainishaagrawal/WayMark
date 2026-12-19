@@ -148,20 +148,30 @@ const removeBackgroundBuffer = async (imageBuffer, destinationName) => {
   // 1. External bg-remove-api if configured (e.g., Hugging Face Space / Docker)
   const bgApiBase = process.env.BG_REMOVE_API_URL?.replace(/\/$/, "");
   if (bgApiBase) {
-    try {
-      const formData = new FormData();
-      formData.append("image", new Blob([imageBuffer], { type: "image/png" }), "sticker.png");
-      const res = await fetch(`${bgApiBase}/remove-background`, {
-        method: "POST",
-        body: formData,
-        signal: AbortSignal.timeout(60000),
-      });
-      if (res.ok) {
-        return Buffer.from(await res.arrayBuffer());
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const formData = new FormData();
+        formData.append("image", new Blob([imageBuffer], { type: "image/png" }), "sticker.png");
+        const res = await fetch(`${bgApiBase}/remove-background`, {
+          method: "POST",
+          body: formData,
+          signal: AbortSignal.timeout(75000),
+        });
+        if (res.ok) {
+          return Buffer.from(await res.arrayBuffer());
+        }
+        console.warn(`BG_REMOVE_API_URL returned ${res.status} for ${destinationName} (attempt ${attempt})`);
+        if (attempt === 1 && (res.status === 502 || res.status === 503 || res.status === 504)) {
+          await new Promise((r) => setTimeout(r, 5000));
+          continue;
+        }
+        break;
+      } catch (err) {
+        console.warn(`BG_REMOVE_API_URL attempt ${attempt} failed:`, err.message);
+        if (attempt === 1) {
+          await new Promise((r) => setTimeout(r, 5000));
+        }
       }
-      console.warn(`BG_REMOVE_API_URL returned ${res.status} for ${destinationName}`);
-    } catch (err) {
-      console.warn("BG_REMOVE_API_URL failed:", err.message);
     }
   }
 

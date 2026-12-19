@@ -1,5 +1,22 @@
 import "dotenv/config";
 import axios from "axios";
+import AiLog from "../models/AiLog.js";
+
+export const AI_MODELS = Object.freeze({
+  groq: "openai/gpt-oss-20b",
+  gemini: "gemini-flash-lite-latest",
+});
+
+const recordAiLog = ({ provider, model, action = "AI Prompt", status, latencyMs, errorMessage = "" }) => {
+  AiLog.create({
+    provider,
+    model,
+    action,
+    status,
+    latencyMs,
+    errorMessage: String(errorMessage || "").slice(0, 300),
+  }).catch(() => {});
+};
 
 const getGeminiKey = () => process.env.GEMINI_API_KEY || "MOCK_GEMINI_KEY";
 const getGroqKey = () => process.env.GROQ_API_KEY || "MOCK_GROQ_KEY";
@@ -20,7 +37,7 @@ export const callGeminiAPI = async (prompt, systemInstruction = "", imageData = 
     }
     parts.push({ text: prompt });
 
-    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent?key=${getGeminiKey()}`;
+    const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${AI_MODELS.gemini}:generateContent?key=${getGeminiKey()}`;
     const response = await axios.post(
       geminiUrl,
       {
@@ -69,7 +86,7 @@ export const callGroqAPI = async (prompt, systemInstruction = "") => {
     const response = await axios.post(
       GROQ_URL,
       {
-        model: "openai/gpt-oss-20b",
+        model: AI_MODELS.groq,
         messages: [
           ...(systemInstruction ? [{ role: "system", content: systemInstruction }] : []),
           { role: "user", content: prompt },
@@ -115,9 +132,13 @@ export const callGroqAPI = async (prompt, systemInstruction = "") => {
 export const executeAiPrompt = async (prompt, systemInstruction = "", mockFallback = {}, imageData = null) => {
   // If an image is provided (e.g. Landmark Scanner), route directly to Gemini Vision
   if (imageData) {
+    const start = Date.now();
     try {
-      return await callGeminiAPI(prompt, systemInstruction, imageData);
+      const res = await callGeminiAPI(prompt, systemInstruction, imageData);
+      recordAiLog({ provider: "GEMINI", model: AI_MODELS.gemini, action: "Landmark / Vision", status: "SUCCESS", latencyMs: Date.now() - start });
+      return res;
     } catch (geminiError) {
+      recordAiLog({ provider: "GEMINI", model: AI_MODELS.gemini, action: "Landmark / Vision", status: "FAILED", latencyMs: Date.now() - start, errorMessage: geminiError.message });
       console.error("Gemini Vision failed:", geminiError.message);
       return mockFallback;
     }
@@ -125,17 +146,23 @@ export const executeAiPrompt = async (prompt, systemInstruction = "", mockFallba
 
   // For text prompts (Trip Generation, Chat, Journal, etc.), prioritize Groq for ultra-fast (2-3s) generation
   console.log("   ⚡ Sending prompt to Groq API (Primary LLM)...");
+  const groqStart = Date.now();
   try {
     const groqRes = await callGroqAPI(prompt, systemInstruction);
     console.log("   ⚡ Groq returned successfully!");
+    recordAiLog({ provider: "GROQ", model: AI_MODELS.groq, action: "Text / Itinerary AI", status: "SUCCESS", latencyMs: Date.now() - groqStart });
     return groqRes;
   } catch (groqError) {
+    recordAiLog({ provider: "GROQ", model: AI_MODELS.groq, action: "Text / Itinerary AI", status: "FAILED", latencyMs: Date.now() - groqStart, errorMessage: groqError.message });
     console.warn("   ⚠️ Groq API failed (" + groqError.message + "). Switching to Gemini (Backup LLM)...");
+    const geminiStart = Date.now();
     try {
       const geminiRes = await callGeminiAPI(prompt, systemInstruction, null);
       console.log("   ✨ Gemini returned successfully!");
+      recordAiLog({ provider: "GEMINI", model: AI_MODELS.gemini, action: "Backup LLM", status: "SUCCESS", latencyMs: Date.now() - geminiStart });
       return geminiRes;
     } catch (geminiError) {
+      recordAiLog({ provider: "GEMINI", model: AI_MODELS.gemini, action: "Backup LLM", status: "FAILED", latencyMs: Date.now() - geminiStart, errorMessage: geminiError.message });
       console.error("   💥 Both Groq and Gemini failed (" + geminiError.message + ").");
       return mockFallback;
     }

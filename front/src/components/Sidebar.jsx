@@ -22,7 +22,10 @@ import {
   Dna,
   LogOut,
   DollarSign,
-  X
+  X,
+  Sticker,
+  Cpu,
+  History
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTrips } from '../context/TripContext';
@@ -33,6 +36,20 @@ export default function Sidebar({ isOpen, setIsOpen }) {
   const location = useLocation();
 
   const navSections = [
+    ...(user?.role === 'ADMIN'
+      ? [
+          {
+            title: 'ADMINISTRATION',
+            items: [
+              { name: 'Admin Overview', path: '/admin?tab=overview', icon: ShieldAlert, badge: 'Admin' },
+              { name: 'Users & Access', path: '/admin?tab=users', icon: Users },
+              { name: 'Platform Trips', path: '/admin?tab=trips', icon: MapPin },
+              { name: 'Stickers Catalog', path: '/admin?tab=stickers', icon: Sticker },
+              { name: 'AI & Audit Logs', path: '/admin?tab=logs', icon: Cpu },
+            ],
+          },
+        ]
+      : []),
     {
       title: 'CORE PLATFORM',
       items: [
@@ -75,7 +92,6 @@ export default function Sidebar({ isOpen, setIsOpen }) {
         { name: 'Notifications', path: '/notifications', icon: Bell, badge: unreadCount > 0 ? String(unreadCount) : null },
         { name: 'Profile & Passport', path: '/profile', icon: User },
         { name: 'Settings', path: '/settings', icon: Settings },
-        { name: 'Admin Console', path: '/admin', icon: ShieldAlert, adminOnly: true },
       ],
     },
   ];
@@ -112,14 +128,17 @@ export default function Sidebar({ isOpen, setIsOpen }) {
               <div className="space-y-1">
                 {filteredItems.map((item) => {
                   const Icon = item.icon;
-                  const isActive = location.pathname === item.path;
+                  const currentFull = `${location.pathname}${location.search}`;
+                  const isActive = item.path.includes('?')
+                    ? currentFull === item.path || (item.path === '/admin?tab=overview' && location.pathname === '/admin' && !location.search)
+                    : location.pathname === item.path;
 
                   return (
                     <NavLink
                       key={item.path}
                       to={item.path}
                       onClick={() => setIsOpen && setIsOpen(false)}
-                      className={({ isActive }) =>
+                      className={() =>
                         `flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 ${
                         isActive
                             ? 'bg-[#F5F8F6] text-[#1A3626] font-bold'
@@ -134,7 +153,7 @@ export default function Sidebar({ isOpen, setIsOpen }) {
                       {item.badge && (
                         <span
                           className={`px-2 py-0.5 text-[10px] font-bold rounded-full ${
-                            item.badge === 'AI' || item.badge === 'Vision'
+                            item.badge === 'AI' || item.badge === 'Vision' || item.badge === 'Admin'
                               ? 'bg-[#FFF6E1] text-[#C9A227]'
                               : item.badge === 'Live'
                               ? 'bg-[#EAF5EA] text-[#355E4B]'

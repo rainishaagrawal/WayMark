@@ -18,7 +18,6 @@ export const registerSchema = Joi.object({
     "string.empty": "Password is required",
     "string.min": "Password must be at least 6 characters long",
   }),
-  role: Joi.string().valid(...Object.values(USER_ROLES)).optional(),
   preferredLanguage: Joi.string().optional(),
   preferredCurrency: Joi.string().trim().uppercase().min(3).max(5).optional(),
   budgetPreference: Joi.string().valid("BUDGET", "MODERATE", "LUXURY", "ULTRA_LUXURY").optional(),
@@ -85,4 +84,12 @@ export const createTripSchema = Joi.object({
   budgetAmount: Joi.number().min(0).optional(),
   notes: Joi.string().allow("").optional(),
   bannerImage: Joi.string().uri().allow("").optional(),
+});
+
+export const adminUpdateStatusSchema = Joi.object({
+  isActive: Joi.boolean().required(),
+});
+
+export const adminUpdateRoleSchema = Joi.object({
+  role: Joi.string().valid(USER_ROLES.USER, USER_ROLES.ADMIN).required(),
 });

@@ -28,8 +28,8 @@ export default function Login() {
     }
     setLoading(true);
     try {
-      await login(email, password);
-      navigate('/dashboard');
+      const loggedInUser = await login(email, password);
+      navigate(loggedInUser?.role === 'ADMIN' ? '/admin' : '/dashboard');
     } catch (err) {
       toast.error(err.message || 'Login failed. Please check your credentials.');
     } finally {
