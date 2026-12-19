@@ -24,7 +24,7 @@ cp back/.env.example back/.env
 cp front/.env.example front/.env
 ```
 
-See `back/.env.example` and `front/.env.example` for every variable read by the application.
+See [back/.env.example](back/.env.example) and [front/.env.example](front/.env.example) for every variable read by the application. Missing required backend variables fail fast at startup (`src/config/envCheck.js`).
 
 ### 2. Install & Run Backend
 
@@ -44,26 +44,28 @@ npm run dev
 
 ### 4. Seed Admin Account (Optional)
 
-Admin accounts cannot be created via public registration. Seed an admin account using:
+Public registration always creates `USER` accounts. To seed or promote an `ADMIN` account:
 
 ```bash
 cd back
 node src/scripts/seedAdmin.js --email "admin@example.com" --password "StrongPassword" --name "WayMark Admin"
 ```
 
-## Running Tests
+## Testing & Linting
 
-Backend tests use Jest, Supertest, and `mongodb-memory-server` (never touches a live database):
+Backend tests use Jest, Supertest, and `mongodb-memory-server` (isolated in-memory DB, never touches live Atlas data):
 
 ```bash
 cd back
 npm test
+npm run lint
 ```
 
-## Hardening Roadmap
+## Security Controls & Hardening Summary
 
-1. **Phase 0 (Safety Net):** Test runner, `.env.example`, `README.md`, and baseline auth tests.
-2. **Phase 1 (P0 Security):** Lock down Google OAuth placeholder, IDOR ownership checks (`assertTripAccess`), hashed password-reset tokens, and AI trip cache isolation.
-3. **Phase 2 (P1 Stability):** Proxy trust, route rate limits, escaped regex search, async sticker backgrounding, frontend token refresh, integer minor-unit expenses, expiring crypto group invites, account deletion checks, AI schema validation, and Helmet CSP.
-4. **Phase 3 (Honest Features):** Remove silent mock fallbacks and add startup env checks.
-5. **Phase 4 (Polish):** Naming consistency, pagination caps, cascade deletes, ESLint/Prettier, and dependency audit.
+- **Auth & RBAC:** Registration strips/ignores `role` and always forces `USER`. `verifyJWT` and `authorizeRoles("ADMIN")` protect `/api/v1/admin/*`; suspended accounts (`isActive: false`) are blocked at login and refresh.
+- **Password Reset & Email Verification:** Single-use `crypto.randomBytes(32)` tokens stored as SHA-256 hashes with expiry (`15m` reset, `24h` verify); password reset clears active refresh tokens and returns identical responses regardless of email existence.
+- **Object-Level Access Control (`assertTripAccess`):** Shared access helper enforces ownership or `ACCEPTED` group membership on trip, expense, split, group, packing, journal, and memory routes (`404` returned to outsiders).
+- **AI Cache & Prompt Hardening:** Only unedited AI trips (`isAiGenerated: true`, `cacheable: true`) with matching preferences/currency are cached; private `notes` and foreign `aiMeta` are never copied; prompts isolate user input via `JSON.stringify` and validate AI JSON outputs with Joi.
+- **Abuse & Input Protection:** Express `trust proxy` enabled for Render, per-route auth/AI/weather/map/join rate limiters, Helmet CSP + Vercel security headers, `escapeRegex` against ReDoS, integer minor-unit (`amountMinor`) expense math, SSRF/HTTPS validation on links & banners, and JPEG/PNG/WebP (<= 5 MB) upload limits.
+- **Dependency Audit Note:** Non-breaking fixes applied via `npm audit fix`; remaining advisories in `back/` (`mongoose`, `nodemailer`, `node-cron`, `jest`) require major-version upgrades (`--force`) and should be evaluated separately before upgrading.
