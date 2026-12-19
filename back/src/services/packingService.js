@@ -2,8 +2,10 @@ import PackingChecklist from "../models/PackingChecklist.js";
 import Trip from "../models/Trip.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
+import { assertTripAccess } from "../utils/access.js";
 
 export const getTripChecklist = async (tripId, userId) => {
+  await assertTripAccess(tripId, userId);
   let checklist = await PackingChecklist.findOne({ trip: tripId, user: userId });
   if (!checklist) return null; // Let controller/frontend decide to show "create checklist" CTA
   return checklist;
@@ -34,6 +36,8 @@ export const listUserChecklists = async (userId) => {
 };
 
 export const addChecklistItem = async (tripId, userId, { item, category }) => {
+  await assertTripAccess(tripId, userId);
+
   let checklist = await PackingChecklist.findOne({ trip: tripId, user: userId });
   if (!checklist) {
     checklist = await PackingChecklist.create({ trip: tripId, user: userId, items: [] });
@@ -43,8 +47,8 @@ export const addChecklistItem = async (tripId, userId, { item, category }) => {
   return checklist;
 };
 
-export const toggleChecklistItem = async (checklistId, itemId) => {
-  const checklist = await PackingChecklist.findById(checklistId);
+export const toggleChecklistItem = async (checklistId, itemId, userId) => {
+  const checklist = await PackingChecklist.findOne({ _id: checklistId, user: userId });
   if (!checklist) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Packing checklist not found");
   const item = checklist.items.id(itemId);
   if (!item) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Checklist item not found");
@@ -53,8 +57,8 @@ export const toggleChecklistItem = async (checklistId, itemId) => {
   return checklist;
 };
 
-export const removeChecklistItem = async (checklistId, itemId) => {
-  const checklist = await PackingChecklist.findById(checklistId);
+export const removeChecklistItem = async (checklistId, itemId, userId) => {
+  const checklist = await PackingChecklist.findOne({ _id: checklistId, user: userId });
   if (!checklist) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Packing checklist not found");
   checklist.items.id(itemId)?.deleteOne();
   await checklist.save();

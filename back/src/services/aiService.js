@@ -13,6 +13,7 @@ import PackingChecklist from "../models/PackingChecklist.js";
 import User from "../models/User.js";
 import { createNotification } from "./notificationService.js";
 import { ApiError } from "../utils/ApiError.js";
+import { assertTripAccess } from "../utils/access.js";
 
 /**
  * AI Trip Planner Service.
@@ -383,8 +384,9 @@ export const createManualTrip = async (userId, tripData) => {
  * AI Travel Journal Generator.
  */
 export const generateTravelJournal = async (userId, { tripId }) => {
+  await assertTripAccess(tripId, userId);
   const trip = await Trip.findById(tripId).populate("tripDays");
-  if (!trip) throw new Error("Trip not found");
+  if (!trip) throw new ApiError(404, "Trip not found");
 
   const prompt = buildJournalPrompt({ tripTitle: trip.title, notes: trip.notes, days: trip.tripDays });
 

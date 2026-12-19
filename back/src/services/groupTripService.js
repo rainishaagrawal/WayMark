@@ -51,11 +51,24 @@ export const joinGroupTripByCode = async (userId, inviteCode) => {
   return { groupTrip, member };
 };
 
-export const getGroupTripById = async (groupTripId) => {
-  const groupTrip = await GroupTrip.findById(groupTripId).populate("trip").populate("owner", "-password");
+export const getGroupTripById = async (groupTripId, userId) => {
+  const groupTrip = await GroupTrip.findById(groupTripId).populate("trip").populate("owner", "-password -refreshToken");
   if (!groupTrip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Group trip not found");
 
-  const members = await GroupMember.find({ groupTrip: groupTripId }).populate("user", "-password");
+  const isOwner = groupTrip.owner?._id ? groupTrip.owner._id.equals(userId) : groupTrip.owner.equals(userId);
+  const isMember =
+    isOwner ||
+    (await GroupMember.exists({
+      groupTrip: groupTrip._id,
+      user: userId,
+      status: "ACCEPTED",
+    }));
+
+  if (!isMember) {
+    throw new ApiError(HTTP_STATUS.NOT_FOUND, "Group trip not found");
+  }
+
+  const members = await GroupMember.find({ groupTrip: groupTripId }).populate("user", "name avatar");
   return { groupTrip, members };
 };
 

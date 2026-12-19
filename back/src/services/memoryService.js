@@ -8,6 +8,7 @@ import { buildTravelDnaPrompt } from "../utils/aiPromptHelper.js";
 import { uploadFileToCloud } from "./uploadService.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
+import { assertTripAccess } from "../utils/access.js";
 
 const unfurlUrlMetadata = async (targetUrl) => {
   try {
@@ -26,6 +27,17 @@ const unfurlUrlMetadata = async (targetUrl) => {
 
 export const createTravelMemory = async (userId, memoryData) => {
   const { type, url, mediaUrl, summary, userThoughts, tags, collectionRef, destinationRef, tripRef, locationName } = memoryData;
+
+  if (collectionRef) {
+    const ownedCollection = await MemoryCollection.findOne({ _id: collectionRef, user: userId }).select("_id");
+    if (!ownedCollection) {
+      throw new ApiError(HTTP_STATUS.NOT_FOUND, "Memory collection not found");
+    }
+  }
+
+  if (tripRef) {
+    await assertTripAccess(tripRef, userId);
+  }
 
   let metadata = memoryData.metadata || {};
   if (url && Object.keys(metadata).length === 0) {
@@ -48,7 +60,7 @@ export const createTravelMemory = async (userId, memoryData) => {
   });
 
   if (collectionRef) {
-    await MemoryCollection.findByIdAndUpdate(collectionRef, { $addToSet: { memories: memory._id } });
+    await MemoryCollection.findOneAndUpdate({ _id: collectionRef, user: userId }, { $addToSet: { memories: memory._id } });
   }
 
   return memory;
@@ -59,6 +71,10 @@ export const createTravelMemory = async (userId, memoryData) => {
  * pushed to Cloudinary, so the user doesn't have to paste a link every time.
  */
 export const createMemoryFromUpload = async (userId, file, { summary, userThoughts, tags, tripRef, locationName }) => {
+  if (tripRef) {
+    await assertTripAccess(tripRef, userId);
+  }
+
   const uploaded = await uploadFileToCloud(userId, file);
 
   return TravelMemory.create({
@@ -114,7 +130,14 @@ export const updateMemory = async (memoryId, userId, updateData) => {
 };
 
 export const createMemoryCollection = async (userId, collectionData) => {
-  return await MemoryCollection.create({ user: userId, ...collectionData });
+  const { title, description, coverImage, isPublic } = collectionData || {};
+  return await MemoryCollection.create({
+    user: userId,
+    title,
+    description: description || "",
+    coverImage: coverImage || "",
+    isPublic: Boolean(isPublic),
+  });
 };
 
 export const generateUserTravelDna = async (userId) => {

@@ -16,7 +16,7 @@ export const joinGroupTripController = asyncHandler(async (req, res) => {
 });
 
 export const getGroupTripByIdController = asyncHandler(async (req, res) => {
-  const result = await groupTripService.getGroupTripById(req.params.id);
+  const result = await groupTripService.getGroupTripById(req.params.id, req.user._id);
   return res.status(HTTP_STATUS.OK).json(new ApiResponse(HTTP_STATUS.OK, result, "Group trip details retrieved"));
 });
 

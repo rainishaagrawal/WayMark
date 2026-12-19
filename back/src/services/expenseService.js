@@ -8,26 +8,12 @@ import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
 import { getUsdExchangeRates, convertCurrency } from "../utils/currencyHelper.js";
 import { clearUserAnalyticsCache } from "./analyticsService.js";
+import { assertTripAccess } from "../utils/access.js";
 
 export const addExpense = async (userId, expenseData) => {
   const { tripId, amount, category, description, currency, date, paidBy } = expenseData;
 
-  const trip = await Trip.findById(tripId);
-  if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
-
-  // Check permission: user is trip owner OR group member
-  let isAuthorized = trip.user.toString() === userId.toString();
-  if (!isAuthorized) {
-    const groupTrip = await GroupTrip.findOne({ trip: tripId });
-    if (groupTrip) {
-      const membership = await GroupMember.findOne({ groupTrip: groupTrip._id, user: userId, status: "ACCEPTED" });
-      if (membership) isAuthorized = true;
-    }
-  }
-
-  if (!isAuthorized) {
-    throw new ApiError(HTTP_STATUS.FORBIDDEN, "You are not authorized to add expenses to this trip");
-  }
+  await assertTripAccess(tripId, userId);
 
   // Payer can be specified (e.g. logging an expense paid by another member), defaulting to current user
   const payerId = paidBy || userId;
@@ -76,9 +62,11 @@ export const deleteExpense = async (expenseId, userId) => {
   return { message: "Expense deleted successfully" };
 };
 
-export const splitExpense = async (expenseId, splits = []) => {
+export const splitExpense = async (expenseId, splits = [], userId) => {
   const expense = await Expense.findById(expenseId);
   if (!expense) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Expense not found");
+
+  await assertTripAccess(expense.trip, userId);
 
   const splitRecords = [];
   for (const item of splits) {
@@ -93,19 +81,22 @@ export const splitExpense = async (expenseId, splits = []) => {
   return splitRecords;
 };
 
-export const settleExpenseSplit = async (splitId) => {
-  const split = await ExpenseSplit.findByIdAndUpdate(
-    splitId,
-    { $set: { isSettled: true, settledAt: new Date() } },
-    { new: true }
-  );
-  if (!split) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Expense split record not found");
-  return split;
+export const settleExpenseSplit = async (splitId, userId) => {
+  const existing = await ExpenseSplit.findById(splitId).populate("expense", "trip");
+  if (!existing || !existing.expense) {
+    throw new ApiError(HTTP_STATUS.NOT_FOUND, "Expense split record not found");
+  }
+
+  await assertTripAccess(existing.expense.trip, userId);
+
+  existing.isSettled = true;
+  existing.settledAt = new Date();
+  await existing.save();
+  return existing;
 };
 
-export const getTripExpenses = async (tripId, targetCurrency = "USD") => {
-  const trip = await Trip.findById(tripId);
-  if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
+export const getTripExpenses = async (tripId, targetCurrency = "USD", userId) => {
+  const trip = await assertTripAccess(tripId, userId);
 
   const displayCurrency = String(targetCurrency || "USD").toUpperCase();
   const rawExpenses = await Expense.find({ trip: tripId }).populate("paidBy", "name email avatar").sort({ date: -1 });
@@ -242,6 +233,7 @@ export const getTripExpenses = async (tripId, targetCurrency = "USD") => {
 };
 
 export const getMyTripExpenses = async (tripId, userId) => {
+  await assertTripAccess(tripId, userId);
   const expenses = await Expense.find({ trip: tripId, paidBy: userId }).sort({ date: -1 });
   const totalSpent = expenses.reduce((sum, item) => sum + item.amount, 0);
   return { expenses, totalSpent };
