@@ -231,14 +231,19 @@ const DYNAMIC_FALLBACK_IMAGES = [
   'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80',
 ];
 
+const REGIONS = ['All', 'India', 'Asia', 'Europe', 'Middle East', 'Americas', 'Africa', 'Oceania'];
+
+const formatPlaceSubtitle = (city, country) =>
+  [city, country].filter((x) => x && String(x).toLowerCase() !== 'international').join(', ');
+
 function generateDynamicCard(query) {
   const name = query.trim();
   const parts = name.split(',').map((p) => p.trim());
   const city = parts[0];
-  const country = parts[1] || 'International';
+  const country = parts[1] || '';
   const seed = name.split('').reduce((a, c) => a + c.charCodeAt(0), 0);
   const image = DYNAMIC_FALLBACK_IMAGES[seed % DYNAMIC_FALLBACK_IMAGES.length];
-  const base = { id: `dynamic-${seed}`, name, city, country, image, matchingScore: null, averageRating: (4.3 + (seed % 7) / 10).toFixed(1), description: `Explore ${name} — a fascinating destination waiting to be discovered.`, highlights: [], itinerary: [], food: [] };
+  const base = { id: `dynamic-${seed}`, name, city, country, image, matchingScore: null, averageRating: (4.3 + (seed % 7) / 10).toFixed(1), description: `Explore ${name} — discover local heritage, viewpoints, cuisine, and tailored itineraries.`, highlights: [], itinerary: [], food: [] };
   return enrichDestination(base);
 }
 
@@ -255,7 +260,15 @@ function TripDetailModal({ trip, onClose, onWishlist, isSaved }) {
   const navigate = useNavigate();
   const { formatAmount } = useCurrency();
   const [activeDay, setActiveDay] = useState(0);
+
+  useEffect(() => {
+    setActiveDay(0);
+  }, [trip?.id, trip?._id, trip?.name]);
+
   if (!trip) return null;
+
+  const modalImg = trip.image || trip.images?.[0] || DYNAMIC_FALLBACK_IMAGES[0];
+  const placeLabel = formatPlaceSubtitle(trip.city, trip.country) || trip.name;
 
   return (
     <div className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4" onClick={onClose}>
@@ -265,7 +278,13 @@ function TripDetailModal({ trip, onClose, onWishlist, isSaved }) {
       >
         {/* Hero Image */}
         <div className="relative h-64 overflow-hidden rounded-t-3xl">
-          <img src={trip.image} alt={trip.name} className="w-full h-full object-cover" />
+          <img
+            src={modalImg}
+            alt={trip.name}
+            referrerPolicy="no-referrer"
+            onError={(e) => { e.currentTarget.src = DYNAMIC_FALLBACK_IMAGES[0]; }}
+            className="w-full h-full object-cover"
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
           {/* Close */}
@@ -288,7 +307,7 @@ function TripDetailModal({ trip, onClose, onWishlist, isSaved }) {
             <h2 className="text-xl font-bold text-white">{trip.name}</h2>
             <div className="flex items-center gap-3 mt-1">
               <span className="flex items-center gap-1 text-xs text-white/80">
-                <MapPin className="w-3 h-3" /> {trip.city}, {trip.country}
+                <MapPin className="w-3 h-3" /> {placeLabel}
               </span>
               <span className="flex items-center gap-1 text-xs text-[#D4AF37] font-bold">
                 <Star className="w-3 h-3 fill-[#D4AF37]" /> {trip.averageRating}
@@ -413,15 +432,29 @@ export default function Explore() {
   const urlQuery = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [wishlistNames, setWishlistNames] = useState([]);
+  const [catalogDestinations, setCatalogDestinations] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(true);
   const [apiDestinations, setApiDestinations] = useState([]);
   const [searchResults, setSearchResults] = useState(null);
   const [loading, setLoading] = useState(false);
   const [selectedTrip, setSelectedTrip] = useState(null);
-  const [activeTab, setActiveTab] = useState('ai');
+  const [activeTab, setActiveTab] = useState('all');
+  const [activeRegion, setActiveRegion] = useState('All');
+  const [userLocation, setUserLocation] = useState(() => {
+    try {
+      const saved = sessionStorage.getItem('waymark_user_location');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [locating, setLocating] = useState(false);
 
   useEffect(() => {
     fetchWishlist();
-    fetchPersonalized();
+    fetchCatalog();
+    fetchPersonalized(userLocation);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -434,11 +467,69 @@ export default function Explore() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [urlQuery]);
 
-  const fetchPersonalized = async () => {
+  const fetchCatalog = async () => {
+    setCatalogLoading(true);
     try {
-      const res = await api.get('/recommendations/personalized');
+      const firstRes = await api.get('/destinations?page=1&limit=50&minRating=4');
+      const all = [...(firstRes.data?.destinations || [])];
+      const totalPages = firstRes.data?.pagination?.totalPages || 1;
+      for (let page = 2; page <= Math.min(totalPages, 6); page++) {
+        const nextRes = await api.get(`/destinations?page=${page}&limit=50&minRating=4`);
+        all.push(...(nextRes.data?.destinations || []));
+      }
+      setCatalogDestinations(all);
+    } catch (_) {
+      setCatalogDestinations([]);
+    } finally {
+      setCatalogLoading(false);
+    }
+  };
+
+  const fetchPersonalized = async (loc) => {
+    try {
+      const params = new URLSearchParams();
+      if (loc?.country) params.set('country', loc.country);
+      if (loc?.city) params.set('city', loc.city);
+      const qs = params.toString();
+      const res = await api.get(`/recommendations/personalized${qs ? `?${qs}` : ''}`);
       setApiDestinations(res.data?.recommendedDestinations || []);
     } catch (_) { setApiDestinations([]); }
+  };
+
+  const handleDetectLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error('Geolocation is not supported in this browser');
+      return;
+    }
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(
+      async (pos) => {
+        try {
+          const { latitude, longitude } = pos.coords;
+          const res = await api.get(`/maps/nearby?lat=${latitude}&lon=${longitude}`);
+          const addr = res.data?.address || {};
+          const country = addr.country || '';
+          const city = addr.city || addr.town || addr.village || addr.state || '';
+          const locObj = { country, city };
+          setUserLocation(locObj);
+          sessionStorage.setItem('waymark_user_location', JSON.stringify(locObj));
+          if (REGIONS.includes(country)) {
+            setActiveRegion(country);
+          }
+          await fetchPersonalized(locObj);
+          toast.success(city || country ? `Location set: ${[city, country].filter(Boolean).join(', ')}` : 'Location detected');
+        } catch {
+          toast.error('Could not resolve your city name');
+        } finally {
+          setLocating(false);
+        }
+      },
+      () => {
+        setLocating(false);
+        toast.error('Location permission denied');
+      },
+      { timeout: 8000 }
+    );
   };
 
   const runSearch = async (q) => {
@@ -510,13 +601,24 @@ export default function Explore() {
     }
   };
 
+  const filteredCatalog = activeRegion === 'All'
+    ? catalogDestinations
+    : catalogDestinations.filter(
+        (d) =>
+          (d.region || '').toLowerCase() === activeRegion.toLowerCase() ||
+          (d.country || '').toLowerCase() === activeRegion.toLowerCase()
+      );
+
   const displayList = searchResults !== null
     ? searchResults.map(enrichDestination)
-    : activeTab === 'ai'
-      ? AI_TRIPS
-      : apiDestinations.map(enrichDestination);
+    : activeTab === 'all'
+      ? (filteredCatalog.length > 0 || !catalogLoading ? filteredCatalog : AI_TRIPS).map(enrichDestination)
+      : activeTab === 'ai'
+        ? AI_TRIPS
+        : apiDestinations.map(enrichDestination);
 
   const isSearch = searchResults !== null;
+  const isFetching = loading || (!isSearch && activeTab === 'all' && catalogLoading && catalogDestinations.length === 0);
 
   return (
     <div className="space-y-6 animate-fade-in">
@@ -549,7 +651,17 @@ export default function Explore() {
 
             {/* Tab buttons */}
             {!isSearch && (
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  onClick={() => setActiveTab('all')}
+                  className={`flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-full transition-all ${
+                    activeTab === 'all'
+                      ? 'bg-[#0F2B24] text-white shadow-md'
+                      : 'bg-white/15 backdrop-blur-sm text-white/80 hover:bg-white/25 border border-white/20'
+                  }`}
+                >
+                  <Globe className="w-3.5 h-3.5" /> Discover All ({catalogDestinations.length || 160})
+                </button>
                 <button
                   onClick={() => setActiveTab('ai')}
                   className={`flex items-center gap-2 text-xs font-semibold px-4 py-2.5 rounded-full transition-all ${
@@ -569,6 +681,19 @@ export default function Explore() {
                   }`}
                 >
                   <Users className="w-3.5 h-3.5" /> Personalized For You
+                </button>
+                <button
+                  onClick={handleDetectLocation}
+                  disabled={locating}
+                  className="flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2.5 rounded-full bg-white/15 backdrop-blur-sm text-white hover:bg-white/25 border border-white/20 transition-all disabled:opacity-60"
+                  title="Prioritize destinations near your location"
+                >
+                  <MapPin className="w-3.5 h-3.5 text-[#D4AF37]" />
+                  {locating
+                    ? 'Locating...'
+                    : userLocation?.country
+                      ? `${userLocation.city || userLocation.country}`
+                      : 'Use My Location'}
                 </button>
               </div>
             )}
@@ -606,6 +731,25 @@ export default function Explore() {
         </div>
       </div>
 
+      {/* ── Region Filter Bar (Discover All) ── */}
+      {!isSearch && activeTab === 'all' && (
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar">
+          {REGIONS.map((region) => (
+            <button
+              key={region}
+              onClick={() => setActiveRegion(region)}
+              className={`px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all border ${
+                activeRegion === region
+                  ? 'bg-[#0F2B24] text-white border-[#0F2B24] shadow-sm'
+                  : 'bg-white text-[#2A2A2A] border-[#E5E5E7] hover:border-[#355E4B]'
+              }`}
+            >
+              {region}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* ── Search result label ── */}
       {isSearch && (
         <div className="flex items-center justify-between">
@@ -622,7 +766,7 @@ export default function Explore() {
       )}
 
       {/* ── Destination Cards ── */}
-      {loading ? (
+      {isFetching ? (
         <div className="flex items-center justify-center py-20">
           <div className="flex flex-col items-center gap-3">
             <Loader2 className="w-8 h-8 text-[#355E4B] animate-spin" />
@@ -658,10 +802,12 @@ export default function Explore() {
                 {/* Image Area */}
                 <div className="relative h-56 overflow-hidden">
                   <img
-                    src={img}
+                    src={img || DYNAMIC_FALLBACK_IMAGES[0]}
                     alt={name}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => { e.currentTarget.src = DYNAMIC_FALLBACK_IMAGES[0]; }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    onError={(e) => { e.target.src = 'https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800&q=80'; }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
 
@@ -708,9 +854,9 @@ export default function Explore() {
                   {/* Bottom row */}
                   <div className="flex items-center justify-between pt-3 border-t border-[#E5E5E7]/60">
                     <div className="flex items-center gap-3 text-[11px] text-[#8B8B8B]">
-                      {dest.city && (
+                      {formatPlaceSubtitle(dest.city, dest.country) && (
                         <span className="flex items-center gap-1">
-                          <MapPin className="w-3 h-3" /> {dest.city}
+                          <MapPin className="w-3 h-3" /> {formatPlaceSubtitle(dest.city, dest.country)}
                         </span>
                       )}
                       {dest.duration && (

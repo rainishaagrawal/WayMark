@@ -3,7 +3,7 @@ import TravelDNA from "../models/TravelDNA.js";
 import Wishlist from "../models/Wishlist.js";
 import Trip from "../models/Trip.js";
 import Destination from "../models/Destination.js";
-import { destinationsDB } from "../data/staticRecommendations.js";
+import { CURATED_DESTINATIONS } from "../data/curatedDestinations.js";
 import { getDestinationImage } from "../utils/destinationImageHelper.js";
 
 const recommendationCache = new Map();
@@ -18,9 +18,13 @@ const setBoundedCache = (key, value) => {
   recommendationCache.set(key, value);
 };
 
-export const getPersonalizedRecommendations = async (userId) => {
+export const getPersonalizedRecommendations = async (userId, locationCtx = {}) => {
   const userIdStr = userId.toString();
-  const cached = recommendationCache.get(userIdStr);
+  const safeCountry = typeof locationCtx?.country === "string" ? locationCtx.country.trim().slice(0, 50) : "";
+  const safeCity = typeof locationCtx?.city === "string" ? locationCtx.city.trim().slice(0, 50) : "";
+  const cacheKey = `${userIdStr}_${safeCountry.toLowerCase()}`;
+
+  const cached = recommendationCache.get(cacheKey);
   if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
     return cached.data;
   }
@@ -89,7 +93,23 @@ export const getPersonalizedRecommendations = async (userId) => {
   }
 
   if (candidateDestinations.length < 3) {
-    candidateDestinations = destinationsDB;
+    candidateDestinations = CURATED_DESTINATIONS.map((d) => ({
+      name: d.name,
+      city: d.city,
+      country: d.country,
+      region: d.region,
+      tags: d.category || [],
+      reason: d.description,
+      image: d.images?.[0],
+      averageRating: d.averageRating,
+      duration: d.duration,
+      bestSeason: d.bestSeason,
+      budget: `$${Math.round((d.budgetInfo.averageDailyBudget * 4) / 50) * 50} – $${Math.round((d.budgetInfo.averageDailyBudget * 7) / 50) * 50}`,
+      highlights: d.highlights,
+      food: d.localFood,
+      hotels: [{ name: `Top Stay in ${d.city}`, priceLevel: d.budgetInfo.priceLevel }],
+      restaurants: [{ name: d.localFood?.[0] || "Local Specialties", cuisine: d.country }],
+    }));
   }
 
   const scoredDestinations = candidateDestinations
@@ -109,7 +129,14 @@ export const getPersonalizedRecommendations = async (userId) => {
       if (!hasSignal) {
         score = typeof dest.popularityCount === "number"
           ? Math.min(25, dest.popularityCount * 5)
-          : Math.max(5, 25 - index * 3);
+          : Math.max(5, 25 - (index % 10) * 2);
+      }
+
+      if (safeCountry && String(dest.country || "").toLowerCase() === safeCountry.toLowerCase()) {
+        score += 18;
+      }
+      if (safeCity && String(dest.city || "").toLowerCase() === safeCity.toLowerCase()) {
+        score -= 10; // Slight deprioritization of the exact city user already lives in
       }
 
       (dest.tags || []).forEach((tag) => {
@@ -122,23 +149,33 @@ export const getPersonalizedRecommendations = async (userId) => {
     });
 
   scoredDestinations.sort((a, b) => b.score - a.score || a.orderIndex - b.orderIndex);
-  const top3 = scoredDestinations.slice(0, 3);
+  const topPicks = scoredDestinations.slice(0, 6);
 
   const recommendations = {
-    recommendedDestinations: top3.map((d) => ({
+    locationCountry: safeCountry || null,
+    recommendedDestinations: topPicks.map((d) => ({
       name: d.name,
+      city: d.city || d.name.split(",")[0].trim(),
+      country: d.country || d.name.split(",")[1]?.trim() || "",
+      region: d.region || "",
       reason: d.reason,
       matchingScore: Math.min(Math.round(70 + d.score), 99),
-      image: getDestinationImage(d.name),
+      image: d.image || getDestinationImage(d.name),
+      averageRating: d.averageRating,
+      duration: d.duration,
+      bestSeason: d.bestSeason,
+      budget: d.budget,
+      highlights: d.highlights,
+      food: d.food,
     })),
-    recommendedHotels: top3.map((d) => d.hotels?.[0] || { name: "Recommended Stay", priceLevel: "MODERATE" }),
-    recommendedRestaurants: top3.map((d) => d.restaurants?.[0] || { name: "Local Favorites", cuisine: "Regional" }),
+    recommendedHotels: topPicks.slice(0, 3).map((d) => d.hotels?.[0] || { name: "Recommended Stay", priceLevel: "MODERATE" }),
+    recommendedRestaurants: topPicks.slice(0, 3).map((d) => d.restaurants?.[0] || { name: "Local Favorites", cuisine: "Regional" }),
   };
 
-  setBoundedCache(userIdStr, { data: recommendations, timestamp: Date.now() });
+  setBoundedCache(cacheKey, { data: recommendations, timestamp: Date.now() });
   return recommendations;
 };
 
-export const getDestinationRecommendations = async (userId, searchParams) => {
-  return await getPersonalizedRecommendations(userId);
+export const getDestinationRecommendations = async (userId, searchParams = {}) => {
+  return await getPersonalizedRecommendations(userId, searchParams);
 };
