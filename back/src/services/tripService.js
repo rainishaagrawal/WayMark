@@ -168,18 +168,24 @@ export const completeTrip = async (tripId, userId) => {
 
   trip.status = "COMPLETED";
   trip.completedAt = new Date();
-
-  try {
-    const sticker = await generateDestinationSticker(trip.destinationName || trip.title);
-    if (sticker && sticker.stickerUrl) {
-      trip.stickerUrl = sticker.stickerUrl;
-      trip.landmark = sticker.landmark;
-    }
-  } catch (err) {
-    console.error("Sticker generation failed:", err);
-  }
-
   await trip.save();
+
+  // Generate sticker in the background so trip completion returns immediately
+  const stickerDest = trip.destinationName || trip.title;
+  if (stickerDest && process.env.NODE_ENV !== "test") {
+    void (async () => {
+      try {
+        const sticker = await generateDestinationSticker(stickerDest);
+        if (sticker && sticker.stickerUrl) {
+          await Trip.findByIdAndUpdate(trip._id, {
+            $set: { stickerUrl: sticker.stickerUrl, landmark: sticker.landmark },
+          });
+        }
+      } catch (err) {
+        console.error("Background sticker generation failed:", err.message);
+      }
+    })();
+  }
 
   // Fire-and-collect side effects
   await nudgeTravelDnaFromTrip(userId, {
