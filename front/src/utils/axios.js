@@ -23,7 +23,7 @@ let refreshPromise = null;
 const refreshAccessTokenOnce = async () => {
   if (!refreshPromise) {
     refreshPromise = (async () => {
-      const refreshToken = localStorage.getItem('voyage_refresh_token');
+      const refreshToken = localStorage.getItem('waymark_refresh_token');
       if (!refreshToken) {
         throw new Error('No refresh token available');
       }
@@ -36,9 +36,9 @@ const refreshAccessTokenOnce = async () => {
       if (!accessToken) {
         throw new Error('Failed to refresh access token');
       }
-      localStorage.setItem('voyage_access_token', accessToken);
+      localStorage.setItem('waymark_access_token', accessToken);
       if (nextRefreshToken) {
-        localStorage.setItem('voyage_refresh_token', nextRefreshToken);
+        localStorage.setItem('waymark_refresh_token', nextRefreshToken);
       }
       return accessToken;
     })().finally(() => {
@@ -50,7 +50,7 @@ const refreshAccessTokenOnce = async () => {
 
 api.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem('voyage_access_token');
+    const token = localStorage.getItem('waymark_access_token');
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
@@ -75,9 +75,9 @@ api.interceptors.response.use(
         originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
         return api(originalRequest);
       } catch (refreshError) {
-        localStorage.removeItem('voyage_access_token');
-        localStorage.removeItem('voyage_refresh_token');
-        localStorage.removeItem('voyage_user');
+        localStorage.removeItem('waymark_access_token');
+        localStorage.removeItem('waymark_refresh_token');
+        localStorage.removeItem('waymark_user');
         if (typeof window !== 'undefined' && !['/login', '/register'].includes(window.location.pathname)) {
           window.location.assign('/login');
         }

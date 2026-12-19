@@ -1,24 +1,25 @@
 {
-  "name": "voyage-ai-backend",
+  "name": "waymark-backend",
   "version": "1.0.0",
-  "description": "VoyageAI Backend Service - Production Grade MVC Architecture",
+  "description": "WayMark Backend Service - Production Grade MVC Architecture",
   "type": "module",
   "main": "src/index.js",
   "scripts": {
     "start": "node src/index.js",
     "dev": "nodemon src/index.js",
     "seed:admin": "node src/scripts/seedAdmin.js",
-    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "lint": "eslint src tests"
   },
   "keywords": [
     "express",
     "mongoose",
     "mongodb",
-    "voyageai",
+    "waymark",
     "mvc",
     "api"
   ],
-  "author": "VoyageAI Team",
+  "author": "WayMark Team",
   "license": "ISC",
   "dependencies": {
     "axios": "^1.7.9",
@@ -40,6 +41,7 @@
     "nodemailer": "^6.9.16"
   },
   "devDependencies": {
+    "eslint": "^10.17.0",
     "jest": "^30.5.2",
     "mongodb-memory-server": "^12.1.0",
     "nodemon": "^3.1.14",

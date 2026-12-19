@@ -11,19 +11,19 @@ export const AuthProvider = ({ children }) => {
   const { syncCurrencyFromUser } = useCurrency();
 
   const persistSession = (userData, accessToken, refreshToken) => {
-    if (accessToken) localStorage.setItem('voyage_access_token', accessToken);
-    if (refreshToken) localStorage.setItem('voyage_refresh_token', refreshToken);
-    if (userData) localStorage.setItem('voyage_user', JSON.stringify(userData));
+    if (accessToken) localStorage.setItem('waymark_access_token', accessToken);
+    if (refreshToken) localStorage.setItem('waymark_refresh_token', refreshToken);
+    if (userData) localStorage.setItem('waymark_user', JSON.stringify(userData));
   };
 
   const clearSession = () => {
-    localStorage.removeItem('voyage_access_token');
-    localStorage.removeItem('voyage_refresh_token');
-    localStorage.removeItem('voyage_user');
+    localStorage.removeItem('waymark_access_token');
+    localStorage.removeItem('waymark_refresh_token');
+    localStorage.removeItem('waymark_user');
   };
 
   const checkAuth = useCallback(async () => {
-    const token = localStorage.getItem('voyage_access_token');
+    const token = localStorage.getItem('waymark_access_token');
     if (!token) {
       setUser(null);
       setLoading(false);
