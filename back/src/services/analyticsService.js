@@ -93,6 +93,10 @@ export const getUserAnalytics = async (userId, targetCurrency = null) => {
   );
 
   const result = { ...analytics.toObject(), currency: displayCurrency, monthlySpending, topDestinations };
+  if (analyticsCache.size >= 500 && !analyticsCache.has(cacheKey)) {
+    const oldestKey = analyticsCache.keys().next().value;
+    if (oldestKey !== undefined) analyticsCache.delete(oldestKey);
+  }
   analyticsCache.set(cacheKey, { data: result, timestamp: Date.now() });
 
   // Return extra dynamic fields not stored in the schema

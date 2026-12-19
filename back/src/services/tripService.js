@@ -6,6 +6,8 @@ import TravelJournal from "../models/TravelJournal.js";
 import GroupTrip from "../models/GroupTrip.js";
 import GroupMember from "../models/GroupMember.js";
 import Expense from "../models/Expense.js";
+import ExpenseSplit from "../models/ExpenseSplit.js";
+import TravelMemory from "../models/TravelMemory.js";
 import User from "../models/User.js";
 import { ApiError } from "../utils/ApiError.js";
 import { HTTP_STATUS } from "../constants.js";
@@ -86,19 +88,23 @@ export const deleteTrip = async (tripId, userId) => {
   const trip = await Trip.findOne({ _id: tripId, user: userId });
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
 
+  const [expenses, groupTrips] = await Promise.all([
+    Expense.find({ trip: tripId }).select("_id").lean(),
+    GroupTrip.find({ trip: tripId }).select("_id").lean(),
+  ]);
+  const expenseIds = expenses.map((e) => e._id);
+  const groupIds = groupTrips.map((g) => g._id);
+
   await Promise.all([
     TripDay.deleteMany({ trip: tripId }),
-    PackingChecklist.deleteMany({ trip: tripId, user: userId }),
-    TravelJournal.deleteMany({ trip: tripId, user: userId }),
-    Expense.deleteMany({ trip: tripId, paidBy: userId }),
+    PackingChecklist.deleteMany({ trip: tripId }),
+    TravelJournal.deleteMany({ trip: tripId }),
+    ExpenseSplit.deleteMany({ expense: { $in: expenseIds } }),
+    Expense.deleteMany({ trip: tripId }),
+    TravelMemory.updateMany({ tripRef: tripId }, { $unset: { tripRef: 1 } }),
+    GroupMember.deleteMany({ groupTrip: { $in: groupIds } }),
+    GroupTrip.deleteMany({ trip: tripId }),
   ]);
-
-  // If this trip was shared as a group trip, clean that up too (owner only)
-  const groupTrip = await GroupTrip.findOne({ trip: tripId, owner: userId });
-  if (groupTrip) {
-    await GroupMember.deleteMany({ groupTrip: groupTrip._id });
-    await groupTrip.deleteOne();
-  }
 
   await trip.deleteOne();
   return { message: "Trip deleted successfully" };

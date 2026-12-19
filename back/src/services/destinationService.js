@@ -5,23 +5,25 @@ import { getDestinationImage } from "../utils/destinationImageHelper.js";
 import { escapeRegex } from "../utils/regexHelper.js";
 
 export const getAllDestinations = async (queryParams = {}) => {
-  const { page = 1, limit = 10, category, country, minRating } = queryParams;
+  const { category, country, minRating } = queryParams;
+  const page = Math.max(1, parseInt(queryParams.page, 10) || 1);
+  const limit = Math.min(50, Math.max(1, parseInt(queryParams.limit, 10) || 10));
 
   const query = {};
   if (category) query.category = { $in: [category] };
   if (country) query.country = new RegExp(escapeRegex(country), "i");
   if (minRating) query.averageRating = { $gte: parseFloat(minRating) };
 
-  const skip = (parseInt(page, 10) - 1) * parseInt(limit, 10);
+  const skip = (page - 1) * limit;
 
   const [destinations, count] = await Promise.all([
-    Destination.find(query).skip(skip).limit(parseInt(limit, 10)).sort({ averageRating: -1 }),
+    Destination.find(query).skip(skip).limit(limit).sort({ averageRating: -1 }),
     Destination.countDocuments(query),
   ]);
 
   return {
     destinations,
-    pagination: { total: count, page: parseInt(page, 10), limit: parseInt(limit, 10), totalPages: Math.ceil(count / limit) },
+    pagination: { total: count, page, limit, totalPages: Math.ceil(count / limit) || 1 },
   };
 };
 

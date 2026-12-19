@@ -203,17 +203,19 @@ const seedFestivalsIfEmpty = async () => {
 export const getAllFestivals = async (queryParams = {}) => {
   await seedFestivalsIfEmpty();
 
-  const { category, page = 1, limit = 100 } = queryParams;
+  const { category } = queryParams;
+  const page = Math.max(1, parseInt(queryParams.page, 10) || 1);
+  const limit = Math.min(100, Math.max(1, parseInt(queryParams.limit, 10) || 50));
   const query = {};
   if (category) query.category = category;
 
-  const skip = (parseInt(page, 10) - 1) * parseInt(limit, 10);
+  const skip = (page - 1) * limit;
   const [festivals, count] = await Promise.all([
-    Festival.find(query).populate("destination").sort({ startDate: 1 }).skip(skip).limit(parseInt(limit, 10)),
+    Festival.find(query).populate("destination").sort({ startDate: 1 }).skip(skip).limit(limit),
     Festival.countDocuments(query),
   ]);
 
-  return { festivals, pagination: { total: count, page: parseInt(page, 10), limit: parseInt(limit, 10) } };
+  return { festivals, pagination: { total: count, page, limit } };
 };
 
 export const searchFestivals = async (keyword) => {

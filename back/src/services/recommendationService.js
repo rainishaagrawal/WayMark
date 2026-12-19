@@ -7,112 +7,135 @@ import { destinationsDB } from "../data/staticRecommendations.js";
 import { getDestinationImage } from "../utils/destinationImageHelper.js";
 
 const recommendationCache = new Map();
-const CACHE_TTL = 24 * 60 * 60 * 1000; // 24 hours
+const CACHE_TTL = 24 * 60 * 60 * 1000;
+const MAX_CACHE_ENTRIES = 500;
+
+const setBoundedCache = (key, value) => {
+  if (recommendationCache.size >= MAX_CACHE_ENTRIES && !recommendationCache.has(key)) {
+    const oldestKey = recommendationCache.keys().next().value;
+    if (oldestKey !== undefined) recommendationCache.delete(oldestKey);
+  }
+  recommendationCache.set(key, value);
+};
 
 export const getPersonalizedRecommendations = async (userId) => {
   const userIdStr = userId.toString();
   const cached = recommendationCache.get(userIdStr);
-  if (cached && (Date.now() - cached.timestamp < CACHE_TTL)) {
+  if (cached && Date.now() - cached.timestamp < CACHE_TTL) {
     return cached.data;
   }
 
   const [user, travelDna, wishlist, history] = await Promise.all([
-    User.findById(userId).select("-password"),
+    User.findById(userId).select("-password -refreshToken"),
     TravelDNA.findOne({ user: userId }),
     Wishlist.find({ user: userId }).populate("destination"),
-    Trip.find({ user: userId }).limit(10),
+    Trip.find({ user: userId }).limit(10).populate("destination", "name"),
   ]);
 
-  const hasSignal = (user?.travelInterests?.length || 0) > 0 || history.length > 0 || wishlist.length > 0 || !!travelDna;
-  
-  // Extract user tags for scoring
+  const hasSignal =
+    (user?.travelInterests?.length || 0) > 0 ||
+    history.length > 0 ||
+    wishlist.length > 0 ||
+    !!travelDna;
+
   let userTags = [];
   if (user?.travelInterests) userTags.push(...user.travelInterests);
   if (travelDna?.topStyles) userTags.push(...travelDna.topStyles);
   if (travelDna?.foodPreference) userTags.push(travelDna.foodPreference);
-  
-  // Normalize tags for matching
-  userTags = userTags.map(t => t.toLowerCase());
+  userTags = userTags.map((t) => String(t).toLowerCase());
 
-  // --- ORGANIC RECOMMENDATION ENGINE ---
+  // Aggregate destination popularity counts only (never expose other users' trip details)
   let candidateDestinations = [];
   try {
-    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000); // Look back 30 days for recommendations
-    const recentGlobalTrips = await Trip.find({ status: 'PLANNED', createdAt: { $gte: thirtyDaysAgo } })
-      .sort({ createdAt: -1 })
-      .populate('destination');
+    const thirtyDaysAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const popularCounts = await Trip.aggregate([
+      {
+        $match: {
+          status: "PLANNED",
+          isAiGenerated: true,
+          destination: { $ne: null },
+          createdAt: { $gte: thirtyDaysAgo },
+        },
+      },
+      { $group: { _id: "$destination", tripCount: { $sum: 1 } } },
+      { $sort: { tripCount: -1 } },
+      { $limit: 12 },
+    ]);
 
-    if (recentGlobalTrips.length >= 3) {
-      const uniqueDestMap = new Map();
-      recentGlobalTrips.forEach(t => {
-        if (t.destination && !uniqueDestMap.has(t.destination._id.toString())) {
-          const tags = t.aiMeta?.interests || [];
-          if (t.aiMeta?.travelStyle) tags.push(t.aiMeta.travelStyle);
-          
-          uniqueDestMap.set(t.destination._id.toString(), {
-            name: t.destination.name,
-            tags: tags.map(tag => tag.toLowerCase()),
-            reason: t.summary || `Discover the beauty of ${t.destination.name}`,
-            hotels: [{ name: 'Recommended Hotel', priceLevel: 'MODERATE' }],
-            restaurants: [{ name: 'Local Favorites', cuisine: 'Local' }]
-          });
-        }
-      });
-      candidateDestinations = Array.from(uniqueDestMap.values());
+    if (popularCounts.length >= 3) {
+      const destIds = popularCounts.map((p) => p._id);
+      const destDocs = await Destination.find({ _id: { $in: destIds } })
+        .select("name category")
+        .lean();
+      const destMap = new Map(destDocs.map((d) => [d._id.toString(), d]));
+
+      candidateDestinations = popularCounts
+        .map((p) => {
+          const dest = destMap.get(p._id.toString());
+          if (!dest) return null;
+          return {
+            name: dest.name,
+            tags: (dest.category || []).map((c) => String(c).toLowerCase()),
+            popularityCount: p.tripCount,
+            reason: `Trending with ${p.tripCount} traveler${p.tripCount === 1 ? "" : "s"} on WayMark`,
+            hotels: [{ name: "Recommended Stay", priceLevel: "MODERATE" }],
+            restaurants: [{ name: "Local Favorites", cuisine: "Regional" }],
+          };
+        })
+        .filter(Boolean);
     }
   } catch (err) {
-    console.warn('Failed to fetch organic trips, falling back to seed data:', err.message);
+    console.warn("Failed to aggregate destination counts, falling back to curated list:", err.message);
   }
 
-  // Cold Start Fallback
   if (candidateDestinations.length < 3) {
     candidateDestinations = destinationsDB;
   }
-  // --- END ORGANIC ENGINE ---
 
-  // Score each destination
   const scoredDestinations = candidateDestinations
-    .filter(dest => {
-      // EXCLUDE if user has already visited/planned a trip to this destination
-      const hasVisited = history.some(trip => 
-        trip.title?.toLowerCase().includes(dest.name.split(',')[0].toLowerCase()) ||
-        trip.destination?.name?.toLowerCase().includes(dest.name.split(',')[0].toLowerCase())
+    .filter((dest) => {
+      const destBase = dest.name.split(",")[0].toLowerCase();
+      const hasVisited = history.some(
+        (trip) =>
+          trip.title?.toLowerCase().includes(destBase) ||
+          trip.destination?.name?.toLowerCase().includes(destBase)
       );
       return !hasVisited;
     })
-    .map(dest => {
+    .map((dest, index) => {
       let score = 0;
-      // Base score for trending locations if user has no signal
-      if (!hasSignal) score = Math.random() * 50; 
-      
-      // Match tags
-      dest.tags.forEach(tag => {
-        if (userTags.some(uTag => uTag.includes(tag) || tag.includes(uTag))) {
+
+      // Deterministic trending score when user has no history/tags
+      if (!hasSignal) {
+        score = typeof dest.popularityCount === "number"
+          ? Math.min(25, dest.popularityCount * 5)
+          : Math.max(5, 25 - index * 3);
+      }
+
+      (dest.tags || []).forEach((tag) => {
+        if (userTags.some((uTag) => uTag.includes(tag) || tag.includes(uTag))) {
           score += 20;
         }
       });
 
-      return { ...dest, score };
+      return { ...dest, score, orderIndex: index };
     });
 
-  // Sort by score and pick top 3
-  scoredDestinations.sort((a, b) => b.score - a.score);
+  scoredDestinations.sort((a, b) => b.score - a.score || a.orderIndex - b.orderIndex);
   const top3 = scoredDestinations.slice(0, 3);
 
-  // Format response to match old AI structure
   const recommendations = {
-    recommendedDestinations: top3.map(d => ({
+    recommendedDestinations: top3.map((d) => ({
       name: d.name,
       reason: d.reason,
       matchingScore: Math.min(Math.round(70 + d.score), 99),
-      image: getDestinationImage(d.name)
+      image: getDestinationImage(d.name),
     })),
-    recommendedHotels: top3.map(d => d.hotels[0]),
-    recommendedRestaurants: top3.map(d => d.restaurants[0])
+    recommendedHotels: top3.map((d) => d.hotels?.[0] || { name: "Recommended Stay", priceLevel: "MODERATE" }),
+    recommendedRestaurants: top3.map((d) => d.restaurants?.[0] || { name: "Local Favorites", cuisine: "Regional" }),
   };
 
-  recommendationCache.set(userIdStr, { data: recommendations, timestamp: Date.now() });
-
+  setBoundedCache(userIdStr, { data: recommendations, timestamp: Date.now() });
   return recommendations;
 };
 
