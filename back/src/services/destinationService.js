@@ -185,7 +185,14 @@ export const getAllDestinations = async (queryParams = {}) => {
     }
   }
 
-  const cacheKey = JSON.stringify({ query: Object.fromEntries(Object.entries(query).map(([k, v]) => [k, String(v)])), page, limit });
+  const cacheKey = JSON.stringify({
+    category: query.category ? query.category.$in[0].source : "",
+    country: query.country ? query.country.source : "",
+    region: query.region ? query.region.source : "",
+    minRating: query.averageRating ? query.averageRating.$gte : "",
+    page,
+    limit,
+  });
   if (process.env.NODE_ENV !== "test") {
     const cached = destListCache.get(cacheKey);
     if (cached && Date.now() - cached.timestamp < DEST_CACHE_TTL) {
