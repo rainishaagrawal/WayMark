@@ -138,30 +138,30 @@ const CURATED_FESTIVALS = [
   { name: "Albuquerque International Balloon Fiesta", destinationName: "Albuquerque, USA", description: "A yearly hot air balloon festival that takes place during early October.", start: "2026-10-03", end: "2026-10-11", category: "SEASONAL" },
   { name: "Sundance Film Festival", destinationName: "Park City, USA", description: "The largest independent film festival in the United States.", start: "2026-01-22", end: "2026-02-01", category: "CULTURAL" },
   { name: "Kumbh Mela", destinationName: "Prayagraj, India", description: "A mass Hindu pilgrimage of faith in which Hindus gather to bathe in a sacred or holy river.", start: "2026-01-14", end: "2026-02-26", category: "RELIGIOUS" },
-  { name: "Fuji Rock Festival", destinationName: "Naeba, Japan", description: "An annual rock festival held in Naeba Ski Resort.", start: "2026-07-24", end: "2026-07-26", category: "MUSIC" },
-  { name: "Lollapalooza", destinationName: "Chicago, USA", description: "An annual four-day music festival held in Grant Park.", start: "2026-07-30", end: "2026-08-02", category: "MUSIC" },
+  { name: "Fuji Rock Festival", destinationName: "Naeba, Japan", description: "An annual rock festival held in Naeba Ski Resort.", start: "2026-07-24", end: "2026-07-26", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/d/d5/FujiGreenStage.jpg" },
+  { name: "Lollapalooza", destinationName: "Chicago, USA", description: "An annual four-day music festival held in Grant Park.", start: "2026-07-30", end: "2026-08-02", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/a/a6/Miley_Cyrus_no_palco_do_Lollapalooza_Brasil_2022.jpg" },
   { name: "Ultra Music Festival", destinationName: "Miami, USA", description: "An annual outdoor electronic music festival.", start: "2026-03-27", end: "2026-03-29", category: "MUSIC" },
   { name: "Comic-Con International", destinationName: "San Diego, USA", description: "A comic book convention and multigenre entertainment event.", start: "2026-07-23", end: "2026-07-26", category: "CULTURAL" },
-  { name: "Notting Hill Carnival", destinationName: "London, UK", description: "An annual Caribbean carnival event.", start: "2026-08-30", end: "2026-08-31", category: "CULTURAL" },
-  { name: "Bermuda Carnival", destinationName: "Hamilton, Bermuda", description: "A vibrant Caribbean carnival celebration.", start: "2026-06-12", end: "2026-06-15", category: "CULTURAL" },
-  { name: "Calgary Stampede", destinationName: "Calgary, Canada", description: "An annual rodeo, exhibition, and festival.", start: "2026-07-03", end: "2026-07-12", category: "CULTURAL" },
+  { name: "Notting Hill Carnival", destinationName: "London, UK", description: "An annual Caribbean carnival event.", start: "2026-08-30", end: "2026-08-31", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f7/Notting_Hill_Carnival_2018_%283%29.jpg/960px-Notting_Hill_Carnival_2018_%283%29.jpg" },
+  { name: "Bermuda Carnival", destinationName: "Hamilton, Bermuda", description: "A vibrant Caribbean carnival celebration.", start: "2026-06-12", end: "2026-06-15", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/6/67/Carnival_Costume_in_Trinidad.jpg" },
+  { name: "Calgary Stampede", destinationName: "Calgary, Canada", description: "An annual rodeo, exhibition, and festival.", start: "2026-07-03", end: "2026-07-12", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/0/05/StampedeRodeo2002.JPG" },
   { name: "Inti Raymi", destinationName: "Cusco, Peru", description: "A religious ceremony of the Inca Empire in honor of the sun god Inti.", start: "2026-06-24", end: "2026-06-24", category: "RELIGIOUS" },
   { name: "Pushkar Camel Fair", destinationName: "Pushkar, India", description: "An annual multi-day livestock fair and cultural fete.", start: "2026-11-15", end: "2026-11-23", category: "CULTURAL" },
-  { name: "Vivid Sydney", destinationName: "Sydney, Australia", description: "An annual festival of light, music and ideas.", start: "2026-05-22", end: "2026-06-13", category: "CULTURAL" },
+  { name: "Vivid Sydney", destinationName: "Sydney, Australia", description: "An annual festival of light, music and ideas.", start: "2026-05-22", end: "2026-06-13", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/0/02/Vivid_Sydney_2024_-_Bright_Lights_Big_City.jpg" },
   { name: "White Nights Festival", destinationName: "St. Petersburg, Russia", description: "An annual international arts festival during the season of the midnight sun.", start: "2026-05-26", end: "2026-07-23", category: "CULTURAL" },
   { name: "Montreux Jazz Festival", destinationName: "Montreux, Switzerland", description: "A music festival held annually in Switzerland, on the Lake Geneva shoreline.", start: "2026-07-03", end: "2026-07-18", category: "MUSIC" },
   { name: "Roskilde Festival", destinationName: "Roskilde, Denmark", description: "A Danish music festival held south of Roskilde.", start: "2026-06-27", end: "2026-07-04", category: "MUSIC" },
   { name: "Sziget Festival", destinationName: "Budapest, Hungary", description: "One of the largest music and cultural festivals in Europe.", start: "2026-08-05", end: "2026-08-11", category: "MUSIC" },
   { name: "Hellfest", destinationName: "Clisson, France", description: "A French rock festival focusing on heavy metal music.", start: "2026-06-19", end: "2026-06-21", category: "MUSIC" },
-  { name: "Electric Daisy Carnival", destinationName: "Las Vegas, USA", description: "A globally renowned electronic dance music festival.", start: "2026-05-15", end: "2026-05-17", category: "MUSIC" },
+  { name: "Electric Daisy Carnival", destinationName: "Las Vegas, USA", description: "A globally renowned electronic dance music festival.", start: "2026-05-15", end: "2026-05-17", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Sven_Vath_playing_at_Amnesia.JPG/960px-Sven_Vath_playing_at_Amnesia.JPG" },
   { name: "Taste of Chicago", destinationName: "Chicago, USA", description: "The world's largest food festival.", start: "2026-07-08", end: "2026-07-12", category: "FOOD" },
-  { name: "Pizzafest", destinationName: "Naples, Italy", description: "A celebration of pizza in its birthplace.", start: "2026-09-04", end: "2026-09-13", category: "FOOD" },
+  { name: "Pizzafest", destinationName: "Naples, Italy", description: "A celebration of pizza in its birthplace.", start: "2026-09-04", end: "2026-09-13", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/5/57/Neapolitan_pizza_at_Trappica_%2848701940197%29.jpg" },
   { name: "Salon du Chocolat", destinationName: "Paris, France", description: "A yearly trade fair for the international chocolate industry.", start: "2026-10-28", end: "2026-11-01", category: "FOOD" },
   { name: "Melbourne Food and Wine Festival", destinationName: "Melbourne, Australia", description: "A gastronomic event celebrating food and wine.", start: "2026-03-13", end: "2026-03-22", category: "FOOD" },
   { name: "Strasbourg Christmas Market", destinationName: "Strasbourg, France", description: "One of the oldest and most famous Christmas markets in Europe.", start: "2026-11-27", end: "2026-12-30", category: "CULTURAL" },
   { name: "Sunburn Festival", destinationName: "Goa, India", description: "Asia's biggest electronic dance music festival on the beaches of Goa.", start: "2026-12-27", end: "2026-12-29", category: "MUSIC" },
-  { name: "Hornbill Festival", destinationName: "Kohima, India", description: "The 'Festival of Festivals' showcasing the rich culture of Nagaland tribes.", start: "2026-12-01", end: "2026-12-10", category: "CULTURAL" },
-  { name: "Mevlana Whirling Dervishes Festival", destinationName: "Konya, Turkey", description: "A spiritual and mesmerizing Sufi festival honoring the poet Rumi.", start: "2026-12-10", end: "2026-12-17", category: "RELIGIOUS" },
+  { name: "Hornbill Festival", destinationName: "Kohima, India", description: "The 'Festival of Festivals' showcasing the rich culture of Nagaland tribes.", start: "2026-12-01", end: "2026-12-10", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/cb/Kapamodzu.jpg/960px-Kapamodzu.jpg" },
+  { name: "Mevlana Whirling Dervishes Festival", destinationName: "Konya, Turkey", description: "A spiritual and mesmerizing Sufi festival honoring the poet Rumi.", start: "2026-12-10", end: "2026-12-17", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/b/bf/Whirlingdervishes.JPG" },
   { name: "Chichibu Night Festival", destinationName: "Saitama, Japan", description: "A famous Japanese winter festival featuring massive, ornate floats and fireworks.", start: "2026-12-02", end: "2026-12-03", category: "CULTURAL" },
   { name: "SnowGlobe Music Festival", destinationName: "South Lake Tahoe, USA", description: "An outdoor winter music festival combining skiing and electronic music.", start: "2026-12-29", end: "2026-12-31", category: "MUSIC" },
   { name: "Hogmanay", destinationName: "Edinburgh, Scotland", description: "Scotland's world-famous New Year celebration with street parties and firework displays.", start: "2026-12-30", end: "2026-12-31", category: "CULTURAL" },
@@ -170,47 +170,47 @@ const CURATED_FESTIVALS = [
   { name: "Christmas", destinationName: "Global", description: "The worldwide celebration of Christmas with lights, feasts, and gift-giving.", start: "2026-12-25", end: "2026-12-25", category: "RELIGIOUS" },
   { name: "New Year's Eve", destinationName: "Global", description: "Worldwide celebrations ringing in the new year with spectacular fireworks and parties.", start: "2026-12-31", end: "2026-12-31", category: "CULTURAL" },
   { name: "Halloween", destinationName: "Global", description: "Global spooky celebrations featuring costumes, trick-or-treating, and haunted houses.", start: "2026-10-31", end: "2026-10-31", category: "CULTURAL" },
-  { name: "Durga Puja", destinationName: "Kolkata, India", description: "Grand cultural and religious festival celebrating Goddess Durga with artistic pandals, music, and traditional feasts.", start: "2026-10-17", end: "2026-10-21", category: "CULTURAL" },
-  { name: "Ganesh Chaturthi", destinationName: "Mumbai, India", description: "Vibrant ten-day Hindu celebration honoring Lord Ganesha with ornate idols, processions, and festive sweets.", start: "2026-09-14", end: "2026-09-24", category: "RELIGIOUS" },
-  { name: "Navratri & Garba", destinationName: "Ahmedabad, India", description: "Nine nights of energetic Garba and Dandiya Raas folk dance in colorful traditional attire.", start: "2026-10-11", end: "2026-10-19", category: "CULTURAL" },
-  { name: "Onam", destinationName: "Kochi, India", description: "Kerala's harvest festival famous for floral pookalam carpets, snake boat races, and the grand Onasadya feast.", start: "2026-08-25", end: "2026-08-27", category: "CULTURAL" },
-  { name: "Pongal", destinationName: "Chennai, India", description: "South India's four-day harvest thanksgiving festival featuring decorated courtyards and ceremonial sweet rice.", start: "2026-01-14", end: "2026-01-17", category: "SEASONAL" },
-  { name: "Baisakhi", destinationName: "Amritsar, India", description: "Punjabi spring harvest festival marked by bhangra folk dances, fairs, and celebrations at the Golden Temple.", start: "2026-04-13", end: "2026-04-14", category: "SEASONAL" },
-  { name: "Lohri", destinationName: "Chandigarh, India", description: "Warm winter harvest festival celebrated around bonfires with folk songs, sesame sweets, and popcorn.", start: "2026-01-13", end: "2026-01-13", category: "SEASONAL" },
-  { name: "Rath Yatra", destinationName: "Puri, India", description: "Historic chariot festival where colossal wooden chariots carry deities through cheering crowds in Puri.", start: "2026-07-16", end: "2026-07-24", category: "RELIGIOUS" },
-  { name: "Rann Utsav", destinationName: "Kutch, India", description: "Cultural desert carnival on the white salt flats of Kutch featuring folk music, crafts, and moonlit nights.", start: "2026-11-01", end: "2026-12-31", category: "CULTURAL" },
-  { name: "Hemis Festival", destinationName: "Leh, India", description: "Buddhist monastery festival in Ladakh renowned for masked Cham dances and traditional Tibetan music.", start: "2026-06-25", end: "2026-06-26", category: "CULTURAL" },
-  { name: "Ziro Festival of Music", destinationName: "Ziro, India", description: "Scenic outdoor indie music festival set amidst the lush rice fields and pine hills of Arunachal Pradesh.", start: "2026-09-24", end: "2026-09-27", category: "MUSIC" },
-  { name: "Jaipur Literature Festival", destinationName: "Jaipur, India", description: "One of the world's largest free literary gatherings bringing authors, thinkers, and cultural performances to Jaipur.", start: "2026-01-15", end: "2026-01-19", category: "CULTURAL" },
-  { name: "Konark Dance Festival", destinationName: "Konark, India", description: "Classical Indian dance showcase held against the illuminated backdrop of the historic Konark Sun Temple.", start: "2026-12-01", end: "2026-12-05", category: "CULTURAL" },
-  { name: "Bihu Festival", destinationName: "Guwahati, India", description: "Assam's joyous spring celebration featuring Bihu folk dances, traditional drums, and community feasts.", start: "2026-04-14", end: "2026-04-20", category: "SEASONAL" },
-  { name: "Mysuru Dasara", destinationName: "Mysuru, India", description: "Royal ten-day celebration culminating in the illuminated Mysore Palace and grand Jumbo Savari procession.", start: "2026-10-11", end: "2026-10-20", category: "CULTURAL" },
-  { name: "Eid al-Fitr", destinationName: "Global", description: "Joyous celebration marking the end of Ramadan with morning prayers, festive feasts, sweets, and family gatherings.", start: "2026-03-20", end: "2026-03-21", category: "RELIGIOUS" },
-  { name: "Eid al-Adha", destinationName: "Global", description: "Major Islamic festival centered on devotion, charity, community prayers, and shared celebratory meals.", start: "2026-05-27", end: "2026-05-30", category: "RELIGIOUS" },
-  { name: "Easter Celebrations", destinationName: "Vatican City, Italy", description: "Solemn and festive Christian celebration marked by St. Peter's Square gatherings, parades, and spring traditions.", start: "2026-04-05", end: "2026-04-06", category: "RELIGIOUS" },
-  { name: "Hanukkah", destinationName: "Jerusalem, Israel", description: "The eight-day Jewish Festival of Lights celebrated with menorah lightings, songs, and traditional dishes.", start: "2026-12-04", end: "2026-12-12", category: "RELIGIOUS" },
-  { name: "Vesak (Buddha Day)", destinationName: "Kandy, Sri Lanka", description: "Colorful Buddhist celebration featuring glowing paper lanterns, temple ceremonies, and illuminated street displays.", start: "2026-05-01", end: "2026-05-02", category: "RELIGIOUS" },
-  { name: "Loy Krathong", destinationName: "Chiang Mai, Thailand", description: "Enchanting Thai Festival of Lights where candlelit lotus floats and sky lanterns illuminate rivers and night skies.", start: "2026-11-24", end: "2026-11-26", category: "CULTURAL" },
-  { name: "Thaipusam", destinationName: "Kuala Lumpur, Malaysia", description: "Dramatic Hindu festival featuring colorful kavadi processions leading up the iconic Batu Caves steps.", start: "2026-02-01", end: "2026-02-01", category: "RELIGIOUS" },
-  { name: "Seollal (Korean New Year)", destinationName: "Seoul, South Korea", description: "Traditional Lunar New Year in Korea with ancestral rites, hanbok attire, folk games, and tteokguk soup.", start: "2026-02-17", end: "2026-02-19", category: "SEASONAL" },
-  { name: "Tet (Vietnamese New Year)", destinationName: "Hanoi, Vietnam", description: "Vietnam's biggest annual holiday welcoming spring with peach blossoms, lion dances, and family reunions.", start: "2026-02-17", end: "2026-02-21", category: "SEASONAL" },
-  { name: "Bastille Day", destinationName: "Paris, France", description: "France's national celebration featuring Champs-Elysees military parades, concerts, and Eiffel Tower fireworks.", start: "2026-07-14", end: "2026-07-14", category: "CULTURAL" },
-  { name: "San Fermin (Running of the Bulls)", destinationName: "Pamplona, Spain", description: "Iconic weeklong Spanish fiesta famous for morning bull runs, brass bands, and white-and-red street celebrations.", start: "2026-07-06", end: "2026-07-14", category: "CULTURAL" },
-  { name: "Fallas of Valencia", destinationName: "Valencia, Spain", description: "Spectacular street festival featuring towering satirical sculptures, fireworks, and a dramatic final night bonfire.", start: "2026-03-15", end: "2026-03-19", category: "CULTURAL" },
-  { name: "Cologne Carnival", destinationName: "Cologne, Germany", description: "One of Europe's liveliest street carnivals with whimsical costumes, Rose Monday parades, and folk music.", start: "2026-02-12", end: "2026-02-18", category: "CULTURAL" },
-  { name: "Trinidad and Tobago Carnival", destinationName: "Port of Spain, Trinidad & Tobago", description: "Explosive Caribbean carnival celebrating steelpan music, soca rhythms, and dazzling masquerade bands.", start: "2026-02-16", end: "2026-02-17", category: "MUSIC" },
-  { name: "Midsummer (Midsommar)", destinationName: "Stockholm, Sweden", description: "Beloved Nordic summer solstice celebration with flower crowns, maypole dancing, and lakeside gatherings.", start: "2026-06-19", end: "2026-06-21", category: "SEASONAL" },
-  { name: "Up Helly Aa", destinationName: "Lerwick, Scotland", description: "Dramatic winter fire festival in Shetland featuring torchlit Viking processions and the burning of a galley ship.", start: "2026-01-27", end: "2026-01-28", category: "CULTURAL" },
-  { name: "SXSW (South by Southwest)", destinationName: "Austin, USA", description: "Global convergence of live music showcases, independent film premieres, and interactive culture in Austin.", start: "2026-03-12", end: "2026-03-21", category: "MUSIC" },
-  { name: "Primavera Sound", destinationName: "Barcelona, Spain", description: "Premier European seaside music festival hosting diverse indie, electronic, and global headliners in Barcelona.", start: "2026-06-03", end: "2026-06-07", category: "MUSIC" },
-  { name: "Bonnaroo Music Festival", destinationName: "Manchester, USA", description: "Four-day Tennessee camping and music festival celebrating rock, hip-hop, electronic, and community spirit.", start: "2026-06-11", end: "2026-06-14", category: "MUSIC" },
-  { name: "Salzburg Festival", destinationName: "Salzburg, Austria", description: "World-renowned summer celebration of opera, classical concerts, and theatre in Mozart's birthplace.", start: "2026-07-18", end: "2026-08-30", category: "MUSIC" },
-  { name: "Sanja Matsuri", destinationName: "Tokyo, Japan", description: "One of Tokyo's three great Shinto festivals with lively mikoshi portable shrine parades in Asakusa.", start: "2026-05-15", end: "2026-05-17", category: "CULTURAL" },
-  { name: "Venice Biennale", destinationName: "Venice, Italy", description: "Prestigious international exhibition of contemporary art and national pavilions set across historic Venice.", start: "2026-05-09", end: "2026-11-22", category: "CULTURAL" },
-  { name: "Tapati Rapa Nui", destinationName: "Easter Island, Chile", description: "Vibrant Polynesian cultural festival celebrating Rapa Nui heritage through music, dance, body art, and traditional sports.", start: "2026-02-01", end: "2026-02-14", category: "CULTURAL" },
-  { name: "Taste of London", destinationName: "London, UK", description: "Open-air culinary showcase in Regent's Park featuring top London chefs, tasting plates, and artisan drinks.", start: "2026-06-17", end: "2026-06-21", category: "FOOD" },
-  { name: "Dubai Food Festival", destinationName: "Dubai, UAE", description: "Citywide gastronomic celebration highlighting Emirati heritage, beach canteens, and Michelin-starred dining.", start: "2026-04-24", end: "2026-05-10", category: "FOOD" },
-  { name: "Singapore Food Festival", destinationName: "Singapore, Singapore", description: "Celebration of Singapore's multicultural culinary heritage from UNESCO-recognized hawker stalls to modern dining.", start: "2026-07-10", end: "2026-07-26", category: "FOOD" }
+  { name: "Durga Puja", destinationName: "Kolkata, India", description: "Grand cultural and religious festival celebrating Goddess Durga with artistic pandals, music, and traditional feasts.", start: "2026-10-17", end: "2026-10-21", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg/960px-%E0%A6%AC%E0%A6%BE%E0%A6%97%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%B8%E0%A6%BE%E0%A6%B0%E0%A7%8D%E0%A6%AC%E0%A6%9C%E0%A6%A8%E0%A7%80%E0%A6%A8_%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%97%E0%A7%8B%E0%A7%8E%E0%A6%B8%E0%A6%AC_%E0%A7%A8%E0%A7%A6%E0%A7%A7%E0%A7%AE.jpg" },
+  { name: "Ganesh Chaturthi", destinationName: "Mumbai, India", description: "Vibrant ten-day Hindu celebration honoring Lord Ganesha with ornate idols, processions, and festive sweets.", start: "2026-09-14", end: "2026-09-24", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Ganesh_pundal.jpg/960px-Ganesh_pundal.jpg" },
+  { name: "Navratri & Garba", destinationName: "Ahmedabad, India", description: "Nine nights of energetic Garba and Dandiya Raas folk dance in colorful traditional attire.", start: "2026-10-11", end: "2026-10-19", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/3/39/Garba_%28dance%29.jpg" },
+  { name: "Onam", destinationName: "Kochi, India", description: "Kerala's harvest festival famous for floral pookalam carpets, snake boat races, and the grand Onasadya feast.", start: "2026-08-25", end: "2026-08-27", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/8/87/Onapookkalam.jpg" },
+  { name: "Pongal", destinationName: "Chennai, India", description: "South India's four-day harvest thanksgiving festival featuring decorated courtyards and ceremonial sweet rice.", start: "2026-01-14", end: "2026-01-17", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/0/0b/Pongal_fest.jpg" },
+  { name: "Baisakhi", destinationName: "Amritsar, India", description: "Punjabi spring harvest festival marked by bhangra folk dances, fairs, and celebrations at the Golden Temple.", start: "2026-04-13", end: "2026-04-14", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/1/1c/Bhangra-dance.jpg" },
+  { name: "Lohri", destinationName: "Chandigarh, India", description: "Warm winter harvest festival celebrated around bonfires with folk songs, sesame sweets, and popcorn.", start: "2026-01-13", end: "2026-01-13", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/d/dd/Lohri_bonfire.png" },
+  { name: "Rath Yatra", destinationName: "Puri, India", description: "Historic chariot festival where colossal wooden chariots carry deities through cheering crowds in Puri.", start: "2026-07-16", end: "2026-07-24", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/2/20/Rath_Yatra_Puri_07-11027.jpg" },
+  { name: "Rann Utsav", destinationName: "Kutch, India", description: "Cultural desert carnival on the white salt flats of Kutch featuring folk music, crafts, and moonlit nights.", start: "2026-11-01", end: "2026-12-31", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Rann_of_Kutch_-_White_Desert.jpg/960px-Rann_of_Kutch_-_White_Desert.jpg" },
+  { name: "Hemis Festival", destinationName: "Leh, India", description: "Buddhist monastery festival in Ladakh renowned for masked Cham dances and traditional Tibetan music.", start: "2026-06-25", end: "2026-06-26", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Hemis_Monastery_02.jpg/960px-Hemis_Monastery_02.jpg" },
+  { name: "Ziro Festival of Music", destinationName: "Ziro, India", description: "Scenic outdoor indie music festival set amidst the lush rice fields and pine hills of Arunachal Pradesh.", start: "2026-09-24", end: "2026-09-27", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1e/A_cross_section_of_luch_green_valley_of_Ziro.jpg/960px-A_cross_section_of_luch_green_valley_of_Ziro.jpg" },
+  { name: "Jaipur Literature Festival", destinationName: "Jaipur, India", description: "One of the world's largest free literary gatherings bringing authors, thinkers, and cultural performances to Jaipur.", start: "2026-01-15", end: "2026-01-19", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg" },
+  { name: "Konark Dance Festival", destinationName: "Konark, India", description: "Classical Indian dance showcase held against the illuminated backdrop of the historic Konark Sun Temple.", start: "2026-12-01", end: "2026-12-05", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/Konarka_Temple.jpg/960px-Konarka_Temple.jpg" },
+  { name: "Bihu Festival", destinationName: "Guwahati, India", description: "Assam's joyous spring celebration featuring Bihu folk dances, traditional drums, and community feasts.", start: "2026-04-14", end: "2026-04-20", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/4/48/Bihu-Dance-assam.jpg" },
+  { name: "Mysuru Dasara", destinationName: "Mysuru, India", description: "Royal ten-day celebration culminating in the illuminated Mysore Palace and grand Jumbo Savari procession.", start: "2026-10-11", end: "2026-10-20", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Mysore_Palace_Dussera_%2829633564994%29.jpg/960px-Mysore_Palace_Dussera_%2829633564994%29.jpg" },
+  { name: "Eid al-Fitr", destinationName: "Global", description: "Joyous celebration marking the end of Ramadan with morning prayers, festive feasts, sweets, and family gatherings.", start: "2026-03-20", end: "2026-03-21", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Eid_al_fitr_photo.jpg/960px-Eid_al_fitr_photo.jpg" },
+  { name: "Eid al-Adha", destinationName: "Global", description: "Major Islamic festival centered on devotion, charity, community prayers, and shared celebratory meals.", start: "2026-05-27", end: "2026-05-30", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/98/Eid_al_adha_compilation.jpg/960px-Eid_al_adha_compilation.jpg" },
+  { name: "Easter Celebrations", destinationName: "Vatican City, Italy", description: "Solemn and festive Christian celebration marked by St. Peter's Square gatherings, parades, and spring traditions.", start: "2026-04-05", end: "2026-04-06", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Bg-easter-eggs.jpg/960px-Bg-easter-eggs.jpg" },
+  { name: "Hanukkah", destinationName: "Jerusalem, Israel", description: "The eight-day Jewish Festival of Lights celebrated with menorah lightings, songs, and traditional dishes.", start: "2026-12-04", end: "2026-12-12", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/86/Hanukkah_%D7%97%D7%92_%D7%97%D7%A0%D7%95%D7%9B%D7%94.jpg/960px-Hanukkah_%D7%97%D7%92_%D7%97%D7%A0%D7%95%D7%9B%D7%94.jpg" },
+  { name: "Vesak (Buddha Day)", destinationName: "Kandy, Sri Lanka", description: "Colorful Buddhist celebration featuring glowing paper lanterns, temple ceremonies, and illuminated street displays.", start: "2026-05-01", end: "2026-05-02", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/1_Wesak_Day_%28in_Thailand%29_2007.jpg/960px-1_Wesak_Day_%28in_Thailand%29_2007.jpg" },
+  { name: "Loy Krathong", destinationName: "Chiang Mai, Thailand", description: "Enchanting Thai Festival of Lights where candlelit lotus floats and sky lanterns illuminate rivers and night skies.", start: "2026-11-24", end: "2026-11-26", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Thai_people_setting_their_candle-lit_krathongs_in_the_Ping_river_at_night_during_Loy_Krathong_2015-10_%2822715933524%29.jpg/960px-Thai_people_setting_their_candle-lit_krathongs_in_the_Ping_river_at_night_during_Loy_Krathong_2015-10_%2822715933524%29.jpg" },
+  { name: "Thaipusam", destinationName: "Kuala Lumpur, Malaysia", description: "Dramatic Hindu festival featuring colorful kavadi processions leading up the iconic Batu Caves steps.", start: "2026-02-01", end: "2026-02-01", category: "RELIGIOUS", image: "https://upload.wikimedia.org/wikipedia/commons/f/f7/Penang_thaipusam_Kavadi_procceession.jpg" },
+  { name: "Seollal (Korean New Year)", destinationName: "Seoul, South Korea", description: "Traditional Lunar New Year in Korea with ancestral rites, hanbok attire, folk games, and tteokguk soup.", start: "2026-02-17", end: "2026-02-19", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Korea_2013_Seollal_11.jpg/960px-Korea_2013_Seollal_11.jpg" },
+  { name: "Tet (Vietnamese New Year)", destinationName: "Hanoi, Vietnam", description: "Vietnam's biggest annual holiday welcoming spring with peach blossoms, lion dances, and family reunions.", start: "2026-02-17", end: "2026-02-21", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Xuan_2016_Binh_Than%2C_duong_nguyen_hue%2C_phuong_ben_nghe%2C_Qu%E1%BA%ADn_1%2C_TPHCM%2C_Vi%E1%BB%87t_Nam_-_panoramio.jpg/960px-Xuan_2016_Binh_Than%2C_duong_nguyen_hue%2C_phuong_ben_nghe%2C_Qu%E1%BA%ADn_1%2C_TPHCM%2C_Vi%E1%BB%87t_Nam_-_panoramio.jpg" },
+  { name: "Bastille Day", destinationName: "Paris, France", description: "France's national celebration featuring Champs-Elysees military parades, concerts, and Eiffel Tower fireworks.", start: "2026-07-14", end: "2026-07-14", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/en/thumb/1/16/Feu_d%27artifice_du_14_juillet_2017_depuis_le_champ_de_Mars_%C3%A0_Paris%2C_devant_la_Tour_Eiffel%2C_Bastille_day_2017_%2835118978683%29.jpg/960px-Feu_d%27artifice_du_14_juillet_2017_depuis_le_champ_de_Mars_%C3%A0_Paris%2C_devant_la_Tour_Eiffel%2C_Bastille_day_2017_%2835118978683%29.jpg" },
+  { name: "San Fermin (Running of the Bulls)", destinationName: "Pamplona, Spain", description: "Iconic weeklong Spanish fiesta famous for morning bull runs, brass bands, and white-and-red street celebrations.", start: "2026-07-06", end: "2026-07-14", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Sanfermines_Vaquillas_Pamplona_08.jpg/960px-Sanfermines_Vaquillas_Pamplona_08.jpg" },
+  { name: "Fallas of Valencia", destinationName: "Valencia, Spain", description: "Spectacular street festival featuring towering satirical sculptures, fireworks, and a dramatic final night bonfire.", start: "2026-03-15", end: "2026-03-19", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/2/23/Natura_Mare_%282%29.jpg" },
+  { name: "Cologne Carnival", destinationName: "Cologne, Germany", description: "One of Europe's liveliest street carnivals with whimsical costumes, Rose Monday parades, and folk music.", start: "2026-02-12", end: "2026-02-18", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Fastnachtsumzug%2C_Rottweil%2C_S%C3%BCddeutschland.jpg/960px-Fastnachtsumzug%2C_Rottweil%2C_S%C3%BCddeutschland.jpg" },
+  { name: "Trinidad and Tobago Carnival", destinationName: "Port of Spain, Trinidad & Tobago", description: "Explosive Caribbean carnival celebrating steelpan music, soca rhythms, and dazzling masquerade bands.", start: "2026-02-16", end: "2026-02-17", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/6/6d/Orange_Carnival_Masqueraders_in_Trinidad.jpg" },
+  { name: "Midsummer (Midsommar)", destinationName: "Stockholm, Sweden", description: "Beloved Nordic summer solstice celebration with flower crowns, maypole dancing, and lakeside gatherings.", start: "2026-06-19", end: "2026-06-21", category: "SEASONAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Mittsommerfest_in_Norwegen%2C_Insel_Tysnes_IMG_4425WI.jpg/960px-Mittsommerfest_in_Norwegen%2C_Insel_Tysnes_IMG_4425WI.jpg" },
+  { name: "Up Helly Aa", destinationName: "Lerwick, Scotland", description: "Dramatic winter fire festival in Shetland featuring torchlit Viking processions and the burning of a galley ship.", start: "2026-01-27", end: "2026-01-28", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/d/df/Guisers_at_Uyeasound_Up_Helly_Aa_-_geograph.org.uk_-_1706010.jpg" },
+  { name: "SXSW (South by Southwest)", destinationName: "Austin, USA", description: "Global convergence of live music showcases, independent film premieres, and interactive culture in Austin.", start: "2026-03-12", end: "2026-03-21", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/66/SXSW_Center_%2854987238776%29.jpg/960px-SXSW_Center_%2854987238776%29.jpg" },
+  { name: "Primavera Sound", destinationName: "Barcelona, Spain", description: "Premier European seaside music festival hosting diverse indie, electronic, and global headliners in Barcelona.", start: "2026-06-03", end: "2026-06-07", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/Primavera_Sound_main_stages_area_2.jpg/960px-Primavera_Sound_main_stages_area_2.jpg" },
+  { name: "Bonnaroo Music Festival", destinationName: "Manchester, USA", description: "Four-day Tennessee camping and music festival celebrating rock, hip-hop, electronic, and community spirit.", start: "2026-06-11", end: "2026-06-14", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/en/2/2d/BonnarooDay.JPG" },
+  { name: "Salzburg Festival", destinationName: "Salzburg, Austria", description: "World-renowned summer celebration of opera, classical concerts, and theatre in Mozart's birthplace.", start: "2026-07-18", end: "2026-08-30", category: "MUSIC", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Salzburg_%2848489551981%29.jpg/960px-Salzburg_%2848489551981%29.jpg" },
+  { name: "Sanja Matsuri", destinationName: "Tokyo, Japan", description: "One of Tokyo's three great Shinto festivals with lively mikoshi portable shrine parades in Asakusa.", start: "2026-05-15", end: "2026-05-17", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/35/View_of_mikoshi_from_sensoji_Sanja_Matsuri_2006-3.jpg/960px-View_of_mikoshi_from_sensoji_Sanja_Matsuri_2006-3.jpg" },
+  { name: "Venice Biennale", destinationName: "Venice, Italy", description: "Prestigious international exhibition of contemporary art and national pavilions set across historic Venice.", start: "2026-05-09", end: "2026-11-22", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/La_Biennale_di_Venezia_2019.jpg/960px-La_Biennale_di_Venezia_2019.jpg" },
+  { name: "Tapati Rapa Nui", destinationName: "Easter Island, Chile", description: "Vibrant Polynesian cultural festival celebrating Rapa Nui heritage through music, dance, body art, and traditional sports.", start: "2026-02-01", end: "2026-02-14", category: "CULTURAL", image: "https://upload.wikimedia.org/wikipedia/commons/5/50/AhuTongariki.JPG" },
+  { name: "Taste of London", destinationName: "London, UK", description: "Open-air culinary showcase in Regent's Park featuring top London chefs, tasting plates, and artisan drinks.", start: "2026-06-17", end: "2026-06-21", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/London_2018_March_IMG_0663.jpg/960px-London_2018_March_IMG_0663.jpg" },
+  { name: "Dubai Food Festival", destinationName: "Dubai, UAE", description: "Citywide gastronomic celebration highlighting Emirati heritage, beach canteens, and Michelin-starred dining.", start: "2026-04-24", end: "2026-05-10", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/a/ae/Luqaimat.jpg" },
+  { name: "Singapore Food Festival", destinationName: "Singapore, Singapore", description: "Celebration of Singapore's multicultural culinary heritage from UNESCO-recognized hawker stalls to modern dining.", start: "2026-07-10", end: "2026-07-26", category: "FOOD", image: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Smith_Street_2.JPG" }
 ];
 
 const shiftToCurrentYear = (isoDateStr) => {
@@ -220,10 +220,11 @@ const shiftToCurrentYear = (isoDateStr) => {
 };
 
 let syncPromise = null;
+let imagesSynced = false;
 
 const seedFestivalsIfEmpty = async () => {
   const count = await Festival.countDocuments();
-  if (count >= CURATED_FESTIVALS.length) return;
+  if (count >= CURATED_FESTIVALS.length && imagesSynced) return;
 
   if (syncPromise) {
     return syncPromise;
@@ -231,12 +232,29 @@ const seedFestivalsIfEmpty = async () => {
 
   syncPromise = (async () => {
     try {
-      const existingDocs = await Festival.find({}).select("name").lean();
-      const existingNames = new Set(existingDocs.map((d) => String(d.name || "").trim().toLowerCase()));
+      const existingDocs = await Festival.find({}).select("name image").lean();
+      const existingByName = new Map(
+        existingDocs.map((d) => [String(d.name || "").trim().toLowerCase(), d])
+      );
+
+      const bulkImageUpdates = [];
 
       for (let i = 0; i < CURATED_FESTIVALS.length; i++) {
         const fest = CURATED_FESTIVALS[i];
-        if (existingNames.has(fest.name.trim().toLowerCase())) continue;
+        const key = fest.name.trim().toLowerCase();
+        const existing = existingByName.get(key);
+
+        if (existing) {
+          if (fest.image && existing.image !== fest.image) {
+            bulkImageUpdates.push({
+              updateOne: {
+                filter: { _id: existing._id },
+                update: { $set: { image: fest.image } },
+              },
+            });
+          }
+          continue;
+        }
 
         try {
           const destination = await findOrCreateDestinationByName(fest.destinationName);
@@ -246,7 +264,7 @@ const seedFestivalsIfEmpty = async () => {
             endDate.setFullYear(endDate.getFullYear() + 1);
           }
 
-          const imageUrl = getDestinationImage(fest.destinationName);
+          const imageUrl = fest.image || getDestinationImage(fest.destinationName);
 
           await Festival.create({
             name: fest.name,
@@ -257,11 +275,16 @@ const seedFestivalsIfEmpty = async () => {
             category: fest.category,
             image: imageUrl,
           });
-          existingNames.add(fest.name.trim().toLowerCase());
+          existingByName.set(key, { name: fest.name, image: imageUrl });
         } catch (e) {
           console.warn("Festival seed skipped:", fest.name, e.message);
         }
       }
+
+      if (bulkImageUpdates.length > 0) {
+        await Festival.bulkWrite(bulkImageUpdates);
+      }
+      imagesSynced = true;
     } finally {
       syncPromise = null;
     }
