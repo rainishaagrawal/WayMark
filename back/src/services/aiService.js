@@ -493,6 +493,10 @@ export const aiChatAssistant = async (message, context = {}) => {
   };
 
   const result = await executeAiPrompt(prompt, "You are WayMark Chatbot. Reply concisely in JSON only.", mockFallback);
+  if (result === mockFallback) {
+    throw new ApiError(503, "AI Assistant is temporarily unavailable. Please try again shortly.");
+  }
+
   const chatOutputSchema = Joi.object({
     reply: Joi.string().min(1).max(3000).required(),
     suggestions: Joi.array().items(Joi.string().max(200)).max(10).default([]),
@@ -500,7 +504,7 @@ export const aiChatAssistant = async (message, context = {}) => {
 
   const { error, value } = chatOutputSchema.validate(result);
   if (error) {
-    return mockFallback;
+    throw new ApiError(502, "AI Assistant returned an invalid response format. Please try again.");
   }
   return value;
 };

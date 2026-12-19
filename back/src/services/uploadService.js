@@ -38,15 +38,12 @@ export const uploadFileToCloud = async (userId, file) => {
       });
       uploadStream.end(file.buffer);
     } else {
-      UploadedMedia.create({
-        user: userId,
-        originalName: file.originalname || "mock_file.jpg",
-        cloudUrl: `https://via.placeholder.com/800x600?text=${encodeURIComponent(file.originalname || "Upload")}`,
-        publicId: `mock_${Date.now()}`,
-        fileType: "image",
-        mimeType: file.mimetype || "image/jpeg",
-        size: file.size || 1024,
-      }).then(resolve).catch(reject);
+      reject(
+        new ApiError(
+          HTTP_STATUS.SERVICE_UNAVAILABLE,
+          "Media upload service is not configured. Please configure Cloudinary credentials."
+        )
+      );
     }
   });
 };
