@@ -8,6 +8,9 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import api from '../utils/axios';
 import { useCurrency } from '../context/CurrencyContext';
+import { getSessionCache, setSessionCache } from '../utils/sessionCache';
+
+const EXPLORE_CACHE_KEY = 'waymark_explore_catalog_6h_v1';
 
 // --- AI-generated trip data for each destination ---
 const AI_TRIPS = [
@@ -432,8 +435,8 @@ export default function Explore() {
   const urlQuery = searchParams.get('q') || '';
   const [searchQuery, setSearchQuery] = useState(urlQuery);
   const [wishlistNames, setWishlistNames] = useState([]);
-  const [catalogDestinations, setCatalogDestinations] = useState([]);
-  const [catalogLoading, setCatalogLoading] = useState(true);
+  const [catalogDestinations, setCatalogDestinations] = useState(() => getSessionCache(EXPLORE_CACHE_KEY) || []);
+  const [catalogLoading, setCatalogLoading] = useState(() => !getSessionCache(EXPLORE_CACHE_KEY));
   const [apiDestinations, setApiDestinations] = useState([]);
   const [searchResults, setSearchResults] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -453,7 +456,9 @@ export default function Explore() {
 
   useEffect(() => {
     fetchWishlist();
-    fetchCatalog();
+    if (!getSessionCache(EXPLORE_CACHE_KEY)) {
+      fetchCatalog();
+    }
     fetchPersonalized(userLocation);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -473,6 +478,13 @@ export default function Explore() {
   }, [activeTab, activeRegion, urlQuery]);
 
   const fetchCatalog = async () => {
+    const cached = getSessionCache(EXPLORE_CACHE_KEY);
+    if (cached) {
+      setCatalogDestinations(cached);
+      setCatalogLoading(false);
+      return;
+    }
+
     setCatalogLoading(true);
     try {
       const firstRes = await api.get('/destinations?page=1&limit=50&minRating=4');
@@ -494,6 +506,9 @@ export default function Explore() {
           ...restResponses.flatMap((res) => res.data?.destinations || []),
         ];
         setCatalogDestinations(merged);
+        setSessionCache(EXPLORE_CACHE_KEY, merged);
+      } else {
+        setSessionCache(EXPLORE_CACHE_KEY, firstBatch);
       }
     } catch (_) {
       setCatalogDestinations([]);

@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, MapPin, Search, Loader2, Globe, Music, Utensils, Sun, Heart, X } from 'lucide-react';
 import api from '../utils/axios';
+import { getSessionCache, setSessionCache } from '../utils/sessionCache';
+
+const FESTIVALS_CACHE_KEY = 'waymark_festivals_catalog_6h_v1';
 
 const FALLBACK_FESTIVAL_IMAGE = 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=800&q=80';
 
@@ -23,14 +26,16 @@ const CATEGORY_COLORS = {
 
 export default function Festivals() {
   const [selectedFestival, setSelectedFestival] = useState(null);
-  const [festivals, setFestivals] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [festivals, setFestivals] = useState(() => getSessionCache(FESTIVALS_CACHE_KEY) || []);
+  const [loading, setLoading] = useState(() => !getSessionCache(FESTIVALS_CACHE_KEY));
   const [query, setQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('');
   const [visibleCount, setVisibleCount] = useState(32);
 
   useEffect(() => {
-    fetchFestivals();
+    if (!getSessionCache(FESTIVALS_CACHE_KEY)) {
+      fetchFestivals();
+    }
   }, []);
 
   useEffect(() => {
@@ -38,8 +43,17 @@ export default function Festivals() {
   }, [activeCategory]);
 
   const fetchFestivals = async (q) => {
-    setLoading(true);
     setVisibleCount(32);
+    if (!q) {
+      const cached = getSessionCache(FESTIVALS_CACHE_KEY);
+      if (cached) {
+        setFestivals(cached);
+        setLoading(false);
+        return;
+      }
+    }
+
+    setLoading(true);
     try {
       if (q) {
         const res = await api.get(`/festivals/search?q=${encodeURIComponent(q)}`);
@@ -62,10 +76,14 @@ export default function Festivals() {
         const restResponses = await Promise.all(
           pageNumbers.map((page) => api.get(`/festivals?page=${page}&limit=100`))
         );
-        setFestivals([
+        const merged = [
           ...firstBatch,
           ...restResponses.flatMap((res) => res.data?.festivals || []),
-        ]);
+        ];
+        setFestivals(merged);
+        setSessionCache(FESTIVALS_CACHE_KEY, merged);
+      } else {
+        setSessionCache(FESTIVALS_CACHE_KEY, firstBatch);
       }
     } catch (e) {
       setFestivals([]);
