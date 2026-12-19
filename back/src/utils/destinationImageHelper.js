@@ -22,6 +22,10 @@ const DESTINATION_IMAGE_MAP = [
   { keywords: ["iceland", "reykjavik"], image: "https://images.unsplash.com/photo-1531168556467-80aace0d0144?auto=format&fit=crop&w=1200&q=80" },
   { keywords: ["peru", "cusco", "machu picchu"], image: "https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=1200&q=80" },
   { keywords: ["egypt", "cairo", "giza"], image: "https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=1200&q=80" },
+  { keywords: ["india", "jaipur", "mumbai", "kolkata", "kochi", "chennai", "amritsar", "chandigarh", "puri", "kutch", "leh", "ziro", "konark", "guwahati", "mysuru", "goa", "mathura", "prayagraj", "pushkar", "kohima"], image: "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=1200&q=80" },
+  { keywords: ["spain", "barcelona", "valencia", "pamplona", "madrid"], image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=1200&q=80" },
+  { keywords: ["rio", "brazil", "trinidad", "bermuda", "miami", "chile"], image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" },
+  { keywords: ["global"], image: "https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=1200&q=80" },
 ];
 
 const FALLBACK_IMAGES = [

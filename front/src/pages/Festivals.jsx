@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Calendar, MapPin, Search, Loader2, Globe, Music, Utensils, Sun, Heart, X } from 'lucide-react';
 import api from '../utils/axios';
 
+const FALLBACK_FESTIVAL_IMAGE = 'https://images.unsplash.com/photo-1507608616759-54f48f0af0ee?auto=format&fit=crop&w=800&q=80';
+
 const CATEGORIES = [
   { label: 'All Events', value: '', icon: Globe },
   { label: 'Cultural', value: 'CULTURAL', icon: Globe },
@@ -35,7 +37,7 @@ export default function Festivals() {
     try {
       const endpoint = q
         ? `/festivals/search?q=${encodeURIComponent(q)}`
-        : '/festivals';
+        : '/festivals?limit=100';
       const res = await api.get(endpoint);
       setFestivals(res.data?.festivals || []);
     } catch (e) {
@@ -151,10 +153,11 @@ export default function Festivals() {
               >
                 <div className="relative h-44 overflow-hidden">
                   <img
-                    src={fest.image || fest.destination?.images?.[0]}
+                    src={fest.image || fest.destination?.images?.[0] || FALLBACK_FESTIVAL_IMAGE}
                     alt={fest.name}
                     loading="lazy"
                     referrerPolicy="no-referrer"
+                    onError={(e) => { e.currentTarget.src = FALLBACK_FESTIVAL_IMAGE; }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   {fest.category && (
@@ -225,9 +228,10 @@ export default function Festivals() {
             </button>
             <h2 className="text-2xl font-bold text-[#1A3626] mb-4 pr-10">{selectedFestival.name}</h2>
             <img
-              src={selectedFestival.image || selectedFestival.destination?.images?.[0]}
+              src={selectedFestival.image || selectedFestival.destination?.images?.[0] || FALLBACK_FESTIVAL_IMAGE}
               alt={selectedFestival.name}
               referrerPolicy="no-referrer"
+              onError={(e) => { e.currentTarget.src = FALLBACK_FESTIVAL_IMAGE; }}
               className="w-full h-56 object-cover rounded-[16px] mb-5 shadow-sm"
             />
             <p className="text-sm text-[#8B8B8B] mb-5 leading-relaxed">{selectedFestival.description}</p>

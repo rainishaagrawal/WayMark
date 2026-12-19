@@ -169,7 +169,48 @@ const CURATED_FESTIVALS = [
   { name: "Krampusnacht", destinationName: "Salzburg, Austria", description: "A traditional European winter festival where people dress as Krampus.", start: "2026-12-05", end: "2026-12-06", category: "CULTURAL" },
   { name: "Christmas", destinationName: "Global", description: "The worldwide celebration of Christmas with lights, feasts, and gift-giving.", start: "2026-12-25", end: "2026-12-25", category: "RELIGIOUS" },
   { name: "New Year's Eve", destinationName: "Global", description: "Worldwide celebrations ringing in the new year with spectacular fireworks and parties.", start: "2026-12-31", end: "2026-12-31", category: "CULTURAL" },
-  { name: "Halloween", destinationName: "Global", description: "Global spooky celebrations featuring costumes, trick-or-treating, and haunted houses.", start: "2026-10-31", end: "2026-10-31", category: "CULTURAL" }
+  { name: "Halloween", destinationName: "Global", description: "Global spooky celebrations featuring costumes, trick-or-treating, and haunted houses.", start: "2026-10-31", end: "2026-10-31", category: "CULTURAL" },
+  { name: "Durga Puja", destinationName: "Kolkata, India", description: "Grand cultural and religious festival celebrating Goddess Durga with artistic pandals, music, and traditional feasts.", start: "2026-10-17", end: "2026-10-21", category: "CULTURAL" },
+  { name: "Ganesh Chaturthi", destinationName: "Mumbai, India", description: "Vibrant ten-day Hindu celebration honoring Lord Ganesha with ornate idols, processions, and festive sweets.", start: "2026-09-14", end: "2026-09-24", category: "RELIGIOUS" },
+  { name: "Navratri & Garba", destinationName: "Ahmedabad, India", description: "Nine nights of energetic Garba and Dandiya Raas folk dance in colorful traditional attire.", start: "2026-10-11", end: "2026-10-19", category: "CULTURAL" },
+  { name: "Onam", destinationName: "Kochi, India", description: "Kerala's harvest festival famous for floral pookalam carpets, snake boat races, and the grand Onasadya feast.", start: "2026-08-25", end: "2026-08-27", category: "CULTURAL" },
+  { name: "Pongal", destinationName: "Chennai, India", description: "South India's four-day harvest thanksgiving festival featuring decorated courtyards and ceremonial sweet rice.", start: "2026-01-14", end: "2026-01-17", category: "SEASONAL" },
+  { name: "Baisakhi", destinationName: "Amritsar, India", description: "Punjabi spring harvest festival marked by bhangra folk dances, fairs, and celebrations at the Golden Temple.", start: "2026-04-13", end: "2026-04-14", category: "SEASONAL" },
+  { name: "Lohri", destinationName: "Chandigarh, India", description: "Warm winter harvest festival celebrated around bonfires with folk songs, sesame sweets, and popcorn.", start: "2026-01-13", end: "2026-01-13", category: "SEASONAL" },
+  { name: "Rath Yatra", destinationName: "Puri, India", description: "Historic chariot festival where colossal wooden chariots carry deities through cheering crowds in Puri.", start: "2026-07-16", end: "2026-07-24", category: "RELIGIOUS" },
+  { name: "Rann Utsav", destinationName: "Kutch, India", description: "Cultural desert carnival on the white salt flats of Kutch featuring folk music, crafts, and moonlit nights.", start: "2026-11-01", end: "2026-12-31", category: "CULTURAL" },
+  { name: "Hemis Festival", destinationName: "Leh, India", description: "Buddhist monastery festival in Ladakh renowned for masked Cham dances and traditional Tibetan music.", start: "2026-06-25", end: "2026-06-26", category: "CULTURAL" },
+  { name: "Ziro Festival of Music", destinationName: "Ziro, India", description: "Scenic outdoor indie music festival set amidst the lush rice fields and pine hills of Arunachal Pradesh.", start: "2026-09-24", end: "2026-09-27", category: "MUSIC" },
+  { name: "Jaipur Literature Festival", destinationName: "Jaipur, India", description: "One of the world's largest free literary gatherings bringing authors, thinkers, and cultural performances to Jaipur.", start: "2026-01-15", end: "2026-01-19", category: "CULTURAL" },
+  { name: "Konark Dance Festival", destinationName: "Konark, India", description: "Classical Indian dance showcase held against the illuminated backdrop of the historic Konark Sun Temple.", start: "2026-12-01", end: "2026-12-05", category: "CULTURAL" },
+  { name: "Bihu Festival", destinationName: "Guwahati, India", description: "Assam's joyous spring celebration featuring Bihu folk dances, traditional drums, and community feasts.", start: "2026-04-14", end: "2026-04-20", category: "SEASONAL" },
+  { name: "Mysuru Dasara", destinationName: "Mysuru, India", description: "Royal ten-day celebration culminating in the illuminated Mysore Palace and grand Jumbo Savari procession.", start: "2026-10-11", end: "2026-10-20", category: "CULTURAL" },
+  { name: "Eid al-Fitr", destinationName: "Global", description: "Joyous celebration marking the end of Ramadan with morning prayers, festive feasts, sweets, and family gatherings.", start: "2026-03-20", end: "2026-03-21", category: "RELIGIOUS" },
+  { name: "Eid al-Adha", destinationName: "Global", description: "Major Islamic festival centered on devotion, charity, community prayers, and shared celebratory meals.", start: "2026-05-27", end: "2026-05-30", category: "RELIGIOUS" },
+  { name: "Easter Celebrations", destinationName: "Vatican City, Italy", description: "Solemn and festive Christian celebration marked by St. Peter's Square gatherings, parades, and spring traditions.", start: "2026-04-05", end: "2026-04-06", category: "RELIGIOUS" },
+  { name: "Hanukkah", destinationName: "Jerusalem, Israel", description: "The eight-day Jewish Festival of Lights celebrated with menorah lightings, songs, and traditional dishes.", start: "2026-12-04", end: "2026-12-12", category: "RELIGIOUS" },
+  { name: "Vesak (Buddha Day)", destinationName: "Kandy, Sri Lanka", description: "Colorful Buddhist celebration featuring glowing paper lanterns, temple ceremonies, and illuminated street displays.", start: "2026-05-01", end: "2026-05-02", category: "RELIGIOUS" },
+  { name: "Loy Krathong", destinationName: "Chiang Mai, Thailand", description: "Enchanting Thai Festival of Lights where candlelit lotus floats and sky lanterns illuminate rivers and night skies.", start: "2026-11-24", end: "2026-11-26", category: "CULTURAL" },
+  { name: "Thaipusam", destinationName: "Kuala Lumpur, Malaysia", description: "Dramatic Hindu festival featuring colorful kavadi processions leading up the iconic Batu Caves steps.", start: "2026-02-01", end: "2026-02-01", category: "RELIGIOUS" },
+  { name: "Seollal (Korean New Year)", destinationName: "Seoul, South Korea", description: "Traditional Lunar New Year in Korea with ancestral rites, hanbok attire, folk games, and tteokguk soup.", start: "2026-02-17", end: "2026-02-19", category: "SEASONAL" },
+  { name: "Tet (Vietnamese New Year)", destinationName: "Hanoi, Vietnam", description: "Vietnam's biggest annual holiday welcoming spring with peach blossoms, lion dances, and family reunions.", start: "2026-02-17", end: "2026-02-21", category: "SEASONAL" },
+  { name: "Bastille Day", destinationName: "Paris, France", description: "France's national celebration featuring Champs-Elysees military parades, concerts, and Eiffel Tower fireworks.", start: "2026-07-14", end: "2026-07-14", category: "CULTURAL" },
+  { name: "San Fermin (Running of the Bulls)", destinationName: "Pamplona, Spain", description: "Iconic weeklong Spanish fiesta famous for morning bull runs, brass bands, and white-and-red street celebrations.", start: "2026-07-06", end: "2026-07-14", category: "CULTURAL" },
+  { name: "Fallas of Valencia", destinationName: "Valencia, Spain", description: "Spectacular street festival featuring towering satirical sculptures, fireworks, and a dramatic final night bonfire.", start: "2026-03-15", end: "2026-03-19", category: "CULTURAL" },
+  { name: "Cologne Carnival", destinationName: "Cologne, Germany", description: "One of Europe's liveliest street carnivals with whimsical costumes, Rose Monday parades, and folk music.", start: "2026-02-12", end: "2026-02-18", category: "CULTURAL" },
+  { name: "Trinidad and Tobago Carnival", destinationName: "Port of Spain, Trinidad & Tobago", description: "Explosive Caribbean carnival celebrating steelpan music, soca rhythms, and dazzling masquerade bands.", start: "2026-02-16", end: "2026-02-17", category: "MUSIC" },
+  { name: "Midsummer (Midsommar)", destinationName: "Stockholm, Sweden", description: "Beloved Nordic summer solstice celebration with flower crowns, maypole dancing, and lakeside gatherings.", start: "2026-06-19", end: "2026-06-21", category: "SEASONAL" },
+  { name: "Up Helly Aa", destinationName: "Lerwick, Scotland", description: "Dramatic winter fire festival in Shetland featuring torchlit Viking processions and the burning of a galley ship.", start: "2026-01-27", end: "2026-01-28", category: "CULTURAL" },
+  { name: "SXSW (South by Southwest)", destinationName: "Austin, USA", description: "Global convergence of live music showcases, independent film premieres, and interactive culture in Austin.", start: "2026-03-12", end: "2026-03-21", category: "MUSIC" },
+  { name: "Primavera Sound", destinationName: "Barcelona, Spain", description: "Premier European seaside music festival hosting diverse indie, electronic, and global headliners in Barcelona.", start: "2026-06-03", end: "2026-06-07", category: "MUSIC" },
+  { name: "Bonnaroo Music Festival", destinationName: "Manchester, USA", description: "Four-day Tennessee camping and music festival celebrating rock, hip-hop, electronic, and community spirit.", start: "2026-06-11", end: "2026-06-14", category: "MUSIC" },
+  { name: "Salzburg Festival", destinationName: "Salzburg, Austria", description: "World-renowned summer celebration of opera, classical concerts, and theatre in Mozart's birthplace.", start: "2026-07-18", end: "2026-08-30", category: "MUSIC" },
+  { name: "Sanja Matsuri", destinationName: "Tokyo, Japan", description: "One of Tokyo's three great Shinto festivals with lively mikoshi portable shrine parades in Asakusa.", start: "2026-05-15", end: "2026-05-17", category: "CULTURAL" },
+  { name: "Venice Biennale", destinationName: "Venice, Italy", description: "Prestigious international exhibition of contemporary art and national pavilions set across historic Venice.", start: "2026-05-09", end: "2026-11-22", category: "CULTURAL" },
+  { name: "Tapati Rapa Nui", destinationName: "Easter Island, Chile", description: "Vibrant Polynesian cultural festival celebrating Rapa Nui heritage through music, dance, body art, and traditional sports.", start: "2026-02-01", end: "2026-02-14", category: "CULTURAL" },
+  { name: "Taste of London", destinationName: "London, UK", description: "Open-air culinary showcase in Regent's Park featuring top London chefs, tasting plates, and artisan drinks.", start: "2026-06-17", end: "2026-06-21", category: "FOOD" },
+  { name: "Dubai Food Festival", destinationName: "Dubai, UAE", description: "Citywide gastronomic celebration highlighting Emirati heritage, beach canteens, and Michelin-starred dining.", start: "2026-04-24", end: "2026-05-10", category: "FOOD" },
+  { name: "Singapore Food Festival", destinationName: "Singapore, Singapore", description: "Celebration of Singapore's multicultural culinary heritage from UNESCO-recognized hawker stalls to modern dining.", start: "2026-07-10", end: "2026-07-26", category: "FOOD" }
 ];
 
 const shiftToCurrentYear = (isoDateStr) => {
@@ -178,35 +219,55 @@ const shiftToCurrentYear = (isoDateStr) => {
   return new Date(`${currentYear}-${month}-${day}`);
 };
 
+let syncPromise = null;
+
 const seedFestivalsIfEmpty = async () => {
   const count = await Festival.countDocuments();
-  if (count > 0) return;
+  if (count >= CURATED_FESTIVALS.length) return;
 
-  for (let i = 0; i < CURATED_FESTIVALS.length; i++) {
-    const fest = CURATED_FESTIVALS[i];
-    try {
-      const destination = await findOrCreateDestinationByName(fest.destinationName);
-      const startDate = shiftToCurrentYear(fest.start);
-      let endDate = shiftToCurrentYear(fest.end);
-      if (endDate < startDate) {
-        endDate.setFullYear(endDate.getFullYear() + 1);
-      }
-      
-      const imageUrl = getDestinationImage(fest.destinationName);
-
-      await Festival.create({
-        name: fest.name,
-        destination: destination._id,
-        description: fest.description,
-        startDate,
-        endDate,
-        category: fest.category,
-        image: imageUrl,
-      });
-    } catch (e) {
-      console.warn("Festival seed skipped:", fest.name, e.message);
-    }
+  if (syncPromise) {
+    return syncPromise;
   }
+
+  syncPromise = (async () => {
+    try {
+      const existingDocs = await Festival.find({}).select("name").lean();
+      const existingNames = new Set(existingDocs.map((d) => String(d.name || "").trim().toLowerCase()));
+
+      for (let i = 0; i < CURATED_FESTIVALS.length; i++) {
+        const fest = CURATED_FESTIVALS[i];
+        if (existingNames.has(fest.name.trim().toLowerCase())) continue;
+
+        try {
+          const destination = await findOrCreateDestinationByName(fest.destinationName);
+          const startDate = shiftToCurrentYear(fest.start);
+          let endDate = shiftToCurrentYear(fest.end);
+          if (endDate < startDate) {
+            endDate.setFullYear(endDate.getFullYear() + 1);
+          }
+
+          const imageUrl = getDestinationImage(fest.destinationName);
+
+          await Festival.create({
+            name: fest.name,
+            destination: destination._id,
+            description: fest.description,
+            startDate,
+            endDate,
+            category: fest.category,
+            image: imageUrl,
+          });
+          existingNames.add(fest.name.trim().toLowerCase());
+        } catch (e) {
+          console.warn("Festival seed skipped:", fest.name, e.message);
+        }
+      }
+    } finally {
+      syncPromise = null;
+    }
+  })();
+
+  return syncPromise;
 };
 
 export const getAllFestivals = async (queryParams = {}) => {
@@ -214,7 +275,7 @@ export const getAllFestivals = async (queryParams = {}) => {
 
   const { category } = queryParams;
   const page = Math.max(1, parseInt(queryParams.page, 10) || 1);
-  const limit = Math.min(100, Math.max(1, parseInt(queryParams.limit, 10) || 50));
+  const limit = Math.min(100, Math.max(1, parseInt(queryParams.limit, 10) || 100));
   const query = {};
   if (category) query.category = category;
 
