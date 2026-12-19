@@ -115,7 +115,11 @@ export const updateTripBanner = async (tripId, userId, bannerImage) => {
 };
 
 export const updateTripNotes = async (tripId, userId, notes) => {
-  const trip = await Trip.findOneAndUpdate({ _id: tripId, user: userId }, { $set: { notes } }, { new: true });
+  const trip = await Trip.findOneAndUpdate(
+    { _id: tripId, user: userId },
+    { $set: { notes, cacheable: false } },
+    { new: true }
+  );
   if (!trip) throw new ApiError(HTTP_STATUS.NOT_FOUND, "Trip not found");
   return trip;
 };
@@ -142,6 +146,7 @@ export const updateTripDays = async (tripId, userId, daysData) => {
   }
 
   trip.tripDays = tripDays;
+  trip.cacheable = false;
   await trip.save();
 
   return await getTripById(tripId, userId);

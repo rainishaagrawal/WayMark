@@ -63,31 +63,47 @@ export const generateTripItinerary = async (userId, tripData) => {
 
   const userRecord = await User.findById(userId);
   const currency = (tripData.currency || userRecord?.preferredCurrency || "USD").toUpperCase();
-  
+  const normalizedInterests = (Array.isArray(interests) ? interests : [interests])
+    .map((s) => String(s || "").trim())
+    .filter(Boolean);
+  const interestKey = (arr = []) =>
+    [...new Set((arr || []).map((s) => String(s || "").trim().toLowerCase()).filter(Boolean))]
+      .sort()
+      .join("|");
+  const reqInterestKey = interestKey(normalizedInterests);
+
   // --- GLOBAL CACHE & SLICING LOGIC ---
   if (destination) {
     const tenDaysAgo = new Date(Date.now() - 10 * 24 * 60 * 60 * 1000);
-    // Find the latest public trip to this destination generated in the last 10 days in matching currency
-    const cachedTrip = await Trip.findOne({ 
-      destination: destination._id, 
+    const candidates = await Trip.find({
+      destination: destination._id,
       status: "PLANNED",
+      isAiGenerated: true,
+      cacheable: true,
       "budget.currency": currency,
-      createdAt: { $gte: tenDaysAgo }
-    }).sort({ createdAt: -1 });
+      "aiMeta.travelStyle": travelStyle,
+      "aiMeta.foodPref": foodPref,
+      "aiMeta.budgetTier": budget,
+      createdAt: { $gte: tenDaysAgo },
+    })
+      .sort({ createdAt: -1 })
+      .limit(10);
+
+    const cachedTrip = candidates.find((c) => interestKey(c.aiMeta?.interests) === reqInterestKey) || null;
 
     if (cachedTrip) {
       // Check if the cached trip has enough days
       const cachedDaysCount = await TripDay.countDocuments({ trip: cachedTrip._id });
       if (diffDays <= cachedDaysCount) {
         console.log(`[Cache Hit] Serving ${diffDays} days from a ${cachedDaysCount}-day cached trip to ${destinationName}`);
-        
-        // Clone the Trip
+
+        // Clone the Trip without copying private notes or another user's aiMeta
         const newTrip = await Trip.create({
           user: userId,
           destination: destination._id,
           destinationName,
           title: cachedTrip.title,
-          notes: cachedTrip.notes || "",
+          notes: "",
           startDate,
           endDate,
           budget: {
@@ -96,15 +112,23 @@ export const generateTripItinerary = async (userId, tripData) => {
             currency,
           },
           bannerImage: cachedTrip.bannerImage,
-          aiMeta: cachedTrip.aiMeta,
+          isAiGenerated: true,
+          cacheable: false,
+          aiMeta: {
+            interests: normalizedInterests,
+            travelStyle,
+            foodPref,
+            budgetTier: budget,
+            transportOptions: cachedTrip.aiMeta?.transportOptions || [],
+          },
           status: "PLANNED",
         });
 
-        // Clone TripDays
+        // Clone TripDays (without copying any user-written day notes)
         const cachedTripDays = await TripDay.find({ trip: cachedTrip._id }).sort({ dayNumber: 1 }).limit(diffDays);
         let currentDay = new Date(startDate);
         const clonedDaysIds = [];
-        
+
         for (let i = 0; i < diffDays; i++) {
           const cDay = cachedTripDays[i];
           if (cDay) {
@@ -115,7 +139,7 @@ export const generateTripItinerary = async (userId, tripData) => {
               morning: cDay.morning || [],
               afternoon: cDay.afternoon || [],
               evening: cDay.evening || [],
-              notes: cDay.notes || "",
+              notes: "",
             });
             clonedDaysIds.push(newDay._id);
             currentDay.setDate(currentDay.getDate() + 1);
@@ -123,7 +147,7 @@ export const generateTripItinerary = async (userId, tripData) => {
         }
         newTrip.tripDays = clonedDaysIds;
         await newTrip.save();
-        
+
         // Feed the Travel DNA quietly
         nudgeTravelDnaFromTrip(userId, newTrip).catch((err) =>
           console.error("Failed to update Travel DNA:", err.message)
@@ -133,7 +157,7 @@ export const generateTripItinerary = async (userId, tripData) => {
         const fullCachedDays = await TripDay.find({ trip: newTrip._id }).sort({ dayNumber: 1 });
         const formattedItinerary = {
           tripTitle: newTrip.title,
-          summary: newTrip.summary,
+          summary: "",
           days: fullCachedDays.map((d) => ({
             dayNumber: d.dayNumber,
             title: d.title || `Day ${d.dayNumber}`,
@@ -236,8 +260,9 @@ export const generateTripItinerary = async (userId, tripData) => {
     bannerImage,
     isCustomBanner: false,
     isAiGenerated: true,
+    cacheable: true,
     aiMeta: {
-      interests: Array.isArray(interests) ? interests : [interests].filter(Boolean),
+      interests: normalizedInterests,
       travelStyle,
       foodPref,
       budgetTier: budget,

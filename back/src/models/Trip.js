@@ -27,6 +27,7 @@ const tripSchema = new mongoose.Schema(
     bannerImage: { type: String, default: "" },
     isCustomBanner: { type: Boolean, default: false },
     isAiGenerated: { type: Boolean, default: false },
+    cacheable: { type: Boolean, default: false },
     landmark: { type: String, default: "" },
     stickerUrl: { type: String, default: "" },
     aiMeta: {
